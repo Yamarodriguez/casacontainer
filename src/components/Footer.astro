@@ -1,24 +1,38 @@
 ---
-// Pie: logo y el menú de pie del original (src/data/menus.json → pie), sin textos nuevos.
+// Pie COMO LA WEB DE AHORA (OceanWP): logo con su pie «Casa contenedor» y, abajo, el menú
+// de textos legales. Sale de src/data/menus.json → pie (el primer enlace es el pie del logo).
+// No se copia «Copyright - WordPress Theme by OceanWP»: la web ya no es WordPress.
 import site from '../data/site.json';
 import menus from '../data/menus.json';
 const pie = ((menus as any).pie ?? []) as { label: string; url: string }[];
-const legal = pie.filter((i) => /politica|aviso-legal/.test(i.url));
-const otros = pie.filter((i) => !legal.includes(i));
+const logo = pie[0];
+const legal = pie.slice(1);
 ---
-<footer class="pie">
-  <div class="contenedor">
-    <div>
-      <a href="/" class="logo-pie"><img loading="lazy" decoding="async" width={site.logo.w} height={site.logo.h} src={site.logo.src} alt={site.logo.alt} /></a>
-      {site.descripcion && <p>{site.descripcion}</p>}
-      {site.correo && <p><a href={`mailto:${site.correo}`}>{site.correo}</a></p>}
+<footer id="footer" class="site-footer">
+  <div id="footer-inner" class="clr">
+    <div id="footer-widgets" class="oceanwp-row clr tablet-2-col mobile-1-col">
+      <div class="footer-widgets-inner container">
+        <div class="footer-box span_1_of_4 col col-1">
+          <div class="footer-widget widget_block widget_media_gallery clr">
+            <figure class="wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-3 is-layout-flex wp-block-gallery-is-layout-flex">
+              <figure class="wp-block-image size-large"><img data-id="233" loading="lazy" decoding="async" width={site.logo.w} height={site.logo.h} src={site.logo.src} alt={site.logo.alt} />{logo && <figcaption class="wp-element-caption"><a href={logo.url}>{logo.label}</a></figcaption>}</figure>
+            </figure>
+          </div>
+        </div>
+        <div class="footer-box span_1_of_4 col col-2"></div>
+        <div class="footer-box span_1_of_4 col col-3"></div>
+        <div class="footer-box span_1_of_4 col col-4"></div>
+      </div>
     </div>
-    {otros.length > 0 && <ul>{otros.map((i) => <li><a href={i.url}>{i.label}</a></li>)}</ul>}
-  </div>
-  <div class="legal">
-    <div class="contenedor">
-      <span>{site.nombre}</span>
-      <ul>{legal.map((i) => <li><a href={i.url}>{i.label}</a></li>)}</ul>
+    <div id="footer-bottom" class="clr">
+      <div id="footer-bottom-inner" class="container clr">
+        <div id="footer-bottom-menu" class="navigation clr">
+          <div class="menu-textos-legales-adapta-rgpd-container">
+            <ul id="menu-textos-legales-adapta-rgpd" class="menu">{legal.map((i) => <li class="menu-item"><a href={i.url}>{i.label}</a></li>)}</ul>
+          </div>
+        </div>
+        <div id="copyright" class="clr"></div>
+      </div>
     </div>
   </div>
 </footer>

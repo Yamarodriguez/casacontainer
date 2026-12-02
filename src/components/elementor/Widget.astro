@@ -67,13 +67,22 @@ const fotosGaleria = (b?.images ?? []).filter((g: any) => (medidas as Record<str
       </div>
     )}
     {n.wt === 'tabs' && b && (
-      <div class="elementor-tabs pestanas">
-        {b.items.map((it: any, i: number) => (
-          <details class="elementor-tab" name={`pestanas-${n.id}`} open={i === 0}>
-            <summary class="elementor-tab-title">{it.title}</summary>
-            <div class="elementor-tab-content elementor-clearfix" set:html={htmlElementor(it.html)} />
-          </details>
-        ))}
+      <div class="elementor-tabs">
+        {/* Pestañas como en Elementor (títulos arriba en ordenador; en el móvil, cada título encima de su
+            contenido). /original/web.js las hace funcionar; sin JavaScript se ve la primera. */}
+        <div class="elementor-tabs-wrapper" role="tablist">
+          {b.items.map((it: any, i: number) => (
+            <div id={`elementor-tab-title-${idTab(i)}`} class={`elementor-tab-title elementor-tab-desktop-title${i === 0 ? ' elementor-active' : ''}`} aria-selected={i === 0 ? 'true' : 'false'} data-tab={i + 1} role="tab" tabindex={i === 0 ? 0 : -1} aria-controls={`elementor-tab-content-${idTab(i)}`}>{it.title}</div>
+          ))}
+        </div>
+        <div class="elementor-tabs-content-wrapper" role="tablist" aria-orientation="vertical">
+          {b.items.map((it: any, i: number) => (
+            <Fragment>
+              <div class={`elementor-tab-title elementor-tab-mobile-title${i === 0 ? ' elementor-active' : ''}`} aria-selected={i === 0 ? 'true' : 'false'} data-tab={i + 1} role="tab" tabindex={i === 0 ? 0 : -1} aria-controls={`elementor-tab-content-${idTab(i)}`}>{it.title}</div>
+              <div id={`elementor-tab-content-${idTab(i)}`} class={`elementor-tab-content elementor-clearfix${i === 0 ? ' elementor-active' : ''}`} data-tab={i + 1} role="tabpanel" aria-labelledby={`elementor-tab-title-${idTab(i)}`} tabindex="0" hidden={i !== 0} set:html={htmlElementor(it.html)} />
+            </Fragment>
+          ))}
+        </div>
       </div>
     )}
     {n.wt === 'google_maps' && b && (

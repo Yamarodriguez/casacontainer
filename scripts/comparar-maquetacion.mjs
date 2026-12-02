@@ -1,6 +1,6 @@
 // Cada elemento de Elementor de la web viva (por su data-id) tiene que estar en la
 // nueva, en el mismo orden y con las mismas clases: así la colocación de cada página
-// (public/diseno/post-<id>.css, sacada de Elementor) se aplica igual.
+// (public/original/post-<id>.css, sacada de Elementor) se aplica igual.
 // (Desde el rediseño del 16-11-2026 ya no se comparan las clases del <body> de OceanWP.)
 import fs from 'node:fs';
 import path from 'node:path';

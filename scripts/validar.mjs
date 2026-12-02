@@ -81,9 +81,10 @@ for (const f of ficheros) {
   }
 }
 // Fotos de fondo y tipografías que piden los estilos: tienen que existir.
-const hojas = ['dist/diseno/base.css', ...fs.readdirSync('dist/diseno').filter((f) => /^post-\d+\.css$/.test(f)).map((f) => `dist/diseno/${f}`)];
+// (Estilos originales de WordPress desde el 02-12-2026: public/original/, con scripts/estilos-originales.mjs)
+const hojas = fs.readdirSync('dist/original').filter((f) => /\.css$/.test(f)).map((f) => `dist/original/${f}`);
 const pedidas = new Set();
-for (const h of hojas) for (const m of fs.readFileSync(h, 'utf8').matchAll(/url\(\s*['"]?(\/(?:img|estilos|diseno)\/[^'")?#]+)/g)) pedidas.add(m[1]);
+for (const h of hojas) for (const m of fs.readFileSync(h, 'utf8').matchAll(/url\(\s*['"]?(\/(?:img|estilos|original)\/[^'")?#]+)/g)) pedidas.add(m[1]);
 for (const u of pedidas) if (!existe(u)) fallos.push(`estilos: falta ${u}`);
 
 // Lanzamiento (Fase 7): robots.txt con el mapa solo cuando se indexa; y nunca indexar

@@ -14,14 +14,16 @@
     "medidas": "node scripts/medidas-imagenes.mjs",
     "menus": "node scripts/menus-desde-referencia.mjs",
     "seo": "node scripts/seo-desde-referencia.mjs",
-    "generar": "npm run extraer && npm run menus && npm run seo && node scripts/legales-desde-referencia.mjs && node scripts/indices-desde-referencia.mjs && node scripts/estilos-diseno.mjs && node scripts/anadidos.mjs && node scripts/paginas-nuevas.mjs",
+    "generar": "npm run extraer && npm run menus && npm run seo && node scripts/legales-desde-referencia.mjs && node scripts/indices-desde-referencia.mjs && node scripts/estilos-originales.mjs && node scripts/anadidos.mjs && node scripts/paginas-nuevas.mjs",
     "todo": "node scripts/todo.mjs",
     "todo:visual": "node scripts/visual.mjs",
-    "estilos": "node scripts/bajar-estilos.mjs && node scripts/estilos-diseno.mjs",
+    "estilos": "node scripts/bajar-estilos.mjs && node scripts/estilos-originales.mjs",
     "comprobar:web": "node scripts/comprobar-web.mjs",
     "paginas-nuevas": "node scripts/paginas-nuevas.mjs",
     "anadidos": "node scripts/anadidos.mjs",
-    "auditar": "node scripts/auditar-seo.mjs"
+    "auditar": "node scripts/auditar-seo.mjs",
+    "comparar:aspecto": "node scripts/comparar-aspecto.mjs",
+    "web-de-ahora": "node scripts/servidor-viejo.mjs"
   },
   "dependencies": {
     "astro": "4.16.7"

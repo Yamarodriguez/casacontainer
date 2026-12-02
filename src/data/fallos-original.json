@@ -67,5 +67,17 @@
  "paginas_sin_enlaces": {
   "descripcion": "Páginas de ciudades de España a las que no enlaza ninguna otra página ni ningún menú en la web viva (solo están en el mapa del sitio). /calvia/ y /villareal/ solo las enlazaban /elda/, /siero/ y /san-bartolome-de-tirajana/, que ya redirigen. Encontradas en la auditoría de la Fase 4 (01-12-2026). No se añaden enlaces sin el visto bueno del usuario. Resuelto el 02-12-2026: el usuario aprobó añadirlas al menú de España (cambios-aprobados.json → menu_anadidos).",
   "paginas": []
+ },
+ "contraste_original": {
+  "descripcion": "Colores de la web de ahora con poco contraste (texto sobre fondo). El usuario pidió el 02-12-2026 volver al mismo aspecto que ahora, así que se mantienen y scripts/visual.mjs no los cuenta como fallo. Comprobados en la copia de la web de ahora (borradores/pares.mjs): los 6 primeros están igual; el verde sobre blanco es el título de la pestaña de país abierta en la portada, que en la web real pone verde el script de Elementor. Un color nuevo con poco contraste sí cuenta como fallo.",
+  "pares": [
+   "rgb(255, 255, 255) sobre rgb(97, 206, 112)",
+   "rgb(255, 114, 18) sobre rgb(255, 255, 255)",
+   "rgb(255, 169, 0) sobre rgb(61, 113, 157)",
+   "rgb(255, 171, 74) sobre rgb(61, 113, 157)",
+   "rgb(255, 169, 58) sobre rgb(255, 255, 255)",
+   "rgb(110, 193, 228) sobre rgb(255, 255, 255)",
+   "rgb(97, 206, 112) sobre rgb(255, 255, 255)"
+  ]
  }
 }

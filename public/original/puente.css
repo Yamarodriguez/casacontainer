@@ -1,0 +1,24 @@
+/* Encima de los estilos originales de WordPress (original.css), solo lo que hacían sus
+   scripts o lo que la web nueva añade. Nada de colores ni letras nuevos. */
+
+/* Desplegables del menú de ordenador: en WordPress los abría el script del tema al pasar
+   el ratón; aquí, igual, y también con el teclado */
+#site-navigation-wrap .dropdown-menu li:hover > .sub-menu,
+#site-navigation-wrap .dropdown-menu li:focus-within > .sub-menu { display: block; visibility: visible; }
+/* Listas muy largas (Provincias de España): con su propia barra si no caben en la pantalla */
+#site-navigation-wrap .dropdown-menu > li > .sub-menu { max-height: calc(100vh - 120px); overflow-y: auto; }
+
+/* Pestañas: sin JavaScript, solo la primera */
+.elementor-tabs .elementor-tab-content[hidden] { display: none; }
+
+/* Lo que antes ponía el lector de pantalla del tema */
+.screen-reader-text:focus { position: fixed; top: 6px; left: 6px; z-index: 100000; width: auto; height: auto; clip: auto; padding: 10px 16px; background: #fff; color: #000; }
+
+/* Formulario: la casilla trampa contra el correo basura no se ve */
+.campo-trampa { display: none !important; }
+
+/* Título de la página que WordPress tenía solo para buscadores (no se veía) */
+.h1-titulo { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Páginas sencillas (404 y «Mensaje enviado») */
+.pagina-simple.centrada { text-align: center; padding: 40px 0; }

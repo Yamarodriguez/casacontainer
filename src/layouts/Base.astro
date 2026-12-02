@@ -1,7 +1,8 @@
 ---
-// Plantilla de todas las páginas (diseño aprobado el 01-12-2026): barra superior,
-// cabecera, migas, contenido y pie. Estilos: /diseno/base.css (todo el diseño) +
-// /diseno/post-<id>.css (solo la colocación de cada página, sacada de Elementor).
+// Plantilla de todas las páginas, COMO LA WEB DE AHORA (pedido del usuario el 02-12-2026,
+// en lugar del diseño nuevo del 01-12): mismos envoltorios que OceanWP (#outer-wrap, #wrap,
+// #main, .entry), cabecera y pie de OceanWP y los estilos originales de /original/.
+// El diseño nuevo está guardado en borradores/diseno-nuevo-01-12/.
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Cierre from '../components/Cierre.astro';
@@ -36,6 +37,14 @@ const dominio = `https://${site.dominio}`;
 const ruta = canonical.replace(/^https?:\/\/[^/]+/, '') || '/';
 const imagenAbsoluta = imagen ? (imagen.startsWith('http') ? imagen : `${dominio}${imagen}`) : '';
 const noindex = !indexar || !indexarWeb;
+// Clases del <body> como en WordPress: los estilos originales de OceanWP y Elementor dependen de ellas
+// (fondo de paisaje, hoja centrada de 942 px, cabecera, ajustes generales de Elementor…).
+// Las migas siguen en los datos para Google pero no se ven, como en la web de ahora.
+const claseBody = [
+  ruta === '/' ? 'home' : '', 'page-template-default page', idPagina ? `page-id-${idPagina}` : '',
+  'wp-custom-logo oceanwp-theme dropdown-mobile boxed-layout wrap-boxshadow medium-header-style default-breakpoint content-full-width content-max-width has-topbar page-header-disabled elementor-default elementor-kit-10',
+  idPagina ? `elementor-page elementor-page-${idPagina}` : '',
+].filter(Boolean).join(' ');
 // Medidas de la imagen para compartir (las de nuestra copia en /img/), como las daba Yoast
 const medidas = imagen && !imagen.startsWith('http') ? (imagenes as Record<string, { w: number; h: number }>)[imagen] : undefined;
 const tipoImagen = /\.png$/i.test(imagen || '') ? 'image/png' : /\.webp$/i.test(imagen || '') ? 'image/webp' : /\.jpe?g$/i.test(imagen || '') ? 'image/jpeg' : '';
@@ -90,30 +99,39 @@ const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graf
     {medidas && <meta property="og:image:height" content={String(medidas.h)} />}
     {imagenAbsoluta && tipoImagen && <meta property="og:image:type" content={tipoImagen} />}
     <meta name="twitter:card" content={imagenAbsoluta ? 'summary_large_image' : 'summary'} />
-    <link rel="preload" href="/diseno/fuentes/quicksand.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/diseno/base.css" />
-    {idModelo && <link rel="stylesheet" href={`/diseno/post-${idModelo}.css`} />}
-    {idPagina && <link rel="stylesheet" href={`/diseno/post-${idPagina}.css`} />}
+    {/* Estilos ORIGINALES de WordPress (tema OceanWP + Elementor + la hoja de cada página), tal cual:
+        el usuario pidió el 02-12-2026 volver al aspecto de la web de ahora. Los monta scripts/estilos-originales.mjs. */}
+    <link rel="stylesheet" href="/original/original.css" />
+    {idModelo && <link rel="stylesheet" href={`/original/post-${idModelo}.css`} />}
+    {idPagina && <link rel="stylesheet" href={`/original/post-${idPagina}.css`} />}
+    <link rel="stylesheet" href="/original/puente.css" />
     {site.analytics.adsense && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.analytics.adsense}`} crossorigin="anonymous"></script>}
     <script type="application/ld+json" set:html={jsonld} />
   </head>
-  <body class={ruta === '/' ? 'portada' : undefined}>
-    <a class="salto" href="#contenido">Ir al contenido</a>
-    <div class="hoja">
+  <body class={claseBody}>
+    <div id="outer-wrap" class="site clr">
+    <a class="skip-link screen-reader-text" href="#main">Ir al contenido</a>
+    <div id="wrap" class="clr">
     <Header menu={menu} ruta={ruta} />
-    <main id="contenido" class="contenido">
-      {migas.length > 1 && (
-        <nav class="migas contenedor" aria-label="Estás en">
-          {fechaVisible && <p class="actualizada">Actualizado el <time datetime={actualizada}>{fechaVisible}</time></p>}
-          <ol>{migas.map((m, i) => <li>{i < migas.length - 1 ? <a href={m.url.replace(/^https?:\/\/[^/]+/, '')}>{m.nombre}</a> : <span aria-current="page">{m.nombre}</span>}</li>)}</ol>
-        </nav>
-      )}
-      <slot />
+    <main id="main" class="site-main clr">
+      <div id="content-wrap" class="container clr">
+        <div id="primary" class="content-area clr">
+          <div id="content" class="site-content clr">
+            <article class="single-page-article clr">
+              <div class="entry clr">
+                {fechaVisible && <p class="actualizada">Actualizado el <time datetime={actualizada}>{fechaVisible}</time></p>}
+                <slot />
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
     </main>
     {cierre && diseno.cierre && <Cierre />}
     <Footer />
     </div>
-    <a href="#" class="subir" aria-label="Subir al principio de la página"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-    <script is:inline src="/diseno/web.js" defer></script>
+    </div>
+    <a aria-label="Hacer scroll a la parte superior de la página" href="#" id="scroll-top" class="scroll-top-right"><i class="fa fa-angle-up" aria-hidden="true"></i></a>
+    <script is:inline src="/original/web.js" defer></script>
   </body>
 </html>

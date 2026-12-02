@@ -22,7 +22,11 @@ export function indiceDe(pagina: string, widget: string): string {
   }
   if (abierto) html += '</li>';
   for (; nivel > base; nivel--) html += '</ul></li>';
-  return `<details id="ez-toc-container" class="indice"><summary class="ez-toc-title">${esc(d.titulo || 'Tabla de Contenidos')}</summary><nav aria-label="${esc(d.titulo || 'Tabla de Contenidos')}"><ul class="ez-toc-list ez-toc-list-level-1">${html}</ul></nav></details>`;
+  // Mismo marcado que el plugin (sus estilos originales lo pintan igual): recuadro con el título y el
+  // botón de abrir a la derecha; la lista, cerrada al entrar. /original/web.js abre y cierra.
+  const titulo = esc(d.titulo || 'Tabla de Contenidos');
+  const iconos = '<svg style="fill: #0369b7;color:#0369b7" xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z" fill="currentColor"></path></svg><svg style="fill: #0369b7;color:#0369b7" xmlns="http://www.w3.org/2000/svg" width="10px" height="10px" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z"/></svg>';
+  return `<div id="ez-toc-container" class="ez-toc-v2_0_91 ez-toc-wrap-center counter-hierarchy ez-toc-counter ez-toc-custom ez-toc-container-direction"><div class="ez-toc-title-container"><p class="ez-toc-title" style="cursor:inherit">${titulo}</p><span class="ez-toc-title-toggle"><a href="#" class="ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle" aria-label="Alternar tabla de contenidos" aria-expanded="false"><span class="ez-toc-js-icon-con"><span class="ez-toc-icon-toggle-span">${iconos}</span></span></a></span></div><nav aria-label="${titulo}"><ul class="ez-toc-list ez-toc-list-level-1 eztoc-toggle-hide-by-default">${html}</ul></nav></div>`;
 }
 
 const anclas = new Map<string, Map<string, string>>();

@@ -26,3 +26,18 @@ Estado: local, sin commit. **`npm run todo` y `npm run todo:visual` a 0. Diseño
 ## Capturas
 `informes/diseno/*.jpg` (recortes) y `capturas/visual/` (páginas enteras).
 La copia de la web vieja se puede ver en local con el servidor de `.claude/launch.json` («web-vieja», puerto 4400).
+
+## Cambio del 02-12-2026: vuelta al aspecto de la web de ahora
+El usuario, al ver la web nueva: «está más feo que la verdadera el diseño». Elige «todo en general» y «volver a la de ahora».
+
+Estado: **commit en main y subido a GitHub el 02-12-2026; sin publicar en Netlify.** `npm run todo` y `npm run todo:visual` a 0.
+
+- **Estilos originales de WordPress tal cual** (tema OceanWP, Elementor y sus plugins, fuentes y la hoja de cada página): `scripts/estilos-originales.mjs` los monta en `public/original/` desde `estilos-wordpress/`. Solo cambian las direcciones (a `/img/` y `/original/`). Faltaba la hoja general de Elementor (`post-10.css`): bajada de la web viva el 02-12-2026.
+- **Cabecera, pie y envoltorios con el mismo marcado que OceanWP**: correo arriba, fondo de paisaje, hoja blanca de 942 px, logo grande centrado, menú debajo con desplegables, botón «Menú» en el móvil, pie con el logo y los textos legales. Pestañas de países y tabla de contenidos, con su marcado original.
+- Lo que hacían los scripts de WordPress, en pequeño: `public/original/web.js`. Lo poco añadido encima: `public/original/puente.css` (sin colores ni letras nuevos).
+- **Diferencias que quedan**: no hay lupa de búsqueda (la web nueva no tiene buscador); no sale «Copyright - WordPress Theme by OceanWP» (ya no es WordPress); las migas no se ven (siguen en los datos para Google), como ahora.
+- **Comparación medida** (`npm run comparar:aspecto`, con la web nueva y `npm run web-de-ahora` en marcha): 12 páginas a 1400 y 390 px, misma posición, tamaño, letra y color de cada bloque; las alturas de página difieren menos de 50 px (el pie, sin la línea de copyright). Detalle en `informes/aspecto.json`.
+- **Contraste**: los colores de siempre (enlaces naranjas sobre blanco, pestaña verde…) tienen poco contraste. Se mantienen por petición del usuario y se apuntan en `fallos-original.json → contraste_original` (comprobados en la copia de la web de ahora con `borradores/pares.mjs`).
+- **134 textos sobre foto** (bandas con foto de fondo, como en el original): sin medir a máquina.
+- El diseño nuevo del 01-12 queda guardado en `borradores/diseno-nuevo-01-12/` (no se publica).
+- **Aprobado por el usuario el 02-12-2026: «Sí, así está bien».**

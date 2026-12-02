@@ -36,7 +36,8 @@ const medirContraste = () => {
       const cs = getComputedStyle(e);
       const bi = cs.backgroundImage;
       if (bi && bi !== 'none') {
-        if (/url\(/.test(bi)) return { foto: true };
+        // El paisaje de fondo de la web (body) queda detrás de la hoja blanca: no cuenta como foto bajo el texto
+        if (/url\(/.test(bi) && e !== document.body && e !== document.documentElement) return { foto: true };
         const cols = [...bi.matchAll(/rgba?\([^)]+\)/g)].map((m) => parse(m[0])).filter((c) => c && c.a > 0.3);
         if (cols.length) { capa = cols.map((c) => mezcla(c, capa[0])); continue; }
       }
@@ -65,10 +66,15 @@ const medirContraste = () => {
     if (vistos.has(clave)) continue; vistos.add(clave);
     if (f.foto) { salida.push({ tipo: 'foto', texto: el.textContent.trim().slice(0, 40), el: el.tagName + '.' + el.className }); continue; }
     const peor = Math.min(...f.capa.map((b) => ratio(mezcla(fg, b), b)));
-    if (peor < minimo) salida.push({ tipo: 'bajo', ratio: +peor.toFixed(2), minimo, texto: el.textContent.trim().slice(0, 40), el: el.tagName + '.' + el.className });
+    if (peor < minimo) salida.push({ tipo: 'bajo', ratio: +peor.toFixed(2), minimo, texto: el.textContent.trim().slice(0, 40), el: el.tagName + '.' + el.className, par: `${cs.color} sobre ${f.capa.map((b) => `rgb(${Math.round(b.r)}, ${Math.round(b.g)}, ${Math.round(b.b)})`).join(' / ')}` });
   }
   return { lista: salida, medidos: vistos.size };
 };
+
+// Colores de la web de ahora con poco contraste (enlaces naranjas sobre blanco…): el usuario pidió
+// el 02-12-2026 el mismo aspecto que ahora, así que se conocen y no cuentan como fallo
+// (src/data/fallos-original.json → contraste_original). Un color nuevo con poco contraste, sí.
+const PARES_ORIGINAL = new Set(JSON.parse(fs.readFileSync('src/data/fallos-original.json', 'utf8')).contraste_original?.pares ?? []);
 
 try {
   await esperar();
@@ -98,11 +104,13 @@ try {
       (informe.porPagina = informe.porPagina || {})[`${nombre} ${vista}`] = medida.medidos;
       for (const c of medida.lista) {
         if (c.tipo === 'foto') informe.fotosAMano.push(`${nombre} (${vista}): ${c.el} «${c.texto}»`);
-        else informe.contraste.push(`${nombre} (${vista}): ${c.ratio}:1 (mín. ${c.minimo}) ${c.el} «${c.texto}»`);
+        else if (PARES_ORIGINAL.has(c.par)) (informe.contrasteDelOriginal = informe.contrasteDelOriginal || []).push(`${nombre} (${vista}): ${c.ratio}:1 ${c.par} «${c.texto}»`);
+        else informe.contraste.push(`${nombre} (${vista}): ${c.ratio}:1 (mín. ${c.minimo}) ${c.el} «${c.texto}» [${c.par}]`);
       }
-      // La cabecera no puede crecer sin control (un logo sin tope la dejó de 500 px).
+      // La cabecera no puede crecer sin control (un logo sin tope la dejó de 500 px). Topes: la de la web
+      // de ahora (logo grande centrado y menú debajo) mide 248 px en ordenador y 170 en el móvil.
       const altoCab = await pagina.evaluate(() => Math.round(document.querySelector('#site-header')?.getBoundingClientRect().height || 0));
-      if (altoCab > (vista === '390' ? 130 : 170)) informe.desborde.push(`${nombre} (${vista}): la cabecera mide ${altoCab} px`);
+      if (altoCab > (vista === '390' ? 180 : 260)) informe.desborde.push(`${nombre} (${vista}): la cabecera mide ${altoCab} px`);
       if (vista === '390' && await pagina.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) informe.desborde.push(`${nombre}: la página se sale de la pantalla a 390 px`);
       await pagina.addStyleTag({ content: '#site-header { position: relative !important; top: auto !important; }' }); // la cabecera fija sale mal en capturas de página entera
       await pagina.screenshot({ path: `capturas/visual/${nombre}-${vista}.png`, fullPage: true });
