@@ -10,7 +10,7 @@ Repetido: se deja tal cual (90 % de media) · Sin clics [pendiente: falta Search
 
 ## Datos
 GA4 G-1M6Z3PJ4QK · AdSense ca-pub-7333712322602518 (mensaje UE: pendiente)
-Verificación Google: DNS (TXT, se conserva) · Bing: ninguna
+Verificación Google: DNS (TXT, se conserva) · Bing: ninguna (darla de alta en la Fase 7 importando desde Search Console, aprobado 02-12: ChatGPT busca con Bing)
 Formulario avisa a casacontainer@casacontainer.info (presupuesto y catálogo)
 Titular: el del aviso legal actual (pendiente de confirmar) · teléfono/WhatsApp/correo/horario [pendiente]
 Servicios sí [pendiente] / no [pendiente] · Palabras prohibidas [pendiente]

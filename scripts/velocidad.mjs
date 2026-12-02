@@ -9,7 +9,7 @@ import { chromium } from 'playwright';
 
 const PUERTO = await new Promise((ok) => { const s = net.createServer().listen(0, () => { const p = s.address().port; s.close(() => ok(p)); }); });
 const BASE = `http://localhost:${PUERTO}`;
-const PAGINAS = ['/', '/arquitectura-bizantina/', '/renders-madrid/', '/contacto/', '/valencia/'];
+const PAGINAS = ['/', '/tucuman/', '/madrid/', '/presupuesto-casa-contenedor/', '/precios/'];
 const servidor = spawn('npx', ['astro', 'preview', '--port', String(PUERTO)], { shell: true, stdio: 'ignore' });
 const esperar = async () => { for (let i = 0; i < 60; i++) { try { if ((await fetch(BASE + '/')).ok) return; } catch {} await new Promise((r) => setTimeout(r, 500)); } throw new Error('El servidor no arrancó'); };
 

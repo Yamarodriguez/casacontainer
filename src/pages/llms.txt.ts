@@ -8,7 +8,10 @@ import seo from '../data/seo.json';
 import { paginas as todas } from '../lib/paginas';
 
 const D = `https://${site.dominio}`;
-const S = seo as Record<string, { titulo?: string; descripcion?: string }>;
+const S0 = seo as Record<string, { titulo?: string; descripcion?: string }>;
+// Sin los ✅ de las descripciones de Yoast (aprobado el 02-12-2026): solo aquí, la web no cambia
+const sinAdornos = (d?: string) => d?.replace(/\s*✅\s*/g, ' ').replace(/\s+,/g, ',').replace(/\s{2,}/g, ' ').trim();
+const S = Object.fromEntries(Object.entries(S0).map(([k, v]) => [k, { ...v, descripcion: sinAdornos(v.descripcion) }]));
 const nombreMenu: Record<string, string> = { espana: 'España', 'provincias-espana': 'España', argentina: 'Argentina', mexico: 'México', colombia: 'Colombia', chile: 'Chile', peru: 'Perú', ecuador: 'Ecuador', uruguay: 'Uruguay', paraguay: 'Paraguay', bolivia: 'Bolivia', venezuela: 'Venezuela', panama: 'Panamá', 'costa-rica': 'Costa Rica', guatemala: 'Guatemala', 'puerto-rico': 'Puerto Rico' };
 
 export const GET: APIRoute = () => {
