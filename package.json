@@ -23,7 +23,8 @@
     "anadidos": "node scripts/anadidos.mjs",
     "auditar": "node scripts/auditar-seo.mjs",
     "comparar:aspecto": "node scripts/comparar-aspecto.mjs",
-    "web-de-ahora": "node scripts/servidor-viejo.mjs"
+    "web-de-ahora": "node scripts/servidor-viejo.mjs",
+    "enlaces": "node scripts/analizar-enlaces.mjs"
   },
   "dependencies": {
     "astro": "4.16.7"

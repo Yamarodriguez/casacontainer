@@ -8,6 +8,7 @@ import Formulario from '../Formulario.astro';
 import medidas from '../../data/imagenes.json';
 import { htmlElementor, htmlTitular, enlaceInterno } from '../../lib/elementor';
 import { indiceDe, anclaDe } from '../../lib/indice';
+import { negritas } from '../../lib/negritas';
 
 interface Props { n: any; b?: any; prioridad?: boolean; pagina?: string }
 const { n, b, prioridad = false, pagina = '' } = Astro.props as Props;
@@ -34,7 +35,7 @@ const fotosGaleria = (b?.images ?? []).filter((g: any) => (medidas as Record<str
         ? <Tag class={`elementor-heading-title elementor-size-${n.size || 'default'}`}><a href={enlace} aria-current={actual} set:html={ancla + htmlTitular(b.html || b.text)} /></Tag>
         : <Tag class={`elementor-heading-title elementor-size-${n.size || 'default'}`} set:html={ancla + htmlTitular(b.html || b.text)} />
     )}
-    {n.wt === 'text-editor' && b && !b.oculto && (panorama ? <Panorama id={panorama} /> : <Fragment set:html={htmlElementor(b.html)} />)}
+    {n.wt === 'text-editor' && b && !b.oculto && (panorama ? <Panorama id={panorama} /> : <Fragment set:html={negritas(htmlElementor(b.html), pagina)} />)}
     {indice && <Fragment set:html={indice} />}
     {n.wt === 'image' && b && (
       enlace
@@ -61,7 +62,7 @@ const fotosGaleria = (b?.images ?? []).filter((g: any) => (medidas as Record<str
               </span>
               <a class="elementor-toggle-title" tabindex="-1">{it.title}</a>
             </Tag>
-            <div id={`elementor-tab-content-${idTab(i)}`} class="elementor-tab-content elementor-clearfix" data-tab={i + 1} role="region" aria-labelledby={`elementor-tab-title-${idTab(i)}`} set:html={htmlElementor(it.html)} />
+            <div id={`elementor-tab-content-${idTab(i)}`} class="elementor-tab-content elementor-clearfix" data-tab={i + 1} role="region" aria-labelledby={`elementor-tab-title-${idTab(i)}`} set:html={negritas(htmlElementor(it.html), pagina)} />
           </div>
         ))}
       </div>
@@ -79,7 +80,7 @@ const fotosGaleria = (b?.images ?? []).filter((g: any) => (medidas as Record<str
           {b.items.map((it: any, i: number) => (
             <Fragment>
               <div class={`elementor-tab-title elementor-tab-mobile-title${i === 0 ? ' elementor-active' : ''}`} aria-selected={i === 0 ? 'true' : 'false'} data-tab={i + 1} role="tab" tabindex={i === 0 ? 0 : -1} aria-controls={`elementor-tab-content-${idTab(i)}`}>{it.title}</div>
-              <div id={`elementor-tab-content-${idTab(i)}`} class={`elementor-tab-content elementor-clearfix${i === 0 ? ' elementor-active' : ''}`} data-tab={i + 1} role="tabpanel" aria-labelledby={`elementor-tab-title-${idTab(i)}`} tabindex="0" hidden={i !== 0} set:html={htmlElementor(it.html)} />
+              <div id={`elementor-tab-content-${idTab(i)}`} class={`elementor-tab-content elementor-clearfix${i === 0 ? ' elementor-active' : ''}`} data-tab={i + 1} role="tabpanel" aria-labelledby={`elementor-tab-title-${idTab(i)}`} tabindex="0" hidden={i !== 0} set:html={negritas(htmlElementor(it.html), pagina)} />
             </Fragment>
           ))}
         </div>

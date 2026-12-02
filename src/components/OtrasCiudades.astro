@@ -1,0 +1,38 @@
+---
+// «Otras ciudades de <país>» al final de cada página de ciudad (aprobado el 02-12-2026,
+// cambios-aprobados.json → otras_ciudades). 6 enlaces a ciudades del mismo país: primero las
+// que más visitas traen («prioridad») y luego las siguientes por orden alfabético, para que
+// todas reciban enlaces. Sin titulares (h2/h3): no cambia la estructura de encabezados del original.
+import cambios from '../data/cambios-aprobados.json';
+import seo from '../data/seo.json';
+import { paginas } from '../lib/paginas';
+import { sinIndexar } from '../lib/indexar';
+import { paisDe, nombrePais, nombreCorto } from '../lib/pais';
+
+interface Props { slug: string; menu?: string }
+const { slug, menu } = Astro.props as Props;
+const cfg = (cambios as any).otras_ciudades ?? { activo: false };
+const pais = paisDe(menu);
+const S = seo as Record<string, { titulo?: string; robots?: string }>;
+const indexable = (s: string) => !/noindex/.test(S[s]?.robots || '') && !sinIndexar.has(s);
+const ciudades: string[] = pais && slug !== pais
+  ? (paginas as any[]).filter((p) => paisDe(p.menu) === pais && p.slug !== pais && indexable(p.slug)).map((p) => p.slug).sort((a, b) => a.localeCompare(b, 'es'))
+  : [];
+let elegidas: string[] = [];
+if (cfg.activo && ciudades.length > 1) {
+  const fijas = ((cfg.prioridad?.[pais!] ?? []) as string[]).filter((s) => s !== slug && ciudades.includes(s)).slice(0, cfg.fijas);
+  const i = ciudades.indexOf(slug);
+  const vecinas = [...ciudades.slice(i + 1), ...ciudades.slice(0, i)].filter((s) => !fijas.includes(s));
+  elegidas = [...fijas, ...vecinas].slice(0, cfg.por_pagina);
+}
+const nombre = (s: string) => nombreCorto(S[s]?.titulo || s);
+const nombreDelPais = pais ? nombrePais[pais] : "";
+---
+{elegidas.length > 0 && (
+  <nav class="otras-ciudades" aria-label={`Otras ciudades de ${nombreDelPais}`}>
+    <p class="otras-ciudades-titulo">Otras ciudades de {nombreDelPais}</p>
+    <ul>
+      {elegidas.map((s) => <li><a href={`/${s}/`}>{nombre(s)}</a></li>)}
+    </ul>
+  </nav>
+)}

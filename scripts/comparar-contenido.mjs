@@ -17,8 +17,9 @@ const paginasJson = Object.fromEntries(fs.readdirSync('src/content/pages').map((
 const quitadosDe = (url) => { const m = paginasJson[url]?.menu || 'principal'; const nombre = menusJson[m] ? m : 'principal'; return quitadosDelMenu(nombre, menusJson[nombre], sinIndexarMenu); };
 
 const viva = JSON.parse(fs.readFileSync('estructura-viva.json', 'utf8'));
+// Las negritas no cuentan (02-12-2026: negritas en las palabras clave, cambios-aprobados.json → negritas)
 const norm = (s) =>
-  s.replace(/<[^>]+>/g, ' ')
+  s.replace(/<\/?(?:strong|b)\b[^>]*>/gi, '').replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;|&#038;/g, '&').replace(/&#8217;|&rsquo;/g, "'")
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
     .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')

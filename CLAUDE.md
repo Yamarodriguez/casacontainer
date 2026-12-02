@@ -3,7 +3,7 @@ Usuario no técnico: castellano de España, de tú, sin jerga. Lo hace Claude.
 Cada informe dice el estado (local / commit / main publicado).
 
 ## Decisiones
-Diseño: IGUAL QUE LA WEB DE AHORA, APROBADO el 02-12 («Sí, así está bien»; el diseño nuevo del 01-12 se descartó). Estilos originales de WordPress tal cual. NO tocar textos ni nada del contenido.
+Diseño: IGUAL QUE LA WEB DE AHORA, APROBADO el 02-12 («Sí, así está bien»; el diseño nuevo del 01-12 se descartó), con retoques aprobados el 02-12 (mejoras.css, interruptor site.json → diseno.mejoras). Estilos originales de WordPress tal cual. NO tocar textos ni nada del contenido.
 Países: todo en la raíz con menú por país (como ahora) · Títulos: los de ahora
 Arreglos aprobados 01-12 (src/data/cambios-aprobados.json): /españa/->/espana/, /Valencia/->/valencia/, 301 directos de Elda/Siero/San Bartolomé, SPF en Fase 7. Botones sin destino: igual.
 Repetido: se deja tal cual (90 % de media) · Sin clics [pendiente: falta Search Console de 16 meses] · DNS en OVH
@@ -33,8 +33,9 @@ Agentes: no escriben en el proyecto. Una sola sesión por carpeta.
 Fases 0-4 hechas (informes/inventario.md, fase-1/2/3/4.md). todo y todo:visual a 0. Interruptor de Google: apagado.
 Subido a GitHub el 02-12 (main, commit 8f9e2b3: fases 0-4 con el diseño nuevo). Pendiente: conectar Netlify (cuenta del usuario) y publicar en netlify.app con noindex.
 02-12: el usuario ve el diseño nuevo «más feo que la verdadera» → VUELTA AL ASPECTO DE AHORA, aprobada y subida a GitHub (main) el 02-12 (informes/fase-3.md, último apartado). El diseño nuevo queda en el commit 8f9e2b3 y en borradores/diseno-nuevo-01-12/.
+02-12, aprobado y subido a GitHub (main): migas visibles y bloque «Otras ciudades» (cambios-aprobados.json → migas_visibles, otras_ciudades; informes/enlazado-interno.md, npm run enlaces), retoques de diseño (public/original/mejoras.css) y negritas en palabras clave (src/lib/negritas.ts, cambios-aprobados.json → negritas). Informe SEO+AEO: informes/analisis-seo-aeo.md.
 Siguiente: Fase 5 (Formulario). Rollup va en WebAssembly (Windows bloquea el nativo).
-Diseño: scripts/estilos-originales.mjs → public/original/ (original.css + post-<id>.css, tal cual de WordPress); propios: puente.css y web.js. Marcado OceanWP en Header/Footer/Base. Comparar: npm run web-de-ahora (4400) + preview (4321) + npm run comparar:aspecto. Contraste del original en fallos-original.json. No bloquea: teléfono/WhatsApp/redes, captura DNS, logo, Search Console de 16 meses.
+Diseño: scripts/estilos-originales.mjs → public/original/ (original.css + post-<id>.css, tal cual de WordPress); propios: puente.css, mejoras.css y web.js. Marcado OceanWP en Header/Footer/Base. Comparar: npm run web-de-ahora (4400) + preview (4321) + npm run comparar:aspecto. Contraste del original en fallos-original.json. No bloquea: teléfono/WhatsApp/redes, captura DNS, logo, Search Console de 16 meses.
 SEO (Fase 4): datos de Yoast en site.json → yoast. npm run auditar (dentro de todo) compila dist-auditoria/ con AUDITORIA_INDEXAR=1 y revisa como Google; detalle en informes/auditoria-seo.json.
 Noindex como ahora: aviso legal y privacidad; cookies sí se indexa. FAQPage solo en la portada (3 preguntas repetidas en 211 páginas).
 25 ciudades sin enlaces añadidas a «Provincias» del menú de España (aprobado 02-12; cambios-aprobados.json → menu_anadidos, lo aplica Header.astro).

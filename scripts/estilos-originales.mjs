@@ -65,7 +65,7 @@ function direcciones(css, rel) {
 
 // Se rehace todo menos lo escrito a mano: puente.css (lo que la web nueva añade o cambia
 // encima de los estilos originales) y web.js (menús, pestañas, desplegables…)
-const PROPIOS = new Set(['puente.css', 'web.js']);
+const PROPIOS = new Set(['puente.css', 'mejoras.css', 'web.js']);
 fs.mkdirSync(DESTINO, { recursive: true });
 for (const e of fs.readdirSync(DESTINO)) if (!PROPIOS.has(e)) fs.rmSync(path.join(DESTINO, e), { recursive: true, force: true });
 

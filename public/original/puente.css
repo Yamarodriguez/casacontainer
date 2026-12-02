@@ -22,3 +22,21 @@
 
 /* Páginas sencillas (404 y «Mensaje enviado») */
 .pagina-simple.centrada { text-align: center; padding: 40px 0; }
+
+/* Migas de pan visibles (02-12-2026, cambios-aprobados.json → migas_visibles) */
+.migas { margin: 14px 0 6px; font-size: 13px; line-height: 1.5; color: #6b7177; }
+.migas ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; }
+.migas li { margin: 0; }
+.migas li + li::before { content: '›'; margin: 0 8px; color: #9aa0a6; }
+.migas a { color: #4a5056; text-decoration: none; }
+.migas a:hover { color: #2a7a3a; text-decoration: underline; }
+.migas li[aria-current] { color: #6b7177; }
+
+/* «Otras ciudades de <país>» al final de las páginas de ciudad (02-12-2026, cambios-aprobados.json → otras_ciudades) */
+.otras-ciudades { margin: 40px 40px 30px; padding: 22px 24px; border: 1px solid #e3e7eb; border-radius: 8px; background: #f7f9fa; text-align: center; }
+.otras-ciudades-titulo { margin: 0 0 14px; font-family: Quicksand, sans-serif; font-size: 22px; font-weight: 600; color: #2b2f33; }
+.otras-ciudades ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.otras-ciudades li { margin: 0; }
+.otras-ciudades a { display: inline-block; padding: 8px 16px; border: 1px solid #cfd6dc; border-radius: 999px; background: #fff; color: #2b2f33; font-size: 15px; text-decoration: none; transition: border-color .15s, color .15s; }
+.otras-ciudades a:hover { border-color: #3fa652; color: #2a7a3a; }
+@media (max-width: 767px) { .otras-ciudades { margin: 30px 15px 20px; padding: 18px 14px; } .otras-ciudades a { font-size: 14px; } }

@@ -33,6 +33,7 @@
   "_pendiente": "Confirmar si está activo el mensaje de privacidad de Google para Europa"
  },
  "indexar": false,
+ "diseno": { "mejoras": true, "_mejoras": "Retoques de public/original/mejoras.css (02-12-2026). false = igual que la web de ahora." },
  "_indexar": "Apagado hasta la Fase 7: se enciende antes de tocar el dominio.",
  "bing": "",
  "_bing": "No hay verificación de Bing en la web vieja.",

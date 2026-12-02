@@ -59,5 +59,82 @@
   "descripcion": "Aprobado por el usuario el 02-12-2026 («Sí, corrígelo»): en los datos para Google (no se ven en la web), el nombre alternativo de la empresa pasa de «casas con contendores» a «casas con contenedores». Está en src/data/site.json → yoast.",
   "antes": "casas con contendores",
   "despues": "casas con contenedores"
+ },
+ "negritas": {
+  "descripcion": "Pedido y aprobado por el usuario el 02-12-2026 («textos con negritas en palabras claves»): en los textos se ponen en negrita las palabras clave, sin cambiar ninguna palabra. Como mucho 2 por párrafo y cada una una vez por bloque de texto; no en párrafos que ya traen negritas del original, ni dentro de enlaces o titulares. Además de esta lista, la palabra clave de cada página (lo primero de su descripción de Google, p. ej. «Casa container Tucumán»). Lo aplica src/lib/negritas.ts. Para quitarlo: activo = false.",
+  "activo": true,
+  "por_parrafo": 2,
+  "palabras": [
+   "casas con contenedores marítimos",
+   "casas con contenedores maritimos",
+   "contenedores marítimos",
+   "contenedores maritimos",
+   "contenedores habitables",
+   "contenedor habitable",
+   "casas con contenedores",
+   "casas de contenedores",
+   "casa de contenedores",
+   "casas contenedores",
+   "casa contenedor",
+   "casas containers",
+   "casas container",
+   "casa container",
+   "casa modular",
+   "casas modulares",
+   "casas prefabricadas",
+   "20 pies",
+   "40 pies"
+  ]
+ },
+ "otras_ciudades": {
+  "descripcion": "Aprobado por el usuario el 02-12-2026 («Sí, hazlo», tras el informe informes/enlazado-interno.md): al final de cada página de ciudad, un bloque «Otras ciudades de <país>» con 6 enlaces a ciudades del mismo país: las 3 primeras de «prioridad» (las que más visitas traen según Search Console, 30-08 a 29-11-2026) y las 3 siguientes por orden alfabético, para que todas reciban enlaces. El texto de cada enlace es el comienzo del título de esa página. Lo aplica src/components/OtrasCiudades.astro. Para quitarlo: activo = false.",
+  "activo": true,
+  "por_pagina": 6,
+  "fijas": 3,
+  "prioridad": {
+   "espana": [
+    "san-sebastian-de-los-reyes",
+    "ponferrada",
+    "vizcaya",
+    "lleida",
+    "motril",
+    "terrassa"
+   ],
+   "colombia": [
+    "bogota",
+    "medellin"
+   ],
+   "argentina": [
+    "cordoba-argentina",
+    "tucuman",
+    "corrientes",
+    "mendoza",
+    "mar-del-plata",
+    "entre-rios"
+   ],
+   "mexico": [
+    "chihuahua",
+    "veracruz",
+    "chiapas",
+    "puebla",
+    "michoacan",
+    "oaxaca"
+   ],
+   "ecuador": [
+    "guayaquil",
+    "quito"
+   ],
+   "uruguay": [
+    "maldonado",
+    "montevideo"
+   ]
+  }
+ },
+ "migas_visibles": {
+  "descripcion": "Aprobado por el usuario el 02-12-2026 («Sí, hazlo»): migas de pan visibles encima del contenido (Inicio › País › Página). Las ciudades cuelgan de la página de su país. Lo aplican src/lib/migas.ts y src/layouts/Base.astro. Para quitarlas: activo = false.",
+  "activo": true
+ },
+ "diseno_mejoras": {
+  "descripcion": "Aprobado por el usuario el 02-12-2026 («Sí, súbelo todo», tras pedir «hazla un poco más profesional y bonita»): retoques de estilo encima del diseño original (fondo con velo, barra superior oscura, menú en una línea, texto con más aire y alineado a la izquierda, esquinas suaves, viñetas verdes…). Sin cambiar textos ni la colocación de Elementor. Está en public/original/mejoras.css; se apaga con site.json → diseno.mejoras = false."
  }
 }

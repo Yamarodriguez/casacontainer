@@ -11,6 +11,8 @@ import diseno from '../data/diseno.json';
 import imagenes from '../data/imagenes.json';
 import { indexarWeb } from '../lib/indexar';
 import type { Miga } from '../lib/migas';
+import cambios from '../data/cambios-aprobados.json';
+import { nombreCorto } from '../lib/pais';
 
 interface Props {
   title: string;
@@ -39,7 +41,9 @@ const imagenAbsoluta = imagen ? (imagen.startsWith('http') ? imagen : `${dominio
 const noindex = !indexar || !indexarWeb;
 // Clases del <body> como en WordPress: los estilos originales de OceanWP y Elementor dependen de ellas
 // (fondo de paisaje, hoja centrada de 942 px, cabecera, ajustes generales de Elementor…).
-// Las migas siguen en los datos para Google pero no se ven, como en la web de ahora.
+// Migas visibles encima del contenido desde el 02-12-2026 (cambios-aprobados.json → migas_visibles); la última, con el nombre corto de la página.
+const migasVisibles = (cambios as any).migas_visibles?.activo && migas.length > 1;
+const migasEnlazadas = migas.slice(0, -1).map((m) => ({ nombre: m.nombre, url: m.url.replace(/^https?:\/\/[^/]+/, '') || '/' }));
 const claseBody = [
   ruta === '/' ? 'home' : '', 'page-template-default page', idPagina ? `page-id-${idPagina}` : '',
   'wp-custom-logo oceanwp-theme dropdown-mobile boxed-layout wrap-boxshadow medium-header-style default-breakpoint content-full-width content-max-width has-topbar page-header-disabled elementor-default elementor-kit-10',
@@ -105,6 +109,7 @@ const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graf
     {idModelo && <link rel="stylesheet" href={`/original/post-${idModelo}.css`} />}
     {idPagina && <link rel="stylesheet" href={`/original/post-${idPagina}.css`} />}
     <link rel="stylesheet" href="/original/puente.css" />
+    {(site as any).diseno?.mejoras && <link rel="stylesheet" href="/original/mejoras.css" />}
     {site.analytics.adsense && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.analytics.adsense}`} crossorigin="anonymous"></script>}
     <script type="application/ld+json" set:html={jsonld} />
   </head>
@@ -119,6 +124,14 @@ const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graf
           <div id="content" class="site-content clr">
             <article class="single-page-article clr">
               <div class="entry clr">
+                {migasVisibles && (
+                  <nav class="migas" aria-label="Estás en">
+                    <ol>
+                      {migasEnlazadas.map((m) => <li><a href={m.url}>{m.nombre}</a></li>)}
+                      <li aria-current="page">{nombreCorto(title)}</li>
+                    </ol>
+                  </nav>
+                )}
                 {fechaVisible && <p class="actualizada">Actualizado el <time datetime={actualizada}>{fechaVisible}</time></p>}
                 <slot />
               </div>

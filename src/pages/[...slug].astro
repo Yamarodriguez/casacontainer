@@ -5,6 +5,7 @@
 import Base from '../layouts/Base.astro';
 import Nodo from '../components/elementor/Nodo.astro';
 import Resumen from '../components/Resumen.astro';
+import OtrasCiudades from '../components/OtrasCiudades.astro';
 import { seoDe } from '../lib/seo';
 import { migasDe } from '../lib/migas';
 import { faqDe, faqJsonLd } from '../lib/faq';
@@ -75,4 +76,5 @@ const datos = [...servicio, ...articulo, ...faqJsonLd(faqDe(data.blocks, data.sl
     </div>
   )}
   {r && <Resumen r={r} />}
+  {!data.legal && <OtrasCiudades slug={data.slug} menu={data.menu} />}
 </Base>
