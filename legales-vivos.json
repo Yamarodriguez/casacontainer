@@ -1,0 +1,17 @@
+{
+ "aviso-legal": {
+  "title": "Aviso Legal",
+  "url": "https://casacontainer.info/aviso-legal/",
+  "html": ""
+ },
+ "politica-de-privacidad": {
+  "title": "Política de Privacidad",
+  "url": "https://casacontainer.info/politica-de-privacidad/",
+  "html": ""
+ },
+ "politica-de-cookies": {
+  "title": "Política de Cookies",
+  "url": "https://casacontainer.info/politica-de-cookies/",
+  "html": ""
+ }
+}

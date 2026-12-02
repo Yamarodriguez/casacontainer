@@ -1,0 +1,24 @@
+---
+// Pie: logo y el menú de pie del original (src/data/menus.json → pie), sin textos nuevos.
+import site from '../data/site.json';
+import menus from '../data/menus.json';
+const pie = ((menus as any).pie ?? []) as { label: string; url: string }[];
+const legal = pie.filter((i) => /politica|aviso-legal/.test(i.url));
+const otros = pie.filter((i) => !legal.includes(i));
+---
+<footer class="pie">
+  <div class="contenedor">
+    <div>
+      <a href="/" class="logo-pie"><img loading="lazy" decoding="async" width={site.logo.w} height={site.logo.h} src={site.logo.src} alt={site.logo.alt} /></a>
+      {site.descripcion && <p>{site.descripcion}</p>}
+      {site.correo && <p><a href={`mailto:${site.correo}`}>{site.correo}</a></p>}
+    </div>
+    {otros.length > 0 && <ul>{otros.map((i) => <li><a href={i.url}>{i.label}</a></li>)}</ul>}
+  </div>
+  <div class="legal">
+    <div class="contenedor">
+      <span>{site.nombre}</span>
+      <ul>{legal.map((i) => <li><a href={i.url}>{i.label}</a></li>)}</ul>
+    </div>
+  </div>
+</footer>

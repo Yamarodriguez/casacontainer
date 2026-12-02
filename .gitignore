@@ -1,0 +1,14 @@
+node_modules/
+/dist/
+/dist-auditoria/
+.astro/
+*.log
+referencia/
+informes/*.json
+capturas/
+.claude/
+origen/
+kit/
+marca/
+borradores/
+estilos-wordpress/

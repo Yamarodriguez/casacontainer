@@ -1,0 +1,70 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# --- Caché: estilos, tipografías y fotos no cambian de nombre al cambiar de contenido ---
+[[headers]]
+  for = "/diseno/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+# --- La copia en netlify.app redirigirá al dominio para que Google no la vea como duplicada.
+# APAGADO hasta la Fase 7 (se enciende con el dominio ya publicado; poner el nombre real del sitio).
+# [[redirects]]
+#   from = "https://NOMBRE-DEL-SITIO.netlify.app/*"
+#   to = "https://casacontainer.info/:splat"
+#   status = 301
+#   force = true
+
+# --- Direcciones de la web antigua en WordPress ---
+# Las fotos tenían la ruta /wp-content/uploads/AAAA/MM/foto.jpg y ahora están en /img/AAAA/MM/.
+# Conserva el posicionamiento en Google Imágenes y los enlaces de otras webs.
+[[redirects]]
+  from = "/wp-content/uploads/*"
+  to = "/img/:splat"
+  status = 301
+
+# Mapas del sitio de Yoast que Google ya conoce -> el mapa nuevo.
+[[redirects]]
+  from = "/sitemap_index.xml"
+  to = "/sitemap.xml"
+  status = 301
+[[redirects]]
+  from = "/page-sitemap.xml"
+  to = "/sitemap.xml"
+  status = 301
+
+# Páginas que en WordPress ya redirigían (en cadena): ahora 301 directo al destino final
+# (aprobado el 01-12-2026, src/data/cambios-aprobados.json → redirecciones).
+[[redirects]]
+  from = "/elda/"
+  to = "/villareal/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/siero/"
+  to = "/villareal/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/san-bartolome-de-tirajana/"
+  to = "/calvia/"
+  status = 301
+  force = true
+
+# Feed de WordPress (no hay blog) -> portada.
+[[redirects]]
+  from = "/feed/*"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/comments/feed/*"
+  to = "/"
+  status = 301

@@ -1,0 +1,71 @@
+{
+ "_nota": "Fallos de la web original (inventario del 01-12-2026). Ninguno se cambia sin el visto bueno del usuario; los comprobadores los conocen para no contarlos como fallos de la migración.",
+ "paginas_con_error_500": {
+  "descripcion": "Ninguna página da error 500 en la web viva.",
+  "paginas": []
+ },
+ "varios_h1": {
+  "descripcion": "Ninguna página tiene más de un H1.",
+  "paginas": {}
+ },
+ "fotos_que_no_existen": {
+  "descripcion": "Ninguna: las 340 fotos del contenido se bajaron.",
+  "fotos": []
+ },
+ "botones_sin_destino": {
+  "descripcion": "Botones del original que no llevan a ninguna página. El usuario decidió dejarlos igual el 01-12-2026 hasta decir adónde van.",
+  "botones": {
+   "Interior": "/por-dentro/",
+   "Haz clic aquí": "/proyecto-casa-contenedor/"
+  }
+ },
+ "pagina_en_obras": {
+  "descripcion": "/100m2/ dice «Estamos realizando modificaciones en esta pestaña…». Se deja igual.",
+  "paginas": [
+   "100m2"
+  ]
+ },
+ "legales_vacias_en_el_xml": {
+  "descripcion": "Las 3 legales están vacías en el XML (las pinta el plugin Adapta RGPD). Su texto sale tal cual de la web viva (referencia/).",
+  "paginas": [
+   "aviso-legal",
+   "politica-de-privacidad",
+   "politica-de-cookies"
+  ]
+ },
+ "paginas_que_redirigen": {
+  "descripcion": "Elda, Siero y San Bartolomé existen en el XML pero en la web viva redirigen. No se publican: 301 en netlify.toml (cambios-aprobados.json).",
+  "paginas": [
+   "elda",
+   "siero",
+   "san-bartolome-de-tirajana"
+  ]
+ },
+ "cookies_vacia": {
+  "descripcion": "La política de cookies está vacía también en la web viva (01-12-2026). Se publica igual de vacía hasta que el usuario decida.",
+  "paginas": [
+   "politica-de-cookies"
+  ]
+ },
+ "imagenes_externas_rotas": {
+  "descripcion": "En /planos/ hay 5 imágenes que apuntan a chat.openai.com (pegadas de ChatGPT): no cargan tampoco en la web viva. Se dejan igual hasta que el usuario decida.",
+  "paginas": [
+   "planos"
+  ],
+  "urls": [
+   "https://chat.openai.com/c/imagen1.jpg",
+   "https://chat.openai.com/c/imagen2.jpg",
+   "https://chat.openai.com/c/imagen3.jpg"
+  ]
+ },
+ "buscador_en_texto": {
+  "descripcion": "En /empresas-de-construccion-de-casas-con-contenedores-maritimos/ el texto trae el shortcode [wpdreams_ajaxsearchlite] (buscador del plugin Ajax Search Lite). Sale como texto, igual que lo guarda WordPress. Aviso, no fallo.",
+  "paginas": [
+   "empresas-de-construccion-de-casas-con-contenedores-maritimos"
+  ]
+ },
+ "paginas_sin_enlaces": {
+  "descripcion": "Páginas de ciudades de España a las que no enlaza ninguna otra página ni ningún menú en la web viva (solo están en el mapa del sitio). /calvia/ y /villareal/ solo las enlazaban /elda/, /siero/ y /san-bartolome-de-tirajana/, que ya redirigen. Encontradas en la auditoría de la Fase 4 (01-12-2026). No se añaden enlaces sin el visto bueno del usuario. Resuelto el 02-12-2026: el usuario aprobó añadirlas al menú de España (cambios-aprobados.json → menu_anadidos).",
+  "paginas": []
+ }
+}

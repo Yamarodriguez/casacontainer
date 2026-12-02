@@ -1,0 +1,63 @@
+{
+ "_nota": "Cambios del original aprobados por el usuario el 01-12-2026 («Haz los arreglos»). Ningún texto cambia: solo destinos de enlaces y redirecciones. Los aplica scripts/extraer-xml.mjs al contenido y scripts/erratas.mjs al original antes de comparar. Para deshacer uno, se quita de aquí y se ejecuta npm run generar.",
+ "fecha": "2026-12-01",
+ "enlaces_rotos": {
+  "descripcion": "Enlaces a páginas que no existen → la página buena. /españa/ da 404 en WordPress (15 páginas); /Valencia/ funciona en WordPress pero en la web nueva distingue mayúsculas.",
+  "cambios": {
+   "/españa/": "/espana/",
+   "/Valencia/": "/valencia/"
+  }
+ },
+ "botones_sin_destino": {
+  "descripcion": "«Interior» (/por-dentro/) y «Haz clic aquí» (/proyecto-casa-contenedor/) no llevan a ningún sitio. Se dejan igual hasta que el usuario diga adónde.",
+  "por_texto": {}
+ },
+ "redirecciones": {
+  "descripcion": "Páginas que en la web viva ya redirigen (en cadena). No se publican: 301 directo al destino final en netlify.toml (Fase 2).",
+  "cambios": {
+   "/elda/": "/villareal/",
+   "/siero/": "/villareal/",
+   "/san-bartolome-de-tirajana/": "/calvia/"
+  }
+ },
+ "menu_anadidos": {
+  "descripcion": "Aprobado por el usuario el 02-12-2026 («Sí, añádelas»): 25 ciudades de España a las que no enlazaba ninguna página ni menú en la web viva se añaden al final del desplegable «Provincias» del menú de España, con su título de WordPress. Ningún texto cambia. Lo aplica src/components/Header.astro.",
+  "menu": "espana",
+  "desplegable": "Provincias",
+  "paginas": [
+   "adeje",
+   "alcoy",
+   "aranjuez",
+   "arganda-del-rey",
+   "arrecife",
+   "boadilla-del-monte",
+   "calvia",
+   "colmenar-viejo",
+   "ferrol",
+   "granadilla-de-abona",
+   "granollers",
+   "irun",
+   "la-linea-de-la-concepcion",
+   "linares",
+   "merida",
+   "motril",
+   "pinto",
+   "ponferrada",
+   "ricon-de-la-victoria",
+   "san-vicente-del-raspeig",
+   "sardanona-del-valles",
+   "torrelavega",
+   "tres-cantos",
+   "utrera",
+   "villareal"
+  ]
+ },
+ "correo_spf": {
+  "descripcion": "En la Fase 7, cambiar el SPF de OVH de «v=spf1 -all» a «v=spf1 include:mx.ovh.com ~all» para que lleguen los correos del dominio. Se comprueba antes en el panel de OVH."
+ },
+ "errata_datos_google": {
+  "descripcion": "Aprobado por el usuario el 02-12-2026 («Sí, corrígelo»): en los datos para Google (no se ven en la web), el nombre alternativo de la empresa pasa de «casas con contendores» a «casas con contenedores». Está en src/data/site.json → yoast.",
+  "antes": "casas con contendores",
+  "despues": "casas con contenedores"
+ }
+}

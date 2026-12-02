@@ -1,0 +1,78 @@
+---
+// Todas las páginas (también la portada) salen de src/content/pages/*.json, con
+// la misma URL que en WordPress y el mismo aspecto: el árbol de Elementor se pinta
+// con sus clases y su fichero de estilos post-<id>.css.
+import Base from '../layouts/Base.astro';
+import Nodo from '../components/elementor/Nodo.astro';
+import Resumen from '../components/Resumen.astro';
+import { seoDe } from '../lib/seo';
+import { migasDe } from '../lib/migas';
+import { faqDe, faqJsonLd } from '../lib/faq';
+import { textoLegal } from '../lib/legales';
+import { sinIndexar } from '../lib/indexar';
+import articulos from '../data/articulos.json';
+import site from '../data/site.json';
+
+export async function getStaticPaths() {
+  const { paginas } = await import('../lib/paginas');
+  return paginas.map((data: any) => {
+    const ruta = new URL(data.url).pathname.replace(/^\/|\/$/g, '');
+    return { params: { slug: ruta || undefined }, props: { data } };
+  });
+}
+
+const { data } = Astro.props as { data: any };
+const seo = seoDe(data.slug);
+const h1 = data.blocks.find((b: any) => b.type === 'heading' && b.tag === 'h1');
+const nombre = (h1?.text || data.title).replace(/<[^>]+>/g, '');
+const r = data.resumen;
+const legal = data.legal ? textoLegal(data.slug) : null;
+// La primera foto del contenido se carga con prioridad (suele ser lo más grande que se ve al entrar: LCP)
+const primeraFoto = data.blocks.findIndex((b: any) => b.type === 'image');
+const servicio = r ? [{ '@type': 'Service', serviceType: r.tipo, areaServed: r.area, description: r.descripcion, provider: { '@id': 'https://casacontainer.info/#empresa' }, ...(r.imagen ? { image: `https://casacontainer.info${r.imagen}` } : {}) }] : [];
+// Artículos (src/data/articulos.json): se marcarían como Article para Google, con las
+// fechas de WordPress. En casacontainer la lista está vacía: ninguna página es un artículo.
+const esArticulo = [...articulos.estilos, ...articulos.profesiones, ...articulos.otros].includes(data.slug);
+const iso = (f?: string) => (f && /^\d{4}-\d\d-\d\d/.test(f) ? f.replace(' ', 'T') + 'Z' : undefined);
+const fotoArticulo = seo.imagen || data.foto_destacada;
+const articulo = esArticulo ? [{
+  '@type': 'Article', '@id': `${data.url}#articulo`, headline: nombre.slice(0, 110), inLanguage: 'es',
+  mainEntityOfPage: { '@id': `${data.url}#pagina` },
+  ...(iso(data.fecha_gmt) ? { datePublished: iso(data.fecha_gmt) } : {}),
+  ...(iso(data.modificada_gmt) ? { dateModified: iso(data.modificada_gmt) } : {}),
+  author: { '@id': 'https://casacontainer.info/#empresa' }, publisher: { '@id': 'https://casacontainer.info/#empresa' },
+  ...(fotoArticulo ? { image: fotoArticulo.startsWith('http') ? fotoArticulo : `https://casacontainer.info${fotoArticulo}` } : {}),
+}] : [];
+const datos = [...servicio, ...articulo, ...faqJsonLd(faqDe(data.blocks, data.slug), data.url)];
+---
+<Base
+  title={seo.titulo || data.titulo_seo || data.title}
+  description={seo.descripcion || data.meta_description}
+  canonical={data.url}
+  menu={data.menu}
+  logo={data.logo}
+  idPagina={data.legal ? undefined : data.id}
+  idModelo={data.modelo_id}
+  imagen={seo.imagen || data.foto_destacada || site.logo.src}
+  ogTitulo={seo.ogTitulo}
+  ogDescripcion={seo.ogDescripcion}
+  migas={migasDe(data.url, nombre, data.menu)}
+  fechas={{ publicada: data.fecha_gmt, modificada: data.modificada_gmt }}
+  indexar={!seo.noindex && !sinIndexar.has(data.slug)}
+  datos={datos}
+  actualizada={esArticulo ? iso(data.modificada_gmt) : undefined}
+  cierre={false}
+>
+  {data.h1_es_titulo && <h1 class="h1-titulo">{data.title}</h1>}
+  {data.legal ? (
+    <article class="pagina-simple">
+      <h1 class={legal ? undefined : 'h1-titulo'}>{data.title}</h1>
+      {legal && <Fragment set:html={legal} />}
+    </article>
+  ) : (
+    <div data-elementor-type="wp-page" data-elementor-id={data.id} class={`elementor elementor-${data.id}${data.modelo_id ? ` elementor-${data.modelo_id}` : ''}`}>
+      {data.elementor.map((n: any) => <Nodo n={n} blocks={data.blocks} primeraFoto={primeraFoto} pagina={data.slug} />)}
+    </div>
+  )}
+  {r && <Resumen r={r} />}
+</Base>

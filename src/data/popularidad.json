@@ -1,0 +1,765 @@
+{
+ "_nota": "Clics e impresiones por página en Search Console (solo 3 meses: 30-08 a 29-11-2026; pendiente el export de 16 meses). No se publica.",
+ "paginas": {
+  "cordoba-argentina": {
+   "clics": 19,
+   "impresiones": 1243
+  },
+  "tucuman": {
+   "clics": 18,
+   "impresiones": 2155
+  },
+  "chihuahua": {
+   "clics": 11,
+   "impresiones": 504
+  },
+  "argentina": {
+   "clics": 6,
+   "impresiones": 100
+  },
+  "corrientes": {
+   "clics": 6,
+   "impresiones": 342
+  },
+  "paraguay": {
+   "clics": 6,
+   "impresiones": 73
+  },
+  "40-pies": {
+   "clics": 4,
+   "impresiones": 151
+  },
+  "mendoza": {
+   "clics": 4,
+   "impresiones": 126
+  },
+  "panama": {
+   "clics": 3,
+   "impresiones": 370
+  },
+  "proyecto-casa-contenedor": {
+   "clics": 3,
+   "impresiones": 262
+  },
+  "20-pies": {
+   "clics": 3,
+   "impresiones": 105
+  },
+  "veracruz": {
+   "clics": 3,
+   "impresiones": 100
+  },
+  "container-hotel": {
+   "clics": 2,
+   "impresiones": 63
+  },
+  "mar-del-plata": {
+   "clics": 2,
+   "impresiones": 55
+  },
+  "chiapas": {
+   "clics": 2,
+   "impresiones": 70
+  },
+  "bolivia": {
+   "clics": 2,
+   "impresiones": 53
+  },
+  "ponferrada": {
+   "clics": 2,
+   "impresiones": 34
+  },
+  "vizcaya": {
+   "clics": 2,
+   "impresiones": 21
+  },
+  "san-sebastian-de-los-reyes": {
+   "clics": 2,
+   "impresiones": 15
+  },
+  "lleida": {
+   "clics": 2,
+   "impresiones": 7
+  },
+  "alicante": {
+   "clics": 1,
+   "impresiones": 942
+  },
+  "cantabria": {
+   "clics": 1,
+   "impresiones": 423
+  },
+  "tenerife": {
+   "clics": 1,
+   "impresiones": 329
+  },
+  "barcelona": {
+   "clics": 1,
+   "impresiones": 330
+  },
+  "tarragona": {
+   "clics": 1,
+   "impresiones": 251
+  },
+  "madrid": {
+   "clics": 1,
+   "impresiones": 246
+  },
+  "costa-rica": {
+   "clics": 1,
+   "impresiones": 225
+  },
+  "valencia": {
+   "clics": 1,
+   "impresiones": 219
+  },
+  "ecuador": {
+   "clics": 1,
+   "impresiones": 213
+  },
+  "colombia": {
+   "clics": 1,
+   "impresiones": 213
+  },
+  "fotos": {
+   "clics": 1,
+   "impresiones": 204
+  },
+  "chile": {
+   "clics": 1,
+   "impresiones": 162
+  },
+  "bogota": {
+   "clics": 1,
+   "impresiones": 142
+  },
+  "puebla": {
+   "clics": 1,
+   "impresiones": 332
+  },
+  "uruguay": {
+   "clics": 1,
+   "impresiones": 130
+  },
+  "la-plata": {
+   "clics": 1,
+   "impresiones": 104
+  },
+  "asturias": {
+   "clics": 1,
+   "impresiones": 101
+  },
+  "index": {
+   "clics": 1,
+   "impresiones": 98
+  },
+  "entre-rios": {
+   "clics": 1,
+   "impresiones": 254
+  },
+  "medellin": {
+   "clics": 1,
+   "impresiones": 60
+  },
+  "casa-con-4-contenedores": {
+   "clics": 1,
+   "impresiones": 50
+  },
+  "rosario": {
+   "clics": 1,
+   "impresiones": 45
+  },
+  "nuevo-leon": {
+   "clics": 1,
+   "impresiones": 45
+  },
+  "peru": {
+   "clics": 1,
+   "impresiones": 38
+  },
+  "oficina-container": {
+   "clics": 1,
+   "impresiones": 34
+  },
+  "oaxaca": {
+   "clics": 1,
+   "impresiones": 67
+  },
+  "motril": {
+   "clics": 1,
+   "impresiones": 26
+  },
+  "michoacan": {
+   "clics": 1,
+   "impresiones": 109
+  },
+  "guanajuato": {
+   "clics": 1,
+   "impresiones": 37
+  },
+  "castellon": {
+   "clics": 1,
+   "impresiones": 29
+  },
+  "container-gym": {
+   "clics": 1,
+   "impresiones": 18
+  },
+  "pergolas": {
+   "clics": 1,
+   "impresiones": 17
+  },
+  "andalucia": {
+   "clics": 1,
+   "impresiones": 11
+  },
+  "jalisco": {
+   "clics": 1,
+   "impresiones": 9
+  },
+  "huesca": {
+   "clics": 1,
+   "impresiones": 6
+  },
+  "navarra": {
+   "clics": 1,
+   "impresiones": 6
+  },
+  "terrassa": {
+   "clics": 1,
+   "impresiones": 5
+  },
+  "pamplona": {
+   "clics": 1,
+   "impresiones": 5
+  },
+  "leganes": {
+   "clics": 1,
+   "impresiones": 4
+  },
+  "caceres": {
+   "clics": 1,
+   "impresiones": 4
+  },
+  "aranjuez": {
+   "clics": 1,
+   "impresiones": 3
+  },
+  "alcoy": {
+   "clics": 1,
+   "impresiones": 2
+  },
+  "precios": {
+   "clics": 0,
+   "impresiones": 881
+  },
+  "disenos": {
+   "clics": 0,
+   "impresiones": 795
+  },
+  "container-bar": {
+   "clics": 0,
+   "impresiones": 614
+  },
+  "ciudad-de-mexico": {
+   "clics": 0,
+   "impresiones": 578
+  },
+  "container": {
+   "clics": 0,
+   "impresiones": 529
+  },
+  "las-rozas-de-madrid": {
+   "clics": 0,
+   "impresiones": 509
+  },
+  "sevilla": {
+   "clics": 0,
+   "impresiones": 467
+  },
+  "malaga": {
+   "clics": 0,
+   "impresiones": 427
+  },
+  "murcia": {
+   "clics": 0,
+   "impresiones": 417
+  },
+  "comunidad-valenciana": {
+   "clics": 0,
+   "impresiones": 396
+  },
+  "interior": {
+   "clics": 0,
+   "impresiones": 385
+  },
+  "mexico": {
+   "clics": 0,
+   "impresiones": 384
+  },
+  "cordoba": {
+   "clics": 0,
+   "impresiones": 370
+  },
+  "casa-en-un-contenedor": {
+   "clics": 0,
+   "impresiones": 327
+  },
+  "las-palmas": {
+   "clics": 0,
+   "impresiones": 321
+  },
+  "cadiz": {
+   "clics": 0,
+   "impresiones": 317
+  },
+  "planos": {
+   "clics": 0,
+   "impresiones": 288
+  },
+  "almeria": {
+   "clics": 0,
+   "impresiones": 258
+  },
+  "ciudad-real": {
+   "clics": 0,
+   "impresiones": 277
+  },
+  "canarias": {
+   "clics": 0,
+   "impresiones": 246
+  },
+  "guayaquil": {
+   "clics": 0,
+   "impresiones": 220
+  },
+  "santander": {
+   "clics": 0,
+   "impresiones": 193
+  },
+  "por-dentro": {
+   "clics": 0,
+   "impresiones": 169
+  },
+  "galicia": {
+   "clics": 0,
+   "impresiones": 156
+  },
+  "baratas": {
+   "clics": 0,
+   "impresiones": 152
+  },
+  "quito": {
+   "clics": 0,
+   "impresiones": 145
+  },
+  "elche": {
+   "clics": 0,
+   "impresiones": 127
+  },
+  "catalogo": {
+   "clics": 0,
+   "impresiones": 119
+  },
+  "segovia": {
+   "clics": 0,
+   "impresiones": 111
+  },
+  "venezuela": {
+   "clics": 0,
+   "impresiones": 100
+  },
+  "toledo": {
+   "clics": 0,
+   "impresiones": 96
+  },
+  "ventajas-y-desventajas-casas-contenedores": {
+   "clics": 0,
+   "impresiones": 93
+  },
+  "badajoz": {
+   "clics": 0,
+   "impresiones": 82
+  },
+  "san-vicente-del-raspeig": {
+   "clics": 0,
+   "impresiones": 82
+  },
+  "permisos": {
+   "clics": 0,
+   "impresiones": 78
+  },
+  "neuquen": {
+   "clics": 0,
+   "impresiones": 73
+  },
+  "salta": {
+   "clics": 0,
+   "impresiones": 67
+  },
+  "bilbao": {
+   "clics": 0,
+   "impresiones": 64
+  },
+  "ferrol": {
+   "clics": 0,
+   "impresiones": 63
+  },
+  "mallorca": {
+   "clics": 0,
+   "impresiones": 54
+  },
+  "empresas-de-construccion-de-casas-con-contenedores-maritimos": {
+   "clics": 0,
+   "impresiones": 53
+  },
+  "algeciras": {
+   "clics": 0,
+   "impresiones": 52
+  },
+  "espana": {
+   "clics": 0,
+   "impresiones": 51
+  },
+  "mostoles": {
+   "clics": 0,
+   "impresiones": 50
+  },
+  "santa-fe": {
+   "clics": 0,
+   "impresiones": 49
+  },
+  "granada": {
+   "clics": 0,
+   "impresiones": 49
+  },
+  "baleares": {
+   "clics": 0,
+   "impresiones": 45
+  },
+  "100m2": {
+   "clics": 0,
+   "impresiones": 41
+  },
+  "maldonado": {
+   "clics": 0,
+   "impresiones": 40
+  },
+  "torrelavega": {
+   "clics": 0,
+   "impresiones": 39
+  },
+  "casa-3-contenedores": {
+   "clics": 0,
+   "impresiones": 34
+  },
+  "casa-con-dos-contenedores": {
+   "clics": 0,
+   "impresiones": 33
+  },
+  "vitoria": {
+   "clics": 0,
+   "impresiones": 104
+  },
+  "el-puerto-de-santa-maria": {
+   "clics": 0,
+   "impresiones": 31
+  },
+  "la-coruna": {
+   "clics": 0,
+   "impresiones": 31
+  },
+  "tiempos-construccion-casas-con-contenedores": {
+   "clics": 0,
+   "impresiones": 29
+  },
+  "cartagena": {
+   "clics": 0,
+   "impresiones": 39
+  },
+  "catalunya": {
+   "clics": 0,
+   "impresiones": 29
+  },
+  "puerto-rico": {
+   "clics": 0,
+   "impresiones": 27
+  },
+  "container-piscina": {
+   "clics": 0,
+   "impresiones": 27
+  },
+  "guatemala": {
+   "clics": 0,
+   "impresiones": 25
+  },
+  "zaragoza": {
+   "clics": 0,
+   "impresiones": 25
+  },
+  "granollers": {
+   "clics": 0,
+   "impresiones": 59
+  },
+  "gijon": {
+   "clics": 0,
+   "impresiones": 19
+  },
+  "vigo": {
+   "clics": 0,
+   "impresiones": 18
+  },
+  "ibiza": {
+   "clics": 0,
+   "impresiones": 18
+  },
+  "soria": {
+   "clics": 0,
+   "impresiones": 17
+  },
+  "huelva": {
+   "clics": 0,
+   "impresiones": 17
+  },
+  "zamora": {
+   "clics": 0,
+   "impresiones": 17
+  },
+  "valladolid": {
+   "clics": 0,
+   "impresiones": 15
+  },
+  "camping-containers": {
+   "clics": 0,
+   "impresiones": 14
+  },
+  "burgos": {
+   "clics": 0,
+   "impresiones": 14
+  },
+  "guadalajara": {
+   "clics": 0,
+   "impresiones": 13
+  },
+  "buenos-aires": {
+   "clics": 0,
+   "impresiones": 12
+  },
+  "pontevedra": {
+   "clics": 0,
+   "impresiones": 12
+  },
+  "presupuesto-casa-contenedor": {
+   "clics": 0,
+   "impresiones": 12
+  },
+  "logrono": {
+   "clics": 0,
+   "impresiones": 10
+  },
+  "badalona": {
+   "clics": 0,
+   "impresiones": 9
+  },
+  "ourense": {
+   "clics": 0,
+   "impresiones": 9
+  },
+  "granadilla-de-abona": {
+   "clics": 0,
+   "impresiones": 27
+  },
+  "misiones": {
+   "clics": 0,
+   "impresiones": 8
+  },
+  "salamanca": {
+   "clics": 0,
+   "impresiones": 8
+  },
+  "lorca": {
+   "clics": 0,
+   "impresiones": 7
+  },
+  "reus": {
+   "clics": 0,
+   "impresiones": 7
+  },
+  "container-bodega": {
+   "clics": 0,
+   "impresiones": 7
+  },
+  "euskadi": {
+   "clics": 0,
+   "impresiones": 7
+  },
+  "merida": {
+   "clics": 0,
+   "impresiones": 7
+  },
+  "mijas": {
+   "clics": 0,
+   "impresiones": 7
+  },
+  "torrevieja": {
+   "clics": 0,
+   "impresiones": 7
+  },
+  "orense": {
+   "clics": 0,
+   "impresiones": 7
+  },
+  "boadilla-del-monte": {
+   "clics": 0,
+   "impresiones": 6
+  },
+  "getafe": {
+   "clics": 0,
+   "impresiones": 6
+  },
+  "palencia": {
+   "clics": 0,
+   "impresiones": 6
+  },
+  "oviedo": {
+   "clics": 0,
+   "impresiones": 6
+  },
+  "colmenar-viejo": {
+   "clics": 0,
+   "impresiones": 5
+  },
+  "gerona": {
+   "clics": 0,
+   "impresiones": 5
+  },
+  "teruel": {
+   "clics": 0,
+   "impresiones": 12
+  },
+  "rivas-vaciamadrid": {
+   "clics": 0,
+   "impresiones": 5
+  },
+  "aragon": {
+   "clics": 0,
+   "impresiones": 5
+  },
+  "alcala-de-henares": {
+   "clics": 0,
+   "impresiones": 4
+  },
+  "san-fernando": {
+   "clics": 0,
+   "impresiones": 11
+  },
+  "mataro": {
+   "clics": 0,
+   "impresiones": 4
+  },
+  "gipuzkoa": {
+   "clics": 0,
+   "impresiones": 4
+  },
+  "fuenlabrada": {
+   "clics": 0,
+   "impresiones": 4
+  },
+  "linares": {
+   "clics": 0,
+   "impresiones": 3
+  },
+  "telde": {
+   "clics": 0,
+   "impresiones": 3
+  },
+  "cuenca": {
+   "clics": 0,
+   "impresiones": 3
+  },
+  "la-rioja": {
+   "clics": 0,
+   "impresiones": 17
+  },
+  "adeje": {
+   "clics": 0,
+   "impresiones": 3
+  },
+  "jaen": {
+   "clics": 0,
+   "impresiones": 3
+  },
+  "casas-contenedores-hospitalet-de-llobregat": {
+   "clics": 0,
+   "impresiones": 10
+  },
+  "leon": {
+   "clics": 0,
+   "impresiones": 3
+  },
+  "alcorcon": {
+   "clics": 0,
+   "impresiones": 3
+  },
+  "arrecife": {
+   "clics": 0,
+   "impresiones": 3
+  },
+  "utrera": {
+   "clics": 0,
+   "impresiones": 2
+  },
+  "villareal": {
+   "clics": 0,
+   "impresiones": 2
+  },
+  "alcobendas": {
+   "clics": 0,
+   "impresiones": 2
+  },
+  "sanitarios": {
+   "clics": 0,
+   "impresiones": 2
+  },
+  "contenedor-para-almacenamiento": {
+   "clics": 0,
+   "impresiones": 2
+  },
+  "albacete": {
+   "clics": 0,
+   "impresiones": 2
+  },
+  "lugo": {
+   "clics": 0,
+   "impresiones": 2
+  },
+  "sabadell": {
+   "clics": 0,
+   "impresiones": 1
+  },
+  "girona": {
+   "clics": 0,
+   "impresiones": 1
+  },
+  "jerez-de-la-frontera": {
+   "clics": 0,
+   "impresiones": 1
+  },
+  "san-cristobal-de-la-laguna": {
+   "clics": 0,
+   "impresiones": 1
+  },
+  "el-ejido": {
+   "clics": 0,
+   "impresiones": 1
+  },
+  "marbella": {
+   "clics": 0,
+   "impresiones": 1
+  },
+  "avila": {
+   "clics": 0,
+   "impresiones": 1
+  }
+ }
+}

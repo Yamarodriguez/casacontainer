@@ -1,0 +1,35 @@
+{
+  "name": "casacontainer-info",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "extraer": "node --max-old-space-size=4096 scripts/extraer-xml.mjs origen/casacontainer.WordPress.2026-12-01.xml",
+    "bajar:referencia": "node scripts/bajar-referencia.mjs",
+    "bajar:fotos": "node scripts/bajar-fotos.mjs",
+    "medidas": "node scripts/medidas-imagenes.mjs",
+    "menus": "node scripts/menus-desde-referencia.mjs",
+    "seo": "node scripts/seo-desde-referencia.mjs",
+    "generar": "npm run extraer && npm run menus && npm run seo && node scripts/legales-desde-referencia.mjs && node scripts/indices-desde-referencia.mjs && node scripts/estilos-diseno.mjs && node scripts/anadidos.mjs && node scripts/paginas-nuevas.mjs",
+    "todo": "node scripts/todo.mjs",
+    "todo:visual": "node scripts/visual.mjs",
+    "estilos": "node scripts/bajar-estilos.mjs && node scripts/estilos-diseno.mjs",
+    "comprobar:web": "node scripts/comprobar-web.mjs",
+    "paginas-nuevas": "node scripts/paginas-nuevas.mjs",
+    "anadidos": "node scripts/anadidos.mjs",
+    "auditar": "node scripts/auditar-seo.mjs"
+  },
+  "dependencies": {
+    "astro": "4.16.7"
+  },
+  "devDependencies": {
+    "playwright": "1.64.1"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@4.69.2"
+  }
+}

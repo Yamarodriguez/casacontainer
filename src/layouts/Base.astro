@@ -1,0 +1,119 @@
+---
+// Plantilla de todas las páginas (diseño aprobado el 01-12-2026): barra superior,
+// cabecera, migas, contenido y pie. Estilos: /diseno/base.css (todo el diseño) +
+// /diseno/post-<id>.css (solo la colocación de cada página, sacada de Elementor).
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Cierre from '../components/Cierre.astro';
+import site from '../data/site.json';
+import diseno from '../data/diseno.json';
+import imagenes from '../data/imagenes.json';
+import { indexarWeb } from '../lib/indexar';
+import type { Miga } from '../lib/migas';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonical: string;
+  menu?: string;
+  logo?: string;
+  idPagina?: string; // id de WordPress: elige el post-<id>.css de Elementor
+  idModelo?: string; // páginas nuevas: colocación del bloque común (post-<id>.css de su página modelo)
+  imagen?: string;
+  ogTitulo?: string;
+  ogDescripcion?: string;
+  datos?: Record<string, unknown>[];
+  migas?: Miga[];
+  indexar?: boolean;
+  fechas?: { publicada?: string; modificada?: string }; // de WordPress, para WebPage
+  actualizada?: string; // ISO: fecha de actualización visible (solo artículos)
+  cierre?: boolean; // banda final de contacto (diseño 2)
+}
+const { title, description = '', canonical, menu, logo, idPagina, idModelo, imagen, ogTitulo, ogDescripcion, datos = [], migas = [], indexar = true, fechas, actualizada, cierre = false } = Astro.props as Props;
+const fechaVisible = actualizada ? new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(actualizada)) : '';
+const iso = (f?: string) => (f && /^\d{4}-\d\d-\d\d/.test(f) ? f.replace(' ', 'T') + 'Z' : undefined);
+const dominio = `https://${site.dominio}`;
+const ruta = canonical.replace(/^https?:\/\/[^/]+/, '') || '/';
+const imagenAbsoluta = imagen ? (imagen.startsWith('http') ? imagen : `${dominio}${imagen}`) : '';
+const noindex = !indexar || !indexarWeb;
+// Medidas de la imagen para compartir (las de nuestra copia en /img/), como las daba Yoast
+const medidas = imagen && !imagen.startsWith('http') ? (imagenes as Record<string, { w: number; h: number }>)[imagen] : undefined;
+const tipoImagen = /\.png$/i.test(imagen || '') ? 'image/png' : /\.webp$/i.test(imagen || '') ? 'image/webp' : /\.jpe?g$/i.test(imagen || '') ? 'image/jpeg' : '';
+
+// Datos estructurados: los mismos que publicaba Yoast en la web vieja (nombre, nombre
+// alternativo, descripción de la web y logo: site.json → yoast), más migas, fechas y
+// preguntas frecuentes. Nada que no esté ya en la web vieja.
+const yoast = (site as any).yoast ?? {};
+const empresa: Record<string, unknown> = {
+  '@type': 'Organization', '@id': `${dominio}/#empresa`, name: site.nombre, url: `${dominio}/`,
+  ...(yoast.empresa_nombre_alternativo ? { alternateName: yoast.empresa_nombre_alternativo } : {}),
+  logo: { '@type': 'ImageObject', '@id': `${dominio}/#logo`, url: `${dominio}${site.logo.src}`, width: site.logo.w, height: site.logo.h, caption: site.nombre },
+  image: { '@id': `${dominio}/#logo` },
+  ...(site.descripcion ? { description: site.descripcion } : {}),
+  ...(site.correo ? { email: site.correo } : {}),
+  ...(site.telefono ? { telephone: site.telefono } : {}),
+  ...(site.localidad ? { address: { '@type': 'PostalAddress', addressLocality: site.localidad, addressCountry: site.pais } } : {}),
+};
+const grafo: Record<string, unknown>[] = [
+  empresa,
+  { '@type': 'WebSite', '@id': `${dominio}/#web`, url: `${dominio}/`, name: site.nombre, ...(yoast.web_nombre_alternativo ? { alternateName: yoast.web_nombre_alternativo } : {}), ...(yoast.web_descripcion ? { description: yoast.web_descripcion } : {}), inLanguage: 'es', publisher: { '@id': `${dominio}/#empresa` } },
+  { '@type': 'WebPage', '@id': `${canonical}#pagina`, url: canonical, name: title, ...(description ? { description } : {}), isPartOf: { '@id': `${dominio}/#web` }, about: { '@id': `${dominio}/#empresa` }, inLanguage: 'es', ...(imagenAbsoluta ? { primaryImageOfPage: { '@type': 'ImageObject', url: imagenAbsoluta, ...(medidas ? { width: medidas.w, height: medidas.h } : {}) } } : {}), ...(iso(fechas?.publicada) ? { datePublished: iso(fechas?.publicada) } : {}), ...(iso(fechas?.modificada) ? { dateModified: iso(fechas?.modificada) } : {}), ...(migas.length > 1 ? { breadcrumb: { '@id': `${canonical}#migas` } } : {}) },
+  ...(migas.length > 1 ? [{ '@type': 'BreadcrumbList', '@id': `${canonical}#migas`, itemListElement: migas.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.nombre, item: m.url })) }] : []),
+  ...datos,
+];
+const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo });
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Modo de consentimiento de Google: en Europa (EEE, Reino Unido y Suiza) las cookies de
+        Analytics y anuncios esperan a que el lector acepte en el mensaje de privacidad de Google (AdSense →
+        Privacidad y mensajes), como pide la ley. En Latinoamérica y el resto, igual que en la web vieja. */}
+    {site.analytics.ga4 && <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.analytics.ga4}`}></script>}
+    {site.analytics.ga4 && <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','${site.analytics.ga4}');`} />}
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    {site.favicon && <link rel="icon" href={site.favicon} sizes="32x32" />}
+    {site.bing && <meta name="msvalidate.01" content={site.bing} />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={site.nombre} />
+    <meta property="og:title" content={ogTitulo || title} />
+    {(ogDescripcion || description) && <meta property="og:description" content={ogDescripcion || description} />}
+    <meta property="og:url" content={canonical} />
+    {imagenAbsoluta && <meta property="og:image" content={imagenAbsoluta} />}
+    {medidas && <meta property="og:image:width" content={String(medidas.w)} />}
+    {medidas && <meta property="og:image:height" content={String(medidas.h)} />}
+    {imagenAbsoluta && tipoImagen && <meta property="og:image:type" content={tipoImagen} />}
+    <meta name="twitter:card" content={imagenAbsoluta ? 'summary_large_image' : 'summary'} />
+    <link rel="preload" href="/diseno/fuentes/quicksand.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/diseno/base.css" />
+    {idModelo && <link rel="stylesheet" href={`/diseno/post-${idModelo}.css`} />}
+    {idPagina && <link rel="stylesheet" href={`/diseno/post-${idPagina}.css`} />}
+    {site.analytics.adsense && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.analytics.adsense}`} crossorigin="anonymous"></script>}
+    <script type="application/ld+json" set:html={jsonld} />
+  </head>
+  <body class={ruta === '/' ? 'portada' : undefined}>
+    <a class="salto" href="#contenido">Ir al contenido</a>
+    <div class="hoja">
+    <Header menu={menu} ruta={ruta} />
+    <main id="contenido" class="contenido">
+      {migas.length > 1 && (
+        <nav class="migas contenedor" aria-label="Estás en">
+          {fechaVisible && <p class="actualizada">Actualizado el <time datetime={actualizada}>{fechaVisible}</time></p>}
+          <ol>{migas.map((m, i) => <li>{i < migas.length - 1 ? <a href={m.url.replace(/^https?:\/\/[^/]+/, '')}>{m.nombre}</a> : <span aria-current="page">{m.nombre}</span>}</li>)}</ol>
+        </nav>
+      )}
+      <slot />
+    </main>
+    {cierre && diseno.cierre && <Cierre />}
+    <Footer />
+    </div>
+    <a href="#" class="subir" aria-label="Subir al principio de la página"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    <script is:inline src="/diseno/web.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+{
+ "nombre": "Casa container",
+ "dominio": "casacontainer.info",
+ "descripcion": "",
+ "_descripcion": "Vacía a propósito: el usuario no quiere textos nuevos. Si hace falta, se usa la descripción de Yoast de la portada.",
+ "logo": {
+  "src": "/img/2023/08/casa-contenedor.jpg",
+  "w": 500,
+  "h": 500,
+  "alt": "casa-contenedor"
+ },
+ "favicon": "/img/2023/09/cropped-container-casa-32x32.png",
+ "correo": "casacontainer@casacontainer.info",
+ "localidad": "",
+ "pais": "",
+ "telefono": "",
+ "whatsapp": "",
+ "horario": "",
+ "titular": {
+  "nombre": "",
+  "nif": "",
+  "direccion": "",
+  "_origen": "Las legales salen tal cual de la web viva (referencia/), con el titular que ya publican."
+ },
+ "analytics": {
+  "ga4": "G-1M6Z3PJ4QK",
+  "adsense": "ca-pub-7333712322602518",
+  "confirmados": {
+   "ga4": "G-1M6Z3PJ4QK",
+   "adsense": "ca-pub-7333712322602518",
+   "_cuando": "vistos en la portada viva y en ads.txt el 01-12-2026"
+  },
+  "_pendiente": "Confirmar si está activo el mensaje de privacidad de Google para Europa"
+ },
+ "indexar": false,
+ "_indexar": "Apagado hasta la Fase 7: se enciende antes de tocar el dominio.",
+ "bing": "",
+ "_bing": "No hay verificación de Bing en la web vieja.",
+ "_correo": "Es el correo que la web vieja enseña en la barra superior de todas las páginas (y al que avisan los formularios).",
+ "yoast": {
+  "web_descripcion": "Casas contenedores",
+  "web_nombre_alternativo": "casa contenedor",
+  "empresa_nombre_alternativo": "casas con contenedores",
+  "_origen": "Copiado de los datos estructurados de Yoast en la portada viva (referencia/index.html, 01-12-2026). El original decía «casas con contendores»; corregido a «contenedores» con el visto bueno del usuario el 02-12-2026."
+ }
+}
