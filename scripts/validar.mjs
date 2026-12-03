@@ -72,7 +72,7 @@ for (const f of ficheros) {
   }
   // Hasta la Fase 7 (site.indexar = false), todo con noindex. Después, solo las que ya lo llevaban (aviso legal y privacidad), gracias y 404.
   const sinIndice =/<meta name="robots" content="noindex/.test(html);
-  const debeIndexarse = site.indexar && !es404 && url !== '/gracias/' && !legales.has(url) && !sinIndexar.has(url);
+  const debeIndexarse = site.indexar && !es404 && !/^\/gracias\//.test(url) && !legales.has(url) && !sinIndexar.has(url);
   if (debeIndexarse && sinIndice) fallos.push(`${rel}: lleva noindex y debería indexarse`);
   if (!debeIndexarse && !sinIndice) fallos.push(`${rel}: debería llevar noindex`);
   if (/dearquitectura|contenedoresmaritimos/i.test(texto)) {

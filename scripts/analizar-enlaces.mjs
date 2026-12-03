@@ -17,7 +17,7 @@ const noindex = new Set(Object.entries(seo).filter(([, v]) => /noindex/.test(v.r
 const P = {};
 for (const f of paginas('dist')) {
   const ruta = rutaDe(f);
-  if (ruta === '/404/' || ruta === '/gracias/') continue;
+  if (ruta === '/404/' || /^\/gracias\//.test(ruta)) continue;
   const html = fs.readFileSync(f, 'utf8');
   const iMain = html.indexOf('<main id="main"'), iFoot = html.indexOf('<footer id="footer"');
   const zonas = { menu: html.slice(0, iMain), contenido: html.slice(iMain, iFoot), pie: html.slice(iFoot) };

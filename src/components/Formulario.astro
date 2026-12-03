@@ -6,7 +6,8 @@
 // campo y el recuadro de respuesta de colores.
 // - Antispam: campo trampa (netlify-honeypot) + el filtro de Netlify.
 // - Sin JavaScript: los campos llevan «required» (el navegador avisa) y el envío
-//   normal lleva a /gracias/ (noindex).
+//   normal lleva a /gracias/ o /gracias/catalogo/ (noindex), con el mensaje de cada formulario.
+// - Asunto del correo: «Presupuesto» o «Catalogo», como en WordPress (campo oculto «subject» de Netlify).
 // - El aviso por correo (a casacontainer@casacontainer.info, como el CF7 original) se configura en Netlify
 //   (Formularios → Notificaciones).
 // Dos formularios como en WordPress: «Presupuestos» (CF7 4686, botón «Enviar») y «Catalogo» (CF7 4709, botón «DESCARGAR»).
@@ -15,10 +16,15 @@ const { cf7 } = Astro.props as Props;
 const esCatalogo = cf7 === '4709';
 const nombre = esCatalogo ? 'catalogo' : 'presupuesto';
 const boton = esCatalogo ? 'DESCARGAR' : 'Enviar';
+// Asunto del aviso por correo y mensaje de «enviado»: los de cada formulario en WordPress.
+const asunto = esCatalogo ? 'Catalogo' : 'Presupuesto';
+const enviado = esCatalogo ? 'En este momento no se puede descargar, será enviado cuando este disponible. Gracias' : 'Gracias por tu mensaje. Ha sido enviado.';
+const destino = esCatalogo ? '/gracias/catalogo/' : '/gracias/';
 ---
 <div class="wpcf7 no-js" lang="es-ES" dir="ltr">
-<form name={nombre} method="post" action="/gracias/" class="wpcf7-form init" aria-label="Formulario de contacto" data-status="init" data-netlify="true" netlify-honeypot="campo-trampa" data-formulario>
+<form name={nombre} method="post" action={destino} class="wpcf7-form init" aria-label="Formulario de contacto" data-status="init" data-netlify="true" netlify-honeypot="campo-trampa" data-formulario data-enviado={enviado}>
 <input type="hidden" name="form-name" value={nombre} />
+<input type="hidden" name="subject" value={asunto} />
 <input type="hidden" name="pagina" value="" data-pagina />
 <p class="campo-trampa" hidden><input name="campo-trampa" tabindex="-1" autocomplete="off" aria-hidden="true" /></p>
 <p><label> Tu nombre<br />
@@ -43,15 +49,14 @@ const boton = esCatalogo ? 'DESCARGAR' : 'Enviar';
 </form>
 </div>
 <script>
-  // Textos de Contact Form 7 en español (los mismos que veía el visitante en WordPress).
+  // Textos de Contact Form 7 de la web de ahora (los de cada formulario en el XML de WordPress).
   const TXT = {
     obligatorio: 'Por favor, rellena este campo.',
     correo: 'Por favor, introduce una dirección de correo electrónico.',
     telefono: 'Por favor, introduce un número de teléfono.',
     aceptar: 'Debes aceptar los términos y condiciones antes de enviar tu mensaje.',
-    invalido: 'Uno o más campos tienen un error. Por favor, revisa e inténtalo de nuevo.',
-    enviado: 'Gracias por tu mensaje. Ha sido enviado.',
-    fallo: 'Hubo un error intentando enviar tu mensaje. Por favor, inténtalo de nuevo más tarde.',
+    invalido: 'Uno o más campos tienen un error. Por favor, revísalos e inténtalo de nuevo.',
+    fallo: 'Ha ocurrido un error al intentar enviar tu mensaje. Por favor, inténtalo de nuevo más tarde.',
   };
   document.querySelectorAll<HTMLFormElement>('form[data-formulario]').forEach((form) => {
     form.noValidate = true; // con JavaScript, avisos como Contact Form 7 en vez de los del navegador
@@ -106,7 +111,7 @@ const boton = esCatalogo ? 'DESCARGAR' : 'Enviar';
         if (!r.ok) throw new Error(String(r.status));
         form.reset();
         if (pagina) pagina.value = location.href;
-        estado('sent', TXT.enviado);
+        estado('sent', form.dataset.enviado || '');
       } catch {
         estado('failed', TXT.fallo);
       }

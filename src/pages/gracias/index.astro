@@ -1,13 +1,14 @@
 ---
-// Destino del envío del formulario cuando el navegador no tiene JavaScript.
-import Base from '../layouts/Base.astro';
-import site from '../data/site.json';
+// Destino del formulario «Presupuesto» cuando el navegador no tiene JavaScript (con JavaScript,
+// el aviso sale en el propio formulario). Texto: el mensaje de «enviado» de ese formulario en WordPress.
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
 const d = `https://${site.dominio}`;
 ---
 <Base indexar={false} title={`Mensaje enviado - ${site.nombre}`} canonical={`${d}/gracias/`} migas={[{ nombre: 'Inicio', url: `${d}/` }, { nombre: 'Mensaje enviado', url: `${d}/gracias/` }]}>
   <div class="pagina-simple centrada">
     <h1>Mensaje enviado</h1>
-    <p>Gracias por tu mensaje. Ha sido enviado y te responderemos lo antes posible.</p>
+    <p>Gracias por tu mensaje. Ha sido enviado.</p>
     <p><a class="elementor-button" href="/">Volver al inicio</a></p>
   </div>
 </Base>

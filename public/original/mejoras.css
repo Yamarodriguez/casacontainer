@@ -67,3 +67,9 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 #mobile-dropdown { border-top: 3px solid var(--cc-verde); box-shadow: 0 8px 20px rgba(0, 0, 0, .12); }
 #mobile-dropdown ul li a { border-color: var(--cc-borde); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .elementor-widget-image a img, .elementor-button { transition: none; } }
+
+/* Formularios (Fase 5, 03-12-2026): en la web de ahora el aviso de «enviado» sale en gris oscuro y
+   los avisos de cada campo en rojo, los dos sobre el fondo azul, y casi no se leen. Mismos textos, legibles. */
+.wpcf7 .wpcf7-response-output { color: #fff; font-weight: 600; border-radius: 6px; padding: .6em 1em; }
+.wpcf7 .wpcf7-not-valid-tip { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 4px; background: #fff; color: #b3261e; font-size: 13px; font-weight: 600; }
+.wpcf7 .wpcf7-not-valid { border-color: #ffb3ad !important; box-shadow: 0 0 0 2px rgba(255, 179, 173, .6); }
