@@ -73,3 +73,47 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 .wpcf7 .wpcf7-response-output { color: #fff; font-weight: 600; border-radius: 6px; padding: .6em 1em; }
 .wpcf7 .wpcf7-not-valid-tip { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 4px; background: #fff; color: #b3261e; font-size: 13px; font-weight: 600; }
 .wpcf7 .wpcf7-not-valid { border-color: #ffb3ad !important; box-shadow: 0 0 0 2px rgba(255, 179, 173, .6); }
+
+/* Segunda tanda de retoques (pedido el 04-12-2026: «más linda y profesional»). Las clases cc-* las
+   pone web.js en lo que cada página define con su propio identificador de Elementor. */
+
+/* Tarjetas (modelos, servicios…): blancas, con esquinas redondeadas y una sombra suave en vez del marco gris */
+.cc-tarjeta { box-shadow: 0 2px 10px rgba(20, 28, 36, .08) !important; border: 1px solid var(--cc-borde); border-radius: 10px; overflow: hidden; transition: box-shadow .2s, transform .2s; }
+.cc-tarjeta:hover { box-shadow: 0 10px 24px rgba(20, 28, 36, .16) !important; transform: translateY(-3px); }
+.cc-tarjeta .elementor-widget-image img { border-radius: 6px; }
+
+/* Cajas azules: una sombra limpia en vez del halo borroso */
+.cc-caja { box-shadow: 0 12px 32px rgba(37, 96, 145, .28) !important; }
+
+/* Botones verdes: un verde más serio, que se lee mejor, y algo de relieve */
+.elementor-button.cc-boton { background-color: var(--cc-verde-oscuro) !important; color: #fff !important; font-weight: 700; letter-spacing: .02em; box-shadow: 0 2px 6px rgba(20, 28, 36, .18); }
+.elementor-button.cc-boton:hover { background-color: #22652f !important; filter: none; box-shadow: 0 6px 14px rgba(20, 28, 36, .22); }
+
+/* Cabecera: una sombra muy suave debajo */
+#site-header { box-shadow: 0 2px 8px rgba(20, 28, 36, .05); }
+
+/* Títulos de la página: tinta oscura y una línea verde corta debajo del principal */
+.elementor-widget-heading h1.elementor-heading-title { color: var(--cc-tinta); }
+.elementor-widget-heading h1.elementor-heading-title::after { content: ''; display: block; width: 72px; height: 3px; margin: .3em auto 0; border-radius: 2px; background: var(--cc-verde); }
+
+/* Pie: el logo centrado y más pequeño, con su nombre debajo y no encima de la foto */
+#footer-widgets .footer-box.col-1 { width: 100%; float: none; text-align: center; }
+#footer-widgets .footer-box.col-2, #footer-widgets .footer-box.col-3, #footer-widgets .footer-box.col-4 { display: none; }
+#footer-widgets .wp-block-gallery { justify-content: center; }
+#footer-widgets .wp-block-gallery figure.wp-block-image { width: auto !important; flex-grow: 0 !important; display: block; }
+#footer-widgets .wp-block-gallery figure.wp-block-image img { width: 120px !important; border-radius: 8px; height: auto !important; margin: 0 auto; }
+#footer-widgets .wp-block-gallery.has-nested-images figure.wp-block-image figcaption { position: static; background: none; padding: 8px 0 0; font-size: 14px; }
+#footer-widgets .wp-block-gallery figcaption a { color: #e6eaee; text-decoration: none; font-weight: 600; }
+#footer-bottom #footer-bottom-inner { text-align: center; }
+#footer-bottom #footer-bottom-menu { float: none; width: 100%; text-align: center; }
+#footer-bottom #footer-bottom-menu ul { display: flex; flex-wrap: wrap; justify-content: center; float: none; }
+#footer-bottom #footer-bottom-menu a { color: #cfd6dc; }
+#footer-bottom #footer-bottom-menu a:hover { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .cc-tarjeta { transition: none; } .cc-tarjeta:hover { transform: none; } }
+
+/* Formularios: casillas con esquinas suaves y el botón con el verde de la marca */
+.wpcf7 input.wpcf7-text { border: 1px solid #b9c2ca !important; border-radius: 6px !important; background: #fff; transition: border-color .15s, box-shadow .15s; }
+.wpcf7 input.wpcf7-text:focus { border-color: var(--cc-verde-oscuro) !important; box-shadow: 0 0 0 3px rgba(63, 166, 82, .25); outline: none; }
+.wpcf7 input.wpcf7-submit { background-color: var(--cc-verde-oscuro) !important; color: #fff !important; border: 0 !important; border-radius: 6px !important; padding: 12px 26px !important; font-weight: 700; letter-spacing: .04em; box-shadow: 0 2px 6px rgba(20, 28, 36, .18); transition: background-color .15s, transform .15s; }
+.wpcf7 input.wpcf7-submit:hover { background-color: #22652f !important; transform: translateY(-1px); }
+.wpcf7 input[type="checkbox"] { accent-color: var(--cc-verde-oscuro); }

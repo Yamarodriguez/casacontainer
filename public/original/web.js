@@ -101,4 +101,18 @@
     window.addEventListener('scroll', ver, { passive: true }); ver();
     arriba.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   }
+
+  // Retoques de diseño (04-12-2026, public/original/mejoras.css): marca las tarjetas con marco gris,
+  // las cajas azules con halo y los botones verdes de Elementor, que cada página define con su propio
+  // identificador, para darles un estilo común. Solo añade clases: sin mejoras.css no cambia nada.
+  if (document.querySelector('link[href$="/mejoras.css"]')) {
+    document.querySelectorAll('#main .elementor-element-populated, #main .elementor-section').forEach(function (e) {
+      var s = getComputedStyle(e).boxShadow || '';
+      if (/inset/.test(s)) e.classList.add('cc-tarjeta');
+      else if (/rgba?\(37, 96, 145/.test(s)) e.classList.add('cc-caja');
+    });
+    document.querySelectorAll('#main .elementor-button').forEach(function (b) {
+      if (getComputedStyle(b).backgroundColor === 'rgb(97, 206, 112)') b.classList.add('cc-boton');
+    });
+  }
 })();

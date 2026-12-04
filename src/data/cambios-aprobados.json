@@ -135,6 +135,6 @@
   "activo": true
  },
  "diseno_mejoras": {
-  "descripcion": "Aprobado por el usuario el 02-12-2026 («Sí, súbelo todo», tras pedir «hazla un poco más profesional y bonita»): retoques de estilo encima del diseño original (fondo con velo, barra superior oscura, menú en una línea, texto con más aire y alineado a la izquierda, esquinas suaves, viñetas verdes…). Sin cambiar textos ni la colocación de Elementor. Está en public/original/mejoras.css; se apaga con site.json → diseno.mejoras = false."
+  "descripcion": "Aprobado por el usuario el 02-12-2026 («Sí, súbelo todo», tras pedir «hazla un poco más profesional y bonita»): retoques de estilo encima del diseño original (fondo con velo, barra superior oscura, menú en una línea, texto con más aire y alineado a la izquierda, esquinas suaves, viñetas verdes…). Sin cambiar textos ni la colocación de Elementor. Está en public/original/mejoras.css; se apaga con site.json → diseno.mejoras = false. Segunda tanda aprobada el 04-12-2026 («Sí, súbelo», tras pedir «más linda y profesional»; antes y después en informes/diseno-antes-despues-04-12.png): tarjetas blancas con sombra suave, cajas azules sin halo, botones y botón de formulario en verde oscuro, casillas del formulario redondeadas, línea verde bajo el título principal y pie centrado. web.js marca esos elementos con clases cc-* solo si mejoras.css está cargado."
  }
 }
