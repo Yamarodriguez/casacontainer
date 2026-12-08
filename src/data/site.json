@@ -10,6 +10,7 @@
   "alt": "casa-contenedor"
  },
  "favicon": "/img/2023/09/cropped-container-casa-32x32.png",
+ "netlify_sitio": "casacontainers",
  "correo": "casacontainer@casacontainer.info",
  "localidad": "",
  "pais": "",

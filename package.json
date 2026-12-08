@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/reglas-netlify.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "extraer": "node --max-old-space-size=4096 scripts/extraer-xml.mjs origen/casacontainer.WordPress.2026-12-01.xml",

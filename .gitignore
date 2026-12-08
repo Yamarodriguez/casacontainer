@@ -12,3 +12,6 @@ kit/
 marca/
 borradores/
 estilos-wordpress/
+# Datos en bruto de Search Console y listas completas de búsquedas de los estudios SEO: solo en local (el repositorio es público)
+informes/**/*.json
+informes/**/*.xlsx

@@ -8,4 +8,8 @@ import cambios from '../data/cambios-aprobados.json';
 import site from '../data/site.json';
 
 export const sinIndexar = new Set<string>((cambios as any).paginas_sin_indexar?.paginas ?? []);
-export const indexarWeb: boolean = site.indexar || process.env.AUDITORIA_INDEXAR === '1';
+// - Vistas previas de Netlify (deploy-preview, branch-deploy): siempre noindex, aunque el
+//   interruptor esté encendido, para que Google no vea copias de la web en …--casacontainers.netlify.app.
+//   Netlify pone CONTEXT al compilar; en local no existe y no cambia nada.
+export const vistaPrevia: boolean = !!process.env.CONTEXT && process.env.CONTEXT !== 'production';
+export const indexarWeb: boolean = !vistaPrevia && (site.indexar || process.env.AUDITORIA_INDEXAR === '1');

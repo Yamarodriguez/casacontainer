@@ -10,6 +10,7 @@ import site from '../data/site.json';
 import diseno from '../data/diseno.json';
 import imagenes from '../data/imagenes.json';
 import { indexarWeb } from '../lib/indexar';
+import { conVersion } from '../lib/version';
 import type { Miga } from '../lib/migas';
 import cambios from '../data/cambios-aprobados.json';
 import { nombreCorto } from '../lib/pais';
@@ -90,6 +91,9 @@ const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graf
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
     {site.favicon && <link rel="icon" href={site.favicon} sizes="32x32" />}
+    {/* Iconos de 192 y 180 px, como los enlazaba la web vieja (WordPress, icono del sitio): Google usa el de 192 en los resultados. */}
+    {site.favicon && <link rel="icon" href={site.favicon.replace('32x32', '192x192')} sizes="192x192" />}
+    {site.favicon && <link rel="apple-touch-icon" href={site.favicon.replace('32x32', '180x180')} />}
     {site.bing && <meta name="msvalidate.01" content={site.bing} />}
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta property="og:type" content="website" />
@@ -105,11 +109,11 @@ const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graf
     <meta name="twitter:card" content={imagenAbsoluta ? 'summary_large_image' : 'summary'} />
     {/* Estilos ORIGINALES de WordPress (tema OceanWP + Elementor + la hoja de cada página), tal cual:
         el usuario pidió el 02-12-2026 volver al aspecto de la web de ahora. Los monta scripts/estilos-originales.mjs. */}
-    <link rel="stylesheet" href="/original/original.css" />
-    {idModelo && <link rel="stylesheet" href={`/original/post-${idModelo}.css`} />}
-    {idPagina && <link rel="stylesheet" href={`/original/post-${idPagina}.css`} />}
-    <link rel="stylesheet" href="/original/puente.css" />
-    {(site as any).diseno?.mejoras && <link rel="stylesheet" href="/original/mejoras.css" />}
+    <link rel="stylesheet" href={conVersion('/original/original.css')} />
+    {idModelo && <link rel="stylesheet" href={conVersion(`/original/post-${idModelo}.css`)} />}
+    {idPagina && <link rel="stylesheet" href={conVersion(`/original/post-${idPagina}.css`)} />}
+    <link rel="stylesheet" href={conVersion('/original/puente.css')} />
+    {(site as any).diseno?.mejoras && <link rel="stylesheet" href={conVersion('/original/mejoras.css')} />}
     {site.analytics.adsense && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.analytics.adsense}`} crossorigin="anonymous"></script>}
     <script type="application/ld+json" set:html={jsonld} />
   </head>
@@ -145,6 +149,6 @@ const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graf
     </div>
     </div>
     <a aria-label="Hacer scroll a la parte superior de la página" href="#" id="scroll-top" class="scroll-top-right"><i class="fa fa-angle-up" aria-hidden="true"></i></a>
-    <script is:inline src="/original/web.js" defer></script>
+    <script is:inline src={conVersion('/original/web.js')} defer></script>
   </body>
 </html>

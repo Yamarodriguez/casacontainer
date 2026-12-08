@@ -5,7 +5,8 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# --- Caché: estilos, tipografías y fotos no cambian de nombre al cambiar de contenido ---
+# --- Caché. Los estilos y web.js de /original/ llevan ?v=<huella> en la dirección (src/lib/version.ts):
+# si cambian, la dirección cambia y el navegador baja el nuevo. Fotos y tipografías no cambian.
 [[headers]]
   for = "/original/*"
   [headers.values]
@@ -15,13 +16,9 @@
   [headers.values]
     Cache-Control = "public, max-age=2592000"
 
-# --- La copia en netlify.app redirigirá al dominio para que Google no la vea como duplicada.
-# APAGADO hasta la Fase 7 (se enciende con el dominio ya publicado; poner el nombre real del sitio).
-# [[redirects]]
-#   from = "https://NOMBRE-DEL-SITIO.netlify.app/*"
-#   to = "https://casacontainer.info/:splat"
-#   status = 301
-#   force = true
+# --- La copia en netlify.app -> dominio (301), las vistas previas con noindex y las direcciones
+# antiguas ?p=ID de WordPress: las escribe scripts/reglas-netlify.mjs en dist/_redirects al compilar.
+# La de netlify.app se enciende sola con el interruptor de Google (site.json → indexar), en la Fase 7.
 
 # --- Direcciones de la web antigua en WordPress ---
 # Las fotos tenían la ruta /wp-content/uploads/AAAA/MM/foto.jpg y ahora están en /img/AAAA/MM/.

@@ -40,4 +40,5 @@ SEO (Fase 4): datos de Yoast en site.json → yoast. npm run auditar (dentro de 
 Noindex como ahora: aviso legal y privacidad; cookies sí se indexa. FAQPage solo en la portada (3 preguntas repetidas en 211 páginas).
 25 ciudades sin enlaces añadidas a «Provincias» del menú de España (aprobado 02-12; cambios-aprobados.json → menu_anadidos, lo aplica Header.astro).
 «contendores» corregido en los datos para Google (aprobado 02-12). Dudas abiertas (informes/fase-4.md): mensaje UE, datos del aviso legal.
+04-12, aprobado, EN LOCAL SIN SUBIR (todo y visual a 0): arreglos técnicos del estudio SEO (cambios-aprobados.json → arreglos_tecnicos): 301 netlify.app al encender Google, noindex en vistas previas, favicon.ico, ?v= en /original/, ?p=ID (scripts/reglas-netlify.mjs; comprobar ?p= tras subir). Estudios (local): informes/estudio-seo-04-12/ y informes/analisis-seo-master-07-12/ (tareas.md).
 Restos sin efecto de la otra web: src/lib/paises.mjs, Relacionadas.astro (sin usar).

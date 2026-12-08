@@ -136,5 +136,15 @@
  },
  "diseno_mejoras": {
   "descripcion": "Aprobado por el usuario el 02-12-2026 («Sí, súbelo todo», tras pedir «hazla un poco más profesional y bonita»): retoques de estilo encima del diseño original (fondo con velo, barra superior oscura, menú en una línea, texto con más aire y alineado a la izquierda, esquinas suaves, viñetas verdes…). Sin cambiar textos ni la colocación de Elementor. Está en public/original/mejoras.css; se apaga con site.json → diseno.mejoras = false. Segunda tanda aprobada el 04-12-2026 («Sí, súbelo», tras pedir «más linda y profesional»; antes y después en informes/diseno-antes-despues-04-12.png): tarjetas blancas con sombra suave, cajas azules sin halo, botones y botón de formulario en verde oscuro, casillas del formulario redondeadas, línea verde bajo el título principal y pie centrado. web.js marca esos elementos con clases cc-* solo si mejoras.css está cargado."
+ },
+ "arreglos_tecnicos": {
+  "descripcion": "Arreglos técnicos para antes del cambio de dominio, del estudio SEO del 04-12-2026 (informes/estudio-seo-04-12/tecnico.md). Aprobados por el usuario el 04-12-2026 («Sí, hazlos»). No cambian textos ni aspecto.",
+  "cambios": [
+   "Copia en netlify.app -> dominio (301): la escribe scripts/reglas-netlify.mjs en dist/_redirects y se enciende sola con site.json → indexar (Fase 7). Nombre del sitio: site.json → netlify_sitio.",
+   "Vistas previas de Netlify (deploy-preview, branch-deploy): noindex en el HTML (src/lib/indexar.ts) y cabecera X-Robots-Tag: noindex (dist/_headers).",
+   "public/favicon.ico con el icono de la web (32 y 192 px, scripts/favicon-ico.mjs) y enlaces a los iconos de 192 y 180 px, como la web vieja.",
+   "Estilos y web.js de /original/ con ?v=<huella> (src/lib/version.ts) para que el navegador baje los nuevos al retocarlos.",
+   "Direcciones antiguas /?p=ID y /?page_id=ID -> su página (301 en dos saltos por /wp-id/ID), como hacía WordPress."
+  ]
  }
 }
