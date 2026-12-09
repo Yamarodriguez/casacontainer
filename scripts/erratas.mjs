@@ -15,13 +15,13 @@ export const aplicarErratas = (html) => html.replace(/<span class="eztoc-hide"[^
 // Cambios aprobados por Yama (src/data/cambios-aprobados.json), aplicados al original
 // para comparar: los botones rotos llevan a su nueva página y los textos quitados
 // (código pegado por error) desaparecen también del original.
-import { corregirNombres } from './textos-aprobados.mjs';
+import { corregirNombres, corregirFotosHtml } from './textos-aprobados.mjs';
 const CAMBIOS = JSON.parse(fs.readFileSync('src/data/cambios-aprobados.json', 'utf8'));
 const rotos = Object.entries(CAMBIOS.enlaces_rotos?.cambios ?? {});
 const quitados = CAMBIOS.quitar_textos?.bloques ?? [];
 const escapar = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export const aplicarCambios = (html, slug) => {
-  let h = corregirNombres(html);
+  let h = corregirFotosHtml(corregirNombres(html));
   for (const [de, a] of rotos) h = h.split(`casacontainer.info${de}"`).join(`casacontainer.info${a}"`);
   for (const q of quitados.filter((x) => x.pagina === slug)) h = h.replace(new RegExp(`<h1>\\s*${escapar(q.empieza)}\\s*</h1>`, 'g'), '');
   return h;

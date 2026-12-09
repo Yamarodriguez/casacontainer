@@ -182,5 +182,20 @@
   "cambios": {
    "contendores": "contenedores"
   }
+ },
+ "textos_de_fotos": {
+  "descripcion": "Aprobado por el usuario el 09-12-2026 («Sí, corrígelos»): el texto que describe la foto principal (alt) de las cuatro ciudades con el nombre mal escrito, con el nombre bien escrito y la misma forma. El nombre del fichero de la foto no cambia. Lo aplica scripts/textos-aprobados.mjs y los comparadores lo aplican también al original.",
+  "cambios": {
+   "Casa-Container-Ricon-de-la-victoria": "Casa-Container-Rincón-de-la-Victoria",
+   "Casa-Container-Torrejón-de-arroz": "Casa-Container-Torrejón-de-Ardoz",
+   "Casa-Container-Sardañona del valles": "Casa-Container-Sardañola del Vallés",
+   "Casa-Container-Villareal": "Casa-Container-Villarreal"
+  }
+ },
+ "titulos_limpios": {
+  "descripcion": "Aprobado por el usuario el 09-12-2026 («Sí, corrígelos»): la errata «contendores» corregida a «contenedores» en los títulos (el de Google y el de compartir). Solo estaba en /sanitarios/. El texto de las páginas no cambia. Lo aplica scripts/textos-aprobados.mjs.",
+  "cambios": {
+   "contendores": "contenedores"
+  }
  }
 }

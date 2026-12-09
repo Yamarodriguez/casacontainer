@@ -2,6 +2,8 @@
 // - nombres_corregidos: nombres de ciudad mal escritos -> bien escritos, en todo el texto
 //   (títulos, descripciones, encabezados, párrafos y menús). Nunca en direcciones ni nombres
 //   de fichero: se salta lo que va pegado a «-», «/», «=», «%» o «+».
+// - textos_de_fotos: texto de la foto (alt) con el nombre bien escrito (solo los textos exactos aprobados).
+// - titulos_limpios: títulos sin la errata «contendores».
 // - descripciones_limpias: en las descripciones (meta y para compartir), sin ✅ y con la errata corregida.
 //
 // Se usa de dos formas:
@@ -17,6 +19,15 @@ import { fileURLToPath } from 'node:url';
 const CAMBIOS = JSON.parse(fs.readFileSync('src/data/cambios-aprobados.json', 'utf8'));
 const NOMBRES = (CAMBIOS.nombres_corregidos?.cambios ?? []).map(({ de, a }) => [new RegExp(`(?<![\\-/=%+\\w])(?:${de})(?![\\-\\w])`, 'g'), a]);
 const LIMPIAS = CAMBIOS.descripciones_limpias ?? null;
+const FOTOS = CAMBIOS.textos_de_fotos?.cambios ?? {};
+const TITULOS = Object.entries(CAMBIOS.titulos_limpios?.cambios ?? {}).map(([de, a]) => [new RegExp(`\\b${de}\\b`, 'g'), a]);
+
+// Texto de la foto (alt) corregido: solo el texto exacto aprobado (textos_de_fotos).
+export const corregirFoto = (t) => (typeof t === 'string' && FOTOS[t] ? FOTOS[t] : t);
+// Lo mismo dentro de un HTML (para el original, antes de comparar).
+export const corregirFotosHtml = (h) => Object.entries(FOTOS).reduce((s, [de, a]) => s.split(`alt="${de}"`).join(`alt="${a}"`), h);
+// Títulos (de Google y de compartir) sin la errata aprobada (titulos_limpios).
+export const limpiarTitulo = (t) => (typeof t === 'string' ? TITULOS.reduce((s, [re, a]) => s.replace(re, a), t) : t);
 
 export const corregirNombres = (t) => (typeof t === 'string' ? NOMBRES.reduce((s, [re, a]) => s.replace(re, a), t) : t);
 
@@ -32,7 +43,7 @@ export const limpiarDescripcion = (t) => {
 const NO_TEXTO = new Set(['slug', 'slug_wp', 'url', 'href', 'href_original', 'src', 'srcset', 'id', 'modelo_id', 'logo', 'foto_destacada', 'imagen', 'fondos', 'elementor', 'menu']);
 const recorrer = (v, clave) => {
   if (NO_TEXTO.has(clave)) return v;
-  if (typeof v === 'string') return corregirNombres(v);
+  if (typeof v === 'string') return clave === 'alt' ? corregirFoto(corregirNombres(v)) : corregirNombres(v);
   if (Array.isArray(v)) return v.map((x) => recorrer(x, ''));
   if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, recorrer(x, k)]));
   return v;
@@ -54,10 +65,10 @@ function aplicar() {
   const seoNuevo = {};
   for (const [slug, s] of Object.entries(seo)) {
     const n = structuredClone(s);
-    n.titulo = corregirNombres(n.titulo);
+    n.titulo = limpiarTitulo(corregirNombres(n.titulo));
     n.descripcion = limpiarDescripcion(corregirNombres(n.descripcion));
     if (n.og) {
-      n.og.titulo = corregirNombres(n.og.titulo);
+      n.og.titulo = limpiarTitulo(corregirNombres(n.og.titulo));
       n.og.descripcion = limpiarDescripcion(corregirNombres(n.og.descripcion));
     }
     if (JSON.stringify(n) !== JSON.stringify(s)) seoCambios++;

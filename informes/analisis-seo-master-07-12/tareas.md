@@ -65,7 +65,7 @@ Esfuerzo: S = menos de 2 h · M = medio día a 2 días · L = más de 2 días. S
 - Quién: Claude, con tu sí (es texto).
 - Esfuerzo: S.
 - Aceptación: el título y el H1 llevan el nombre correcto; la dirección sigue igual.
-- Estado (subido a GitHub el 09-12, main, 5c72000): hecho en título, H1, textos, menús y datos para Google, con la forma en castellano que usa el resto de la web: Rincón de la Victoria, Torrejón de Ardoz, Sardañola del Vallés y Villarreal. Las direcciones y los nombres de archivo de las fotos no cambian (cambios-aprobados.json → nombres_corregidos; scripts/textos-aprobados.mjs).
+- Estado (subido a GitHub el 09-12, main, 5c72000): hecho en título, H1, textos, menús y datos para Google, con la forma en castellano que usa el resto de la web: Rincón de la Victoria, Torrejón de Ardoz, Sardañola del Vallés y Villarreal. Las direcciones y los nombres de archivo de las fotos no cambian (cambios-aprobados.json → nombres_corregidos; scripts/textos-aprobados.mjs). El 09-12, con tu «Sí, corrígelos», también el texto que describe la foto principal de esas cuatro páginas (cambios-aprobados.json → textos_de_fotos; en local sin subir).
 
 ### T-7: Medir los presupuestos en Analytics
 - Por qué: sin conversión definida no se sabe qué página trae contactos.
@@ -81,7 +81,7 @@ Esfuerzo: S = menos de 2 h · M = medio día a 2 días · L = más de 2 días. S
 - Quién: Claude, con tu sí (es texto).
 - Esfuerzo: S.
 - Aceptación: 0 descripciones con ✅ o «contendores»; el resto del texto igual.
-- Estado (subido a GitHub el 09-12, main, 5c72000): hecho (cambios-aprobados.json → descripciones_limpias). Queda «contendores» en el título de /sanitarios/ (los títulos no entraban en esta tarea).
+- Estado (subido a GitHub el 09-12, main, 5c72000): hecho (cambios-aprobados.json → descripciones_limpias). El título de /sanitarios/ («contendores») se corrigió aparte el 09-12, con tu «Sí, corrígelos» (cambios-aprobados.json → titulos_limpios; en local sin subir).
 
 ### T-9: Bajar 16 meses de Search Console
 - Por qué: decide T-5, T-14 y si hay temporada.
