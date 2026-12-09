@@ -63,6 +63,34 @@ function direcciones(css, rel) {
   });
 }
 
+// Fase 6 (velocidad): las fotos de fondo (JPG de WordPress) pesan mucho. Sin cambiar cómo se ven:
+// - en ordenador, su versión webp grande cuando pesa menos que el JPG (las hace medidas-imagenes.mjs);
+// - en el móvil (hasta 767 px), la webp de 800 px de ancho, que basta para la pantalla.
+const pesa = (r) => { try { return fs.statSync(path.join('public', r)).size; } catch { return 0; } };
+const webpGrande = (jpg) => {
+  const base = jpg.replace(/\.(jpe?g|png)$/i, '');
+  const dir = path.join('public', path.posix.dirname(base));
+  const nombre = path.posix.basename(base);
+  let mejor = null;
+  for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
+    const n = f.match(new RegExp(`^${nombre.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}-(\\d+)\\.webp$`))?.[1];
+    if (n && +n > 800 && (!mejor || +n > mejor.n)) mejor = { n: +n, ruta: `${path.posix.dirname(base)}/${f}` };
+  }
+  return mejor?.ruta;
+};
+let fondosAligerados = 0;
+function fondosLigeros(css) {
+  const movil = [];
+  const nuevo = css.replace(/([^{}]+)\{([^{}]*background-image:\s*url\((\/img\/[^)]+\.(?:jpe?g|png))\)[^{}]*)\}/gi, (todo, sel, cuerpo, jpg) => {
+    const p800 = jpg.replace(/\.(jpe?g|png)$/i, '-800.webp');
+    if (pesa(p800)) movil.push(`${sel.trim()}{background-image:url(${p800})}`);
+    const grande = webpGrande(jpg);
+    fondosAligerados++;
+    return grande && pesa(grande) < pesa(jpg) ? `${sel}{${cuerpo.replace(jpg, grande)}}` : todo;
+  });
+  return movil.length ? `${nuevo}\n@media (max-width:767px){${movil.join('')}}\n` : nuevo;
+}
+
 // Se rehace todo menos lo escrito a mano: puente.css (lo que la web nueva añade o cambia
 // encima de los estilos originales) y web.js (menús, pestañas, desplegables…)
 const PROPIOS = new Set(['puente.css', 'mejoras.css', 'web.js']);
@@ -77,13 +105,15 @@ for (const rel of HOJAS) {
   if (!fs.existsSync(f)) { faltan.push(rel); continue; }
   total += `/* ${rel} */\n${direcciones(fs.readFileSync(f, 'utf8'), rel)}\n`;
 }
+// El paisaje de fondo solo se ve a los lados de la página, a partir de 960 px (debajo, la página ocupa todo el ancho): en pantallas menores no se descarga
+total = fondosLigeros(total) + '\n@media (max-width:959px){body.boxed-layout{background-image:none}}\n';
 fs.writeFileSync(path.join(DESTINO, 'original.css'), total);
 
 // 2) Hoja de cada página
 let paginas = 0;
 const dirPost = path.join(ORIGEN, 'uploads/elementor/css');
 for (const f of fs.readdirSync(dirPost).filter((x) => /^post-\d+\.css$/.test(x) && x !== 'post-10.css')) {
-  fs.writeFileSync(path.join(DESTINO, f), direcciones(fs.readFileSync(path.join(dirPost, f), 'utf8'), `uploads/elementor/css/${f}`));
+  fs.writeFileSync(path.join(DESTINO, f), fondosLigeros(direcciones(fs.readFileSync(path.join(dirPost, f), 'utf8'), `uploads/elementor/css/${f}`)));
   paginas++;
 }
 
@@ -108,6 +138,7 @@ copiar(ORIGEN);
 const rotas = new Set();
 for (const m of total.matchAll(/url\((\/original\/[^)#?]+)/g)) if (!fs.existsSync(path.join('public', m[1]))) rotas.add(m[1]);
 const fuentesRotas = [...rotas].filter((r) => /google-fonts/.test(r)).length;
+console.log(`Fotos de fondo aligeradas: ${fondosAligerados}`);
 console.log(`Estilos originales: ${HOJAS.length - faltan.length} hojas generales (${Math.round(total.length / 1024)} KB), ${paginas} de página, ${ficheros} fuentes e iconos`);
 if (faltan.length) console.log('  Faltan:', faltan.join(', '));
 console.log(`  Direcciones sin fichero: ${rotas.size} (${fuentesRotas} de fuentes de otros alfabetos)`);

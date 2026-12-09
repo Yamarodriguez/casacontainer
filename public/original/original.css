@@ -3962,3 +3962,7 @@ div[id*='ajaxsearchlitesettings'].searchsettings .asl_option_inner label {
 .wp-block-gallery.wp-block-gallery-3{--wp--style--unstable-gallery-gap:var( --wp--style--gallery-gap-default, var( --gallery-block--gutter-size, var( --wp--style--block-gap, 0.5em ) ) );}
 /*# sourceURL=core-block-supports-inline-css */
 
+
+@media (max-width:767px){body{background-image:url(/img/2023/09/casa-en-contenedores-fondo-800.webp)}}
+
+@media (max-width:959px){body.boxed-layout{background-image:none}}
