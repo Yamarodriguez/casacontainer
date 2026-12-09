@@ -17,7 +17,10 @@ const { menu, ruta } = Astro.props as Props;
 const menus = menusData as Record<string, any[]>;
 const nombreMenu = menus[menu || 'principal'] ? (menu || 'principal') : 'principal';
 // Sin las páginas aprobadas sin indexar (en casacontainer, ninguna)
-const items = ajustarMenu(nombreMenu, menus[nombreMenu], sinIndexar);
+// Fuera del menú también las páginas que ya no se publican (cambios-aprobados.json → redirecciones,
+// p. ej. las páginas repetidas unidas el 08-12-2026): su pareja sigue en el mismo desplegable.
+const fuera = new Set([...sinIndexar, ...Object.keys((cambios as any).redirecciones?.cambios ?? {}).map((u) => u.replace(/^\/|\/$/g, ''))]);
+const items = ajustarMenu(nombreMenu, menus[nombreMenu], fuera);
 // Páginas añadidas al menú con el visto bueno del usuario (cambios-aprobados.json → menu_anadidos):
 // van al final del desplegable indicado, con su título de WordPress, si no están ya.
 const anadidos = (cambios as any).menu_anadidos;

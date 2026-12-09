@@ -1,0 +1,74 @@
+// Cambios de texto aprobados por el usuario (src/data/cambios-aprobados.json):
+// - nombres_corregidos: nombres de ciudad mal escritos -> bien escritos, en todo el texto
+//   (títulos, descripciones, encabezados, párrafos y menús). Nunca en direcciones ni nombres
+//   de fichero: se salta lo que va pegado a «-», «/», «=», «%» o «+».
+// - descripciones_limpias: en las descripciones (meta y para compartir), sin ✅ y con la errata corregida.
+//
+// Se usa de dos formas:
+// 1. `node scripts/textos-aprobados.mjs` aplica los cambios a src/content/pages/*.json,
+//    src/data/seo.json, src/data/indices.json y src/data/menus.json (va al final de `npm run generar`). Repetirlo no cambia nada.
+// 2. Los comparadores importan `corregirNombres` y lo aplican al original antes de comparar,
+//    para que el cambio aprobado no cuente como diferencia.
+// Para deshacer: se quita la entrada de cambios-aprobados.json y se ejecuta `npm run generar`.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const CAMBIOS = JSON.parse(fs.readFileSync('src/data/cambios-aprobados.json', 'utf8'));
+const NOMBRES = (CAMBIOS.nombres_corregidos?.cambios ?? []).map(({ de, a }) => [new RegExp(`(?<![\\-/=%+\\w])(?:${de})(?![\\-\\w])`, 'g'), a]);
+const LIMPIAS = CAMBIOS.descripciones_limpias ?? null;
+
+export const corregirNombres = (t) => (typeof t === 'string' ? NOMBRES.reduce((s, [re, a]) => s.replace(re, a), t) : t);
+
+export const limpiarDescripcion = (t) => {
+  if (typeof t !== 'string' || !LIMPIAS) return t;
+  let s = t;
+  for (const q of LIMPIAS.quitar ?? []) s = s.split(q).join(' ');
+  for (const [de, a] of Object.entries(LIMPIAS.cambios ?? {})) s = s.replace(new RegExp(`\\b${de}\\b`, 'g'), a);
+  return s.replace(/\s+,/g, ',').replace(/\s{2,}/g, ' ').trim();
+};
+
+// Claves que nunca son texto visible: direcciones, ficheros, identificadores.
+const NO_TEXTO = new Set(['slug', 'slug_wp', 'url', 'href', 'href_original', 'src', 'srcset', 'id', 'modelo_id', 'logo', 'foto_destacada', 'imagen', 'fondos', 'elementor', 'menu']);
+const recorrer = (v, clave) => {
+  if (NO_TEXTO.has(clave)) return v;
+  if (typeof v === 'string') return corregirNombres(v);
+  if (Array.isArray(v)) return v.map((x) => recorrer(x, ''));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, recorrer(x, k)]));
+  return v;
+};
+
+function aplicar() {
+  let paginas = 0, seoCambios = 0;
+  const guardar = (f, antes, despues) => {
+    const nuevo = JSON.stringify(despues, null, 1) + '\n';
+    if (nuevo !== JSON.stringify(antes, null, 1) + '\n') { fs.writeFileSync(f, nuevo); return true; }
+    return false;
+  };
+  for (const f of fs.readdirSync('src/content/pages')) {
+    const ruta = path.join('src/content/pages', f);
+    const p = JSON.parse(fs.readFileSync(ruta, 'utf8'));
+    if (guardar(ruta, p, recorrer(p, ''))) paginas++;
+  }
+  const seo = JSON.parse(fs.readFileSync('src/data/seo.json', 'utf8'));
+  const seoNuevo = {};
+  for (const [slug, s] of Object.entries(seo)) {
+    const n = structuredClone(s);
+    n.titulo = corregirNombres(n.titulo);
+    n.descripcion = limpiarDescripcion(corregirNombres(n.descripcion));
+    if (n.og) {
+      n.og.titulo = corregirNombres(n.og.titulo);
+      n.og.descripcion = limpiarDescripcion(corregirNombres(n.og.descripcion));
+    }
+    if (JSON.stringify(n) !== JSON.stringify(s)) seoCambios++;
+    seoNuevo[slug] = n;
+  }
+  guardar('src/data/seo.json', seo, seoNuevo);
+  const indices = JSON.parse(fs.readFileSync('src/data/indices.json', 'utf8'));
+  const indicesCambiados = guardar('src/data/indices.json', indices, recorrer(indices, ''));
+  const menus = JSON.parse(fs.readFileSync('src/data/menus.json', 'utf8'));
+  const menusCambiados = guardar('src/data/menus.json', menus, recorrer(menus, ''));
+  console.log(`Textos aprobados: ${paginas} páginas, ${seoCambios} títulos o descripciones, índices ${indicesCambiados ? 'cambiados' : 'sin cambios'}, menús ${menusCambiados ? 'cambiados' : 'sin cambios'}`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) aplicar();

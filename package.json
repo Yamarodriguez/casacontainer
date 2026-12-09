@@ -14,7 +14,7 @@
     "medidas": "node scripts/medidas-imagenes.mjs",
     "menus": "node scripts/menus-desde-referencia.mjs",
     "seo": "node scripts/seo-desde-referencia.mjs",
-    "generar": "npm run extraer && npm run menus && npm run seo && node scripts/legales-desde-referencia.mjs && node scripts/indices-desde-referencia.mjs && node scripts/estilos-originales.mjs && node scripts/anadidos.mjs && node scripts/paginas-nuevas.mjs",
+    "generar": "npm run extraer && npm run menus && npm run seo && node scripts/legales-desde-referencia.mjs && node scripts/indices-desde-referencia.mjs && node scripts/estilos-originales.mjs && node scripts/anadidos.mjs && node scripts/paginas-nuevas.mjs && node scripts/textos-aprobados.mjs",
     "todo": "node scripts/todo.mjs",
     "todo:visual": "node scripts/visual.mjs",
     "estilos": "node scripts/bajar-estilos.mjs && node scripts/estilos-originales.mjs",

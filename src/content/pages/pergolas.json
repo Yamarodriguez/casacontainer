@@ -472,8 +472,10 @@
    "type": "button",
    "text": "Por dentro",
    "size": "sm",
-   "href": "/por-dentro/",
-   "s": 10
+   "href": "/interior/",
+   "s": 10,
+   "href_original": "/por-dentro/",
+   "cambio": "enlace_roto"
   },
   {
    "type": "heading",

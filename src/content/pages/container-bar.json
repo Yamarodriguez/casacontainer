@@ -658,8 +658,10 @@
    "type": "button",
    "text": "Por dentro",
    "size": "sm",
-   "href": "/por-dentro/",
-   "s": 15
+   "href": "/interior/",
+   "s": 15,
+   "href_original": "/por-dentro/",
+   "cambio": "enlace_roto"
   },
   {
    "type": "heading",

@@ -56,6 +56,24 @@
   status = 301
   force = true
 
+# Páginas repetidas unidas en una (aprobado el 08-12-2026, cambios-aprobados.json → redirecciones;
+# se queda la que más apariciones tenía en Search Console).
+[[redirects]]
+  from = "/por-dentro/"
+  to = "/interior/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/girona/"
+  to = "/gerona/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/orense/"
+  to = "/ourense/"
+  status = 301
+  force = true
+
 # Feed de WordPress (no hay blog) -> portada.
 [[redirects]]
   from = "/feed/*"

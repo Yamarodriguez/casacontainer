@@ -510,8 +510,10 @@
    "type": "button",
    "text": "Por dentro",
    "size": "sm",
-   "href": "/por-dentro/",
-   "s": 10
+   "href": "/interior/",
+   "s": 10,
+   "href_original": "/por-dentro/",
+   "cambio": "enlace_roto"
   },
   {
    "type": "heading",
@@ -978,7 +980,7 @@
   {
    "type": "text",
    "text": "Casas contenedores Cuenca Casas contenedores Extremadura Casas contenedores Galicia Casas contenedores Gipuzkoa Casas contenedores Girona Casas contenedores Gijón Casas contenedores Granada Casas contenedores Guadalajara Casas contenedores Huelva Casas contenedores Huesca Casas contenedores Ibiza Casas contenedores Jaén Casas contenedores León Casas contenedores Lleida Casas contenedores Lugo Casas contenedores Madrid Casas contenedores Málaga Casas contenedores Mallorca Casas contendores Marbella Casas contenedores Murcia",
-   "html": "<ul><li><a href=\"https://casacontainer.info/cuenca/\">Casas contenedores Cuenca</a></li><li><a href=\"https://casacontainer.info/extremadura/\">Casas contenedores Extremadura</a></li><li><a href=\"https://casacontainer.info/galicia/\">Casas contenedores Galicia</a></li><li><a href=\"https://casacontainer.info/gipuzkoa/\">Casas contenedores Gipuzkoa</a></li><li><a href=\"https://casacontainer.info/girona/\">Casas contenedores Girona</a></li><li><a href=\"https://casacontainer.info/gijon/\">Casas contenedores Gijón</a></li><li><a href=\"https://casacontainer.info/granada/\">Casas contenedores Granada</a></li><li><a href=\"https://casacontainer.info/guadalajara/\">Casas contenedores Guadalajara</a></li><li><a href=\"https://casacontainer.info/huelva/\">Casas contenedores Huelva</a></li><li><a href=\"https://casacontainer.info/huesca/\">Casas contenedores Huesca</a></li><li><a href=\"https://casacontainer.info/ibiza/\">Casas contenedores Ibiza</a></li><li><a href=\"https://casacontainer.info/jaen/\">Casas contenedores Jaén</a></li><li><a href=\"https://casacontainer.info/leon/\">Casas contenedores León</a></li><li><a href=\"https://casacontainer.info/lleida/\">Casas contenedores Lleida</a></li><li><a href=\"https://casacontainer.info/lugo/\">Casas contenedores Lugo</a></li><li><a href=\"https://casacontainer.info/madrid/\">Casas contenedores Madrid</a></li><li><a href=\"https://casacontainer.info/malaga/\">Casas contenedores Málaga</a></li><li><a href=\"https://casacontainer.info/mallorca/\">Casas contenedores Mallorca</a></li><li><a href=\"https://casacontainer.info/marbella/\">Casas contendores Marbella</a></li><li><a href=\"https://casacontainer.info/murcia/\">Casas contenedores Murcia</a></li></ul>",
+   "html": "<ul><li><a href=\"https://casacontainer.info/cuenca/\">Casas contenedores Cuenca</a></li><li><a href=\"https://casacontainer.info/extremadura/\">Casas contenedores Extremadura</a></li><li><a href=\"https://casacontainer.info/galicia/\">Casas contenedores Galicia</a></li><li><a href=\"https://casacontainer.info/gipuzkoa/\">Casas contenedores Gipuzkoa</a></li><li><a href=\"https://casacontainer.info/gerona/\">Casas contenedores Girona</a></li><li><a href=\"https://casacontainer.info/gijon/\">Casas contenedores Gijón</a></li><li><a href=\"https://casacontainer.info/granada/\">Casas contenedores Granada</a></li><li><a href=\"https://casacontainer.info/guadalajara/\">Casas contenedores Guadalajara</a></li><li><a href=\"https://casacontainer.info/huelva/\">Casas contenedores Huelva</a></li><li><a href=\"https://casacontainer.info/huesca/\">Casas contenedores Huesca</a></li><li><a href=\"https://casacontainer.info/ibiza/\">Casas contenedores Ibiza</a></li><li><a href=\"https://casacontainer.info/jaen/\">Casas contenedores Jaén</a></li><li><a href=\"https://casacontainer.info/leon/\">Casas contenedores León</a></li><li><a href=\"https://casacontainer.info/lleida/\">Casas contenedores Lleida</a></li><li><a href=\"https://casacontainer.info/lugo/\">Casas contenedores Lugo</a></li><li><a href=\"https://casacontainer.info/madrid/\">Casas contenedores Madrid</a></li><li><a href=\"https://casacontainer.info/malaga/\">Casas contenedores Málaga</a></li><li><a href=\"https://casacontainer.info/mallorca/\">Casas contenedores Mallorca</a></li><li><a href=\"https://casacontainer.info/marbella/\">Casas contendores Marbella</a></li><li><a href=\"https://casacontainer.info/murcia/\">Casas contenedores Murcia</a></li></ul>",
    "s": 27
   },
   {
