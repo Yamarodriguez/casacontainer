@@ -56,7 +56,7 @@ Esfuerzo: S = menos de 2 h · M = medio día a 2 días · L = más de 2 días. S
 - Depende de: los 16 meses de Search Console (para elegir cuál se queda) o tu decisión.
 - Aceptación: la página quitada da 301 a la que se queda; ningún enlace interno apunta a la quitada; el mapa no la incluye.
 - Comprobar: petición a la dirección quitada → 301 en un solo salto.
-- Estado (08-12, en local sin subir): hecho con tu «Sí, empieza». Se quedan /interior/, /gerona/ y /ourense/ (las que más apariciones tenían en los 3 meses de Search Console); /por-dentro/, /girona/ y /orense/ dan 301 (netlify.toml) y salen del mapa y de los menús (cambios-aprobados.json → redirecciones y enlaces_rotos).
+- Estado (subido a GitHub el 09-12, main, 5c72000): hecho con tu «Sí, empieza». Se quedan /interior/, /gerona/ y /ourense/ (las que más apariciones tenían en los 3 meses de Search Console); /por-dentro/, /girona/ y /orense/ dan 301 (netlify.toml) y salen del mapa y de los menús (cambios-aprobados.json → redirecciones y enlaces_rotos).
 
 ### T-6: Corregir los nombres de ciudad mal escritos
 - Por qué: nadie busca «Torrejón de arroz» ni «Sardañona del Valles»; esas páginas no tienen ninguna impresión.
@@ -65,7 +65,7 @@ Esfuerzo: S = menos de 2 h · M = medio día a 2 días · L = más de 2 días. S
 - Quién: Claude, con tu sí (es texto).
 - Esfuerzo: S.
 - Aceptación: el título y el H1 llevan el nombre correcto; la dirección sigue igual.
-- Estado (08-12, en local sin subir): hecho en título, H1, textos, menús y datos para Google, con la forma en castellano que usa el resto de la web: Rincón de la Victoria, Torrejón de Ardoz, Sardañola del Vallés y Villarreal. Las direcciones y los nombres de archivo de las fotos no cambian (cambios-aprobados.json → nombres_corregidos; scripts/textos-aprobados.mjs).
+- Estado (subido a GitHub el 09-12, main, 5c72000): hecho en título, H1, textos, menús y datos para Google, con la forma en castellano que usa el resto de la web: Rincón de la Victoria, Torrejón de Ardoz, Sardañola del Vallés y Villarreal. Las direcciones y los nombres de archivo de las fotos no cambian (cambios-aprobados.json → nombres_corregidos; scripts/textos-aprobados.mjs).
 
 ### T-7: Medir los presupuestos en Analytics
 - Por qué: sin conversión definida no se sabe qué página trae contactos.
@@ -81,7 +81,7 @@ Esfuerzo: S = menos de 2 h · M = medio día a 2 días · L = más de 2 días. S
 - Quién: Claude, con tu sí (es texto).
 - Esfuerzo: S.
 - Aceptación: 0 descripciones con ✅ o «contendores»; el resto del texto igual.
-- Estado (08-12, en local sin subir): hecho (cambios-aprobados.json → descripciones_limpias). Queda «contendores» en el título de /sanitarios/ (los títulos no entraban en esta tarea).
+- Estado (subido a GitHub el 09-12, main, 5c72000): hecho (cambios-aprobados.json → descripciones_limpias). Queda «contendores» en el título de /sanitarios/ (los títulos no entraban en esta tarea).
 
 ### T-9: Bajar 16 meses de Search Console
 - Por qué: decide T-5, T-14 y si hay temporada.
