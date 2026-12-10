@@ -197,5 +197,11 @@
   "cambios": {
    "contendores": "contenedores"
   }
+ },
+ "encabezados_limpios": {
+  "descripcion": "Aprobado por el usuario el 09-12-2026 (eligió «Erratas en encabezados»): la errata «contendores» corregida a «contenedores» en los encabezados (H1, H2, H3) y en la tabla de contenidos que los repite. El texto de los párrafos no cambia, ni las anclas (#...) de la tabla de contenidos. Lo aplica scripts/textos-aprobados.mjs y los comparadores lo aplican también al original.",
+  "cambios": {
+   "contendores": "contenedores"
+  }
  }
 }

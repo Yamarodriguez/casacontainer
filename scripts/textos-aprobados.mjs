@@ -3,6 +3,7 @@
 //   (títulos, descripciones, encabezados, párrafos y menús). Nunca en direcciones ni nombres
 //   de fichero: se salta lo que va pegado a «-», «/», «=», «%» o «+».
 // - textos_de_fotos: texto de la foto (alt) con el nombre bien escrito (solo los textos exactos aprobados).
+// - encabezados_limpios: encabezados (y su tabla de contenidos) sin la errata «contendores».
 // - titulos_limpios: títulos sin la errata «contendores».
 // - descripciones_limpias: en las descripciones (meta y para compartir), sin ✅ y con la errata corregida.
 //
@@ -21,6 +22,17 @@ const NOMBRES = (CAMBIOS.nombres_corregidos?.cambios ?? []).map(({ de, a }) => [
 const LIMPIAS = CAMBIOS.descripciones_limpias ?? null;
 const FOTOS = CAMBIOS.textos_de_fotos?.cambios ?? {};
 const TITULOS = Object.entries(CAMBIOS.titulos_limpios?.cambios ?? {}).map(([de, a]) => [new RegExp(`\\b${de}\\b`, 'g'), a]);
+
+const ENCABEZADOS = Object.entries(CAMBIOS.encabezados_limpios?.cambios ?? {}).map(([de, a]) => [new RegExp(`\\b${de}\\b`, 'gi'), a]);
+// Encabezados sin la errata aprobada (encabezados_limpios); respeta la mayúscula inicial.
+export const limpiarEncabezado = (t) => (typeof t === 'string'
+  ? ENCABEZADOS.reduce((s, [re, a]) => s.replace(re, (m) => (m[0] === m[0].toUpperCase() ? a[0].toUpperCase() + a.slice(1) : a)), t)
+  : t);
+// Lo mismo dentro de un HTML (para el original, antes de comparar): solo dentro de <h1>…<h6>
+// y de los enlaces de la tabla de contenidos.
+export const corregirEncabezadosHtml = (h) => h
+  .replace(/<h([1-6])\b[^>]*>[\s\S]*?<\/h\1>/gi, (m) => limpiarEncabezado(m))
+  .replace(/<a\b[^>]*class="ez-toc-link[^"]*"[^>]*>[\s\S]*?<\/a>/gi, (m) => m.replace(/>([^<]*)</g, (x, t) => `>${limpiarEncabezado(t)}<`));
 
 // Texto de la foto (alt) corregido: solo el texto exacto aprobado (textos_de_fotos).
 export const corregirFoto = (t) => (typeof t === 'string' && FOTOS[t] ? FOTOS[t] : t);
@@ -45,7 +57,13 @@ const recorrer = (v, clave) => {
   if (NO_TEXTO.has(clave)) return v;
   if (typeof v === 'string') return clave === 'alt' ? corregirFoto(corregirNombres(v)) : corregirNombres(v);
   if (Array.isArray(v)) return v.map((x) => recorrer(x, ''));
-  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, recorrer(x, k)]));
+  if (v && typeof v === 'object') {
+    const o = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, recorrer(x, k)]));
+    // Encabezados de la página (type heading) y de la tabla de contenidos (items con id y texto)
+    if (o.type === 'heading') { o.text = limpiarEncabezado(o.text); if (o.html) o.html = limpiarEncabezado(o.html); }
+    if (typeof o.texto === 'string' && typeof o.id === 'string' && 'nivel' in o) o.texto = limpiarEncabezado(o.texto);
+    return o;
+  }
   return v;
 };
 

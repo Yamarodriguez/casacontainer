@@ -1,6 +1,6 @@
 # Tareas SEO de casacontainer.info, por prioridad
 
-Fecha: 07-12-2026 · Estado: **propuesta, nada hecho salvo T-1 (hecho en local, sin subir)**. Cada tarea que cambia textos o direcciones necesita tu sí.
+Fecha: 07-12-2026 · Estado (09-12): **hechas y subidas T-1, T-5, T-6 y T-8**; el resto, propuesta. Cada tarea que cambia textos o direcciones necesita tu sí.
 
 Objetivo: que la web llegue al cambio de dominio sin perder nada y que después gane en las búsquedas que traen presupuestos. **4 críticas, 5 rápidas y 9 de fondo.**
 
@@ -18,6 +18,7 @@ Esfuerzo: S = menos de 2 h · M = medio día a 2 días · L = más de 2 días. S
 - Quién: Claude, con tu «súbelo».
 - Esfuerzo: S.
 - Aceptación: `/favicon.ico` en netlify.app devuelve el icono de la web (4.481 bytes); el HTML enlaza los iconos de 192 y 180 px; los estilos llevan `?v=`.
+- Estado: subido el 08-12 (main, f337d8b) y comprobado en netlify.app.
 - Comprobar después de subir: `https://casacontainers.netlify.app/?p=1857` debe acabar en /100m2/ (en dos saltos) y `/?p=12` no debe dar un bucle. Si alguna falla, se quitan esas reglas y se deja como antes.
 
 ### T-2: Publicar el mensaje de privacidad de Google (AdSense)
@@ -82,6 +83,7 @@ Esfuerzo: S = menos de 2 h · M = medio día a 2 días · L = más de 2 días. S
 - Esfuerzo: S.
 - Aceptación: 0 descripciones con ✅ o «contendores»; el resto del texto igual.
 - Estado (subido a GitHub el 09-12, main, 5c72000): hecho (cambios-aprobados.json → descripciones_limpias). El título de /sanitarios/ («contendores») se corrigió aparte el 09-12, con tu «Sí, corrígelos» (cambios-aprobados.json → titulos_limpios; subido el 09-12, main, 37c23b5).
+- Además (09-12, en local sin subir; elegido por ti: «Erratas en encabezados»): «contendores» → «contenedores» en 29 encabezados de 17 páginas y en su tabla de contenidos (cambios-aprobados.json → encabezados_limpios). El texto de los párrafos sigue con la errata (unas 430 veces): no entraba en lo elegido.
 
 ### T-9: Bajar 16 meses de Search Console
 - Por qué: decide T-5, T-14 y si hay temporada.

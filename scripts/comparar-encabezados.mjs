@@ -3,7 +3,7 @@
 // Elementor, el H1 es el título de la página.
 import fs from 'node:fs';
 import { redirigidas } from './erratas.mjs';
-import { corregirNombres } from './textos-aprobados.mjs';
+import { corregirNombres, limpiarEncabezado } from './textos-aprobados.mjs';
 import path from 'node:path';
 
 const viva = JSON.parse(fs.readFileSync('estructura-viva.json', 'utf8'));
@@ -21,8 +21,8 @@ for (const p of Object.values(viva)) {
   const html = fs.readFileSync(f, 'utf8');
   const nuevos = [...html.matchAll(/<(h[1-3])\b[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => [m[1], limpia(m[2])]);
   // Nombres de ciudad corregidos con el visto bueno del usuario (cambios-aprobados.json → nombres_corregidos)
-  let originales = p.headings.filter((h) => /^h[1-3]$/.test(h.tag)).map((h) => [h.tag, corregirNombres(limpia(h.text))]);
-  if (!originales.some(([t]) => t === 'h1')) originales = [['h1', corregirNombres(limpia(p.title))], ...originales];
+  let originales = p.headings.filter((h) => /^h[1-3]$/.test(h.tag)).map((h) => [h.tag, limpiarEncabezado(corregirNombres(limpia(h.text)))]);
+  if (!originales.some(([t]) => t === 'h1')) originales = [['h1', limpiarEncabezado(corregirNombres(limpia(p.title)))], ...originales];
   comparadas++;
   let k = 0;
   for (const [tag, texto] of originales) {
