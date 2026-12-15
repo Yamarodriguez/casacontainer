@@ -81,11 +81,23 @@ for (const f of ficheros) {
   }
 }
 // Fotos de fondo y tipografías que piden los estilos: tienen que existir.
-// (Estilos originales de WordPress desde el 02-12-2026: public/original/, con scripts/estilos-originales.mjs)
-const hojas = fs.readdirSync('dist/original').filter((f) => /\.css$/.test(f)).map((f) => `dist/original/${f}`);
+// (Diseño del 15-12-2026: public/diseno/)
+const hojas = fs.readdirSync('dist/diseno').filter((f) => /\.css$/.test(f)).map((f) => `dist/diseno/${f}`);
 const pedidas = new Set();
-for (const h of hojas) for (const m of fs.readFileSync(h, 'utf8').matchAll(/url\(\s*['"]?(\/(?:img|estilos|original)\/[^'")?#]+)/g)) pedidas.add(m[1]);
+for (const h of hojas) for (const m of fs.readFileSync(h, 'utf8').matchAll(/url\(\s*['"]?((?:\/(?:img|diseno)|fuentes)\/[^'")?#]+)/g)) pedidas.add(m[1].startsWith('/') ? m[1] : `/diseno/${m[1]}`);
 for (const u of pedidas) if (!existe(u)) fallos.push(`estilos: falta ${u}`);
+
+// Etiquetas de país (hreflang, 15-12-2026): la portada y las 15 páginas de país se citan entre sí, todas con la misma lista,
+// incluida ella misma, y ninguna otra página lleva etiquetas.
+const hreflang = new Map();
+for (const f of ficheros) {
+  const l = [...fs.readFileSync(f, 'utf8').matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => `${m[1]} ${m[2]}`);
+  const r = path.relative('dist', f).replace(/\\/g, '/');
+  if (l.length) hreflang.set(`${DOMINIO}/${r.replace(/index\.html$/, '')}`, l);
+}
+const juegos = new Set([...hreflang.values()].map((l) => l.join('|')));
+if (hreflang.size !== 16 || juegos.size !== 1) fallos.push(`hreflang: ${hreflang.size} páginas con etiquetas de país (deben ser 16) y ${juegos.size} listas distintas (debe ser 1)`);
+for (const e of [...hreflang.values()][0] ?? []) if (!hreflang.has(e.split(' ')[1])) fallos.push(`hreflang: ${e} no es una página con etiquetas de país`);
 
 // Lanzamiento (Fase 7): robots.txt con el mapa solo cuando se indexa; y nunca indexar
 // sin analítica ni anuncios (en contenedoresmaritimos se lanzó sin analítica).

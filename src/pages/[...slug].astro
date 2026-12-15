@@ -1,7 +1,7 @@
 ---
 // Todas las páginas (también la portada) salen de src/content/pages/*.json, con
-// la misma URL que en WordPress y el mismo aspecto: el árbol de Elementor se pinta
-// con sus clases y su fichero de estilos post-<id>.css.
+// la misma URL, los mismos textos y el mismo orden que en WordPress. El aspecto es el del diseño
+// del 15-12-2026: src/lib/receta.ts dice qué es cada sección y public/diseno/web.css la pinta.
 import Base from '../layouts/Base.astro';
 import Nodo from '../components/elementor/Nodo.astro';
 import Resumen from '../components/Resumen.astro';
@@ -11,6 +11,9 @@ import { migasDe } from '../lib/migas';
 import { faqDe, faqJsonLd } from '../lib/faq';
 import { textoLegal } from '../lib/legales';
 import { sinIndexar } from '../lib/indexar';
+import { firma, recetaDe, tarjetas } from '../lib/receta';
+import { quitarPaises, listasDeCiudades } from '../lib/paises-final';
+import { paisDe } from '../lib/pais';
 import articulos from '../data/articulos.json';
 import site from '../data/site.json';
 
@@ -44,6 +47,23 @@ const articulo = esArticulo ? [{
   author: { '@id': 'https://casacontainer.info/#empresa' }, publisher: { '@id': 'https://casacontainer.info/#empresa' },
   ...(fotoArticulo ? { image: fotoArticulo.startsWith('http') ? fotoArticulo : `https://casacontainer.info${fotoArticulo}` } : {}),
 }] : [];
+// Final de la página sin los enlaces a otros países (cambios-aprobados.json → paises_final)
+const { secciones, blocks } = quitarPaises(data);
+const firmas = secciones.map(firma);
+const siguiente = (i: number) => firmas.slice(i + 1).find(Boolean) ?? '';
+const deCiudades = listasDeCiudades(secciones, firmas);
+// La portada de la página junta el título, la foto y el primer texto: son las 2 o 3 primeras
+// secciones del original, que siguen en el mismo orden dentro de la misma caja.
+// Si ese primer texto es un artículo largo, va debajo, a lo ancho, y no al lado de la foto.
+const letras = (n: any): number => (n.t === 'w' ? (blocks[n.b]?.text ?? '').length : n.hijos.reduce((s: number, h: any) => s + letras(h), 0));
+const conTexto = (i: number) => /^S\[T( |\])/.test(firmas[i] ?? '') && (/^S\[T T S\[T\|T\]/.test(firmas[i]) || letras(secciones[i]) < 900);
+const hasta = firmas[0] === 'S[h1]' && /^S\[(S\[)?I(\|I)?\]+$/.test(firmas[1] ?? '') ? (conTexto(2) ? 3 : firmas[2] === 'S[h2]' && conTexto(3) ? 4 : 2) : 0;
+// La foto que comparten la portada y las ciudades lleva un rótulo pegado a la izquierda: se recorta por la derecha
+const fotoPortada = data.blocks[primeraFoto]?.src ?? '';
+const rotulo = !!paisDe(data.menu) || /\/(casa-container|casa-3-contenedores|casa-con-dos-contenedores|Disenos-de-casas-con-contenedores|fotos-de-casas-container|casas-contenedores-precios|Presupuesto-casa-contenedor|tiempos-construccion-casas-contenedores)\.jpg$/.test(fotoPortada);
+const indice = /^S\[T T S\[T\|T\]/.test(firmas[hasta - 1] ?? '');
+// Botones de la primera pantalla (como en la muestra aprobada), con los nombres que ya usa el menú
+const botones = [{ url: '/presupuesto-casa-contenedor/', texto: 'Presupuesto' }, { url: '/catalogo/', texto: 'Catalogos' }].filter((b) => b.url !== `/${data.slug}/`);
 const datos = [...servicio, ...articulo, ...faqJsonLd(faqDe(data.blocks, data.slug), data.url)];
 ---
 <Base
@@ -51,9 +71,6 @@ const datos = [...servicio, ...articulo, ...faqJsonLd(faqDe(data.blocks, data.sl
   description={seo.descripcion || data.meta_description}
   canonical={data.url}
   menu={data.menu}
-  logo={data.logo}
-  idPagina={data.legal ? undefined : data.id}
-  idModelo={data.modelo_id}
   imagen={seo.imagen || data.foto_destacada || site.logo.src}
   ogTitulo={seo.ogTitulo}
   ogDescripcion={seo.ogDescripcion}
@@ -62,7 +79,6 @@ const datos = [...servicio, ...articulo, ...faqJsonLd(faqDe(data.blocks, data.sl
   indexar={!seo.noindex && !sinIndexar.has(data.slug)}
   datos={datos}
   actualizada={esArticulo ? iso(data.modificada_gmt) : undefined}
-  cierre={false}
 >
   {data.h1_es_titulo && <h1 class="h1-titulo">{data.title}</h1>}
   {data.legal ? (
@@ -71,8 +87,18 @@ const datos = [...servicio, ...articulo, ...faqJsonLd(faqDe(data.blocks, data.sl
       {legal && <Fragment set:html={legal} />}
     </article>
   ) : (
-    <div data-elementor-type="wp-page" data-elementor-id={data.id} class={`elementor elementor-${data.id}${data.modelo_id ? ` elementor-${data.modelo_id}` : ''}`}>
-      {data.elementor.map((n: any) => <Nodo n={n} blocks={data.blocks} primeraFoto={primeraFoto} pagina={data.slug} />)}
+    <div data-elementor-type="wp-page" data-elementor-id={data.id} class={`elementor elementor-${data.id}`}>
+      {hasta > 0 && (
+        <div class:list={['d-portada', { 'd-inicio': data.slug === 'index', 'd-rotulo': rotulo, 'd-con-indice': indice }]}>
+          {secciones.slice(0, hasta).map((n: any, i: number) => <Nodo n={n} blocks={blocks} primeraFoto={primeraFoto} pagina={data.slug} tamanos={rotulo ? '(max-width: 860px) 165vw, 75vw' : '(max-width: 860px) 100vw, 55vw'} clase={i === 0 ? 'd-p-titulo' : i === 1 ? 'd-p-foto' : firmas[i] === 'S[h2]' ? 'd-p-sub' : 'd-p-texto'} />)}
+          <div class="d-botones">{botones.map((b) => <a class:list={['elementor-button', { linea: b.url === '/catalogo/' }]} href={b.url}>{b.texto}</a>)}</div>
+        </div>
+      )}
+      {secciones.slice(hasta).map((n: any, i: number) => {
+        const suelta = recetaDe(n, siguiente(i + hasta), deCiudades.has(n.id));
+        const clase = suelta === 'd-suelta' && letras(n) > 900 ? 'd-articulo' : suelta;
+        return <Nodo n={n} blocks={blocks} primeraFoto={primeraFoto} pagina={data.slug} clase={clase} tarjetas={/d-modelos/.test(clase) ? tarjetas(n) : undefined} />;
+      })}
     </div>
   )}
   {r && <Resumen r={r} />}

@@ -1,9 +1,7 @@
 ---
-// Barra superior y cabecera COMO LA WEB DE AHORA (tema OceanWP, «medium header»): correo
-// arriba, logo grande centrado, menú centrado debajo con sus desplegables y, en el móvil,
-// el botón «Menú» que abre la lista hacia abajo. Mismo marcado que OceanWP para que sus
-// estilos originales (public/original/original.css) lo pinten igual. Vuelta al diseño de
-// ahora pedida por el usuario el 02-12-2026.
+// Cabecera del diseño del 15-12-2026: una sola línea, fija arriba, con la marca a la izquierda y el
+// menú a la derecha. El mismo menú sirve para ordenador (paneles al pasar el ratón o con el teclado)
+// y para el móvil (botón «Menú»): así cada enlace va una sola vez en la página.
 // El menú de cada página sale de src/data/menus.json, como en WordPress.
 import menusData from '../data/menus.json';
 import site from '../data/site.json';
@@ -35,84 +33,35 @@ if (anadidos && anadidos.menu === nombreMenu) {
   }
 }
 const hijos = (i: any) => (i.children?.length ?? 0) > 0;
-const claseLi = (i: any) => ['menu-item', hijos(i) ? 'menu-item-has-children dropdown' : '', i.url === ruta ? 'current-menu-item' : ''].filter(Boolean).join(' ');
+// La entrada «Presupuesto» va como botón. Los paneles largos (Provincias, Paises) usan más columnas.
+const claseLi = (i: any) => [hijos(i) ? 'con-panel' : '', i.url === ruta ? 'actual' : '', i.url === '/presupuesto-casa-contenedor/' ? 'destacado' : ''].filter(Boolean).join(' ') || undefined;
+const clasePanel = (i: any) => ['panel', i.children.length > 40 ? 'panel-largo' : '', i.children.some(hijos) ? 'panel-paises' : ''].filter(Boolean).join(' ');
+const actual = (i: any) => (i.url === ruta ? 'page' : undefined);
+const nombreMarca = ((menus as any).pie ?? [])[0]?.label ?? site.nombre;
 ---
-<div id="top-bar-wrap" class="clr">
-  <div id="top-bar" class="clr container">
-    <div id="top-bar-inner" class="clr">
-      <div id="top-bar-content" class="clr has-content top-bar-centered">
-        <span class="topbar-content">{site.correo}</span>
-      </div>
-    </div>
-  </div>
-</div>
-<header id="site-header" class="medium-header hidden-menu effect-three clr" data-height="74">
-  <div id="site-header-inner" class="clr">
-    <div class="top-header-wrap clr">
-      <div class="container clr">
-        <div class="top-header-inner clr">
-          <div class="top-col clr col-1 logo-col">
-            <div id="site-logo" class="clr">
-              <div id="site-logo-inner" class="clr">
-                <a href="/" class="custom-logo-link" rel="home"><img fetchpriority="high" width={site.logo.w} height={site.logo.h} src={site.logo.src} class="custom-logo" alt={site.logo.alt} decoding="async" /></a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="bottom-header-wrap clr">
-      <div id="site-navigation-wrap" class="clr center-menu">
-        <div class="container clr">
-          <nav id="site-navigation" class="navigation main-navigation clr" aria-label="Menú principal">
-            <ul class="main-menu dropdown-menu sf-menu">
-              {items.map((i: any) => (
-                <li class={claseLi(i)}>
-                  <a href={i.url} class="menu-link"><span class="text-wrap">{i.label}{hijos(i) && <i class="nav-arrow fa fa-angle-down" aria-hidden="true"></i>}</span></a>
-                  {hijos(i) && (
-                    <ul class="sub-menu">
-                      {i.children.map((c: any) => (
-                        <li class={claseLi(c)}>
-                          <a href={c.url} class="menu-link"><span class="text-wrap">{c.label}{hijos(c) && <i class="nav-arrow fa fa-angle-right" aria-hidden="true"></i>}</span></a>
-                          {hijos(c) && <ul class="sub-menu">{c.children.map((d: any) => <li class={claseLi(d)}><a href={d.url} class="menu-link"><span class="text-wrap">{d.label}</span></a></li>)}</ul>}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </div>
-      <div class="oceanwp-mobile-menu-icon clr mobile-right">
-        <a href="#mobile-menu-toggle" class="mobile-menu" aria-label="Menú móvil" aria-expanded="false" aria-controls="mobile-dropdown">
-          <i class="fa fa-bars" aria-hidden="true"></i>
-          <span class="oceanwp-text">Menú</span>
-          <span class="oceanwp-close-text">Cerrar</span>
-        </a>
-      </div>
-      <div id="mobile-dropdown" class="clr">
-        <nav class="clr" aria-label="Menú móvil">
-          <ul class="menu">
-            {items.map((i: any) => (
-              <li class={claseLi(i)}>
-                <a href={i.url}>{i.label}{hijos(i) && <span class="dropdown-toggle" role="button" tabindex="0" aria-label={`Abrir ${i.label}`} aria-expanded="false"></span>}</a>
-                {hijos(i) && (
-                  <ul class="sub-menu">
-                    {i.children.map((c: any) => (
-                      <li class={claseLi(c)}>
-                        <a href={c.url}>{c.label}{hijos(c) && <span class="dropdown-toggle" role="button" tabindex="0" aria-label={`Abrir ${c.label}`} aria-expanded="false"></span>}</a>
-                        {hijos(c) && <ul class="sub-menu">{c.children.map((d: any) => <li class={claseLi(d)}><a href={d.url}>{d.label}</a></li>)}</ul>}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-    </div>
+<header id="site-header" class="cab">
+  <div class="cab-dentro">
+    <a class="marca" href="/" rel="home"><img src={site.logo.src} width={site.logo.w} height={site.logo.h} alt={site.logo.alt} decoding="async" /><span>{nombreMarca}</span></a>
+    <button class="abrir-menu" type="button" aria-expanded="false" aria-controls="site-navigation">Menú</button>
+    <nav id="site-navigation" aria-label="Menú principal">
+      <ul class="menu">
+        {items.map((i: any) => (
+          <li class={claseLi(i)}>
+            <a href={i.url} aria-current={actual(i)} {...(hijos(i) ? { 'aria-expanded': 'false' } : {})}>{i.label}</a>
+            {hijos(i) && (
+              <ul class={clasePanel(i)}>
+                {i.children.map((c: any) => (
+                  <li class={hijos(c) ? 'con-lista' : undefined}>
+                    <a href={c.url} aria-current={actual(c)}>{c.label}</a>
+                    {hijos(c) && <button class="abrir-lista" type="button" aria-expanded="false" aria-label={`Ver las ciudades de ${c.label}`}></button>}
+                    {hijos(c) && <ul class="lista">{c.children.map((d: any) => <li><a href={d.url} aria-current={actual(d)}>{d.label}</a></li>)}</ul>}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
   </div>
 </header>

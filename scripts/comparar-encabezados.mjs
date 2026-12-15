@@ -11,6 +11,13 @@ const limpia = (s) =>
   s.replace(/<[^>]+>/g, '').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#x27;|&#039;/g, "'")
     .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
 
+// Apartados de otros países quitados el 15-12-2026 (cambios-aprobados.json → paises_final): en las páginas de
+// país ya no está ese título y, en la portada, pasa a ser el de España.
+const FINAL = JSON.parse(fs.readFileSync('src/data/cambios-aprobados.json', 'utf8')).paises_final;
+const sinPaises = (lista, ruta) => (!FINAL?.activo || !FINAL.quitar[ruta || 'index'] ? lista : lista
+  .filter(([, t]) => !/en otros Paises$/i.test(t))
+  .map(([tag, t]) => (!ruta && /contenedores Paises$/i.test(t) ? [tag, FINAL.portada.texto] : [tag, t])));
+
 const diferencias = [];
 let comparadas = 0;
 for (const p of Object.values(viva)) {
@@ -23,6 +30,7 @@ for (const p of Object.values(viva)) {
   // Nombres de ciudad corregidos con el visto bueno del usuario (cambios-aprobados.json → nombres_corregidos)
   let originales = p.headings.filter((h) => /^h[1-3]$/.test(h.tag)).map((h) => [h.tag, limpiarEncabezado(corregirNombres(limpia(h.text)))]);
   if (!originales.some(([t]) => t === 'h1')) originales = [['h1', limpiarEncabezado(corregirNombres(limpia(p.title)))], ...originales];
+  originales = sinPaises(originales, ruta);
   comparadas++;
   let k = 0;
   for (const [tag, texto] of originales) {

@@ -1,5 +1,5 @@
-// Versión de los ficheros de /original/ (estilos y web.js) para la caché del navegador.
-// netlify.toml guarda /original/* 7 días; si se retoca mejoras.css o web.js, el visitante
+// Versión de los ficheros de /diseno/ (estilos y web.js) para la caché del navegador.
+// netlify.toml guarda /diseno/* 7 días; si se retoca web.css o web.js, el visitante
 // habitual vería el diseño viejo hasta 7 días. Con ?v=<huella del contenido> la dirección
 // cambia sola cuando cambia el fichero, y el navegador baja el nuevo (estudio SEO del 04-12-2026).
 import fs from 'node:fs';

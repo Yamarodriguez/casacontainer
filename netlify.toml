@@ -5,10 +5,10 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# --- Caché. Los estilos y web.js de /original/ llevan ?v=<huella> en la dirección (src/lib/version.ts):
+# --- Caché. Los estilos y web.js de /diseno/ llevan ?v=<huella> en la dirección (src/lib/version.ts):
 # si cambian, la dirección cambia y el navegador baja el nuevo. Fotos y tipografías no cambian.
 [[headers]]
-  for = "/original/*"
+  for = "/diseno/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
 [[headers]]

@@ -2,9 +2,17 @@
 // anclas y anidado (src/data/indices.json, sacado de la web viva). Plegada al entrar, como en WordPress:
 // <details> funciona sin JavaScript.
 import indices from '../data/indices.json';
+import cambios from '../data/cambios-aprobados.json';
 
 type Item = { id: string; texto: string; nivel: number };
-const datos = indices as unknown as Record<string, { widget: string; titulo: string; items: Item[] }>;
+const originales = indices as unknown as Record<string, { widget: string; titulo: string; items: Item[] }>;
+// Sin los apartados de otros países que ya no están (cambios-aprobados.json → paises_final); en la
+// portada, ese apartado pasa a ser el de España y conserva su ancla.
+const finales = (cambios as any).paises_final;
+const datos = Object.fromEntries(Object.entries(originales).map(([p, d]) => [p, !finales?.activo || !finales.quitar[p] ? d : {
+  ...d,
+  items: d.items.filter((i) => !/en otros paises/i.test(i.texto)).map((i) => (p === 'index' && /contenedores paises$/i.test(i.texto) ? { ...i, texto: finales.portada.texto } : i)),
+}]));
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const norm = (s = '') => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 
@@ -22,11 +30,8 @@ export function indiceDe(pagina: string, widget: string): string {
   }
   if (abierto) html += '</li>';
   for (; nivel > base; nivel--) html += '</ul></li>';
-  // Mismo marcado que el plugin (sus estilos originales lo pintan igual): recuadro con el título y el
-  // botón de abrir a la derecha; la lista, cerrada al entrar. /original/web.js abre y cierra.
   const titulo = esc(d.titulo || 'Tabla de Contenidos');
-  const iconos = '<svg style="fill: #0369b7;color:#0369b7" xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z" fill="currentColor"></path></svg><svg style="fill: #0369b7;color:#0369b7" xmlns="http://www.w3.org/2000/svg" width="10px" height="10px" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z"/></svg>';
-  return `<div id="ez-toc-container" class="ez-toc-v2_0_91 ez-toc-wrap-center counter-hierarchy ez-toc-counter ez-toc-custom ez-toc-container-direction"><div class="ez-toc-title-container"><p class="ez-toc-title" style="cursor:inherit">${titulo}</p><span class="ez-toc-title-toggle"><a href="#" class="ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle" aria-label="Alternar tabla de contenidos" aria-expanded="false"><span class="ez-toc-js-icon-con"><span class="ez-toc-icon-toggle-span">${iconos}</span></span></a></span></div><nav aria-label="${titulo}"><ul class="ez-toc-list ez-toc-list-level-1 eztoc-toggle-hide-by-default">${html}</ul></nav></div>`;
+  return `<details class="indice"><summary>${titulo}</summary><nav aria-label="${titulo}"><ul>${html}</ul></nav></details>`;
 }
 
 const anclas = new Map<string, Map<string, string>>();

@@ -99,6 +99,8 @@ try {
       rotas.filter((r) => !ROTAS_ORIGINAL.includes(r)).forEach((r) => informe.fallos404.push(`${nombre} (${vista}): foto sin cargar ${r}`));
       mal.forEach((m) => informe.fallos404.push(`${nombre} (${vista}): ${m}`));
       if (process.env.PRUEBA_CONTRASTE) await pagina.addStyleTag({ content: '.elementor p, .elementor a { color: #f2c200 !important; }' });
+      // La tabla de contenidos y las preguntas, abiertas: cerradas no se medía su texto (15-12-2026)
+      await pagina.evaluate(() => { document.querySelectorAll('details').forEach((d) => { d.open = true; }); document.querySelectorAll('.elementor-toggle .elementor-tab-title, .elementor-toggle .elementor-tab-content').forEach((e) => e.classList.add('elementor-active')); });
       const medida = await pagina.evaluate(medirContraste);
       informe.medidos = (informe.medidos || 0) + medida.medidos;
       (informe.porPagina = informe.porPagina || {})[`${nombre} ${vista}`] = medida.medidos;

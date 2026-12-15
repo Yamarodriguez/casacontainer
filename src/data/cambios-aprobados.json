@@ -207,6 +207,92 @@
  },
  "restos_quitados": {
   "descripcion": "Aprobado por el usuario el 15-12-2026 («Sí, corrígelos»): se quita la nota de borrador «( FOTO, ENLACE,..)» que sigue a «The Simon’s Town High School Hostel.» en 201 páginas. Y, aprobado aparte el 15-12-2026 («Sí, quítalo»), el «(ENLACE)» suelto de /camping-containers/. Solo esos textos exactos; las frases no cambian. Lo aplica scripts/textos-aprobados.mjs y los comparadores lo aplican también al original.",
-  "textos": ["( FOTO, ENLACE,..)", "(ENLACE)"]
+  "textos": [
+   "( FOTO, ENLACE,..)",
+   "(ENLACE)"
+  ]
+ },
+ "diseno_nuevo": {
+  "descripcion": "Aprobado por el usuario el 15-12-2026 («Sí, a toda la web») con la muestra de la portada: diseño nuevo en todas las páginas (src/lib/receta.ts y public/diseno/web.css). Mismos textos, fotos, enlaces y orden. Sustituye al aspecto de WordPress (aprobado el 02-12) y a los retoques de diseno_mejoras; el anterior está en el commit 35136b0."
+ },
+ "paises_final": {
+  "descripcion": "Pedido y aprobado por el usuario el 15-12-2026 («quitar los enlaces al final de todos los paises solo dejar los de españa»): en la portada, fuera la lista de los 15 países y las pestañas de ciudades de los demás; quedan España y sus ciudades. En las páginas de país (y Guanajuato), fuera el bloque con los enlaces a los otros países; cada página de país conserva la lista de sus propias ciudades. Los países siguen en el menú «Paises». Lo aplica src/lib/paises-final.ts y los comparadores lo quitan también del original.",
+  "activo": true,
+  "quitar": {
+   "argentina": [
+    "15841bf",
+    "0adff56"
+   ],
+   "bolivia": [
+    "6b54d81",
+    "529b52b"
+   ],
+   "chile": [
+    "6b54d81",
+    "c9a29e5"
+   ],
+   "colombia": [
+    "6b54d81",
+    "cb9b380"
+   ],
+   "costa-rica": [
+    "6b54d81",
+    "96429ab"
+   ],
+   "ecuador": [
+    "da162fb",
+    "b6ca507"
+   ],
+   "espana": [
+    "da162fb",
+    "15af0d3"
+   ],
+   "guanajuato": [
+    "50763d0"
+   ],
+   "guatemala": [
+    "6b54d81",
+    "529b52b"
+   ],
+   "index": [
+    "aef7a65"
+   ],
+   "mexico": [
+    "d33b11c",
+    "f92071f"
+   ],
+   "panama": [
+    "6b54d81",
+    "529b52b"
+   ],
+   "paraguay": [
+    "6b54d81",
+    "529b52b"
+   ],
+   "peru": [
+    "6b54d81",
+    "7def03b"
+   ],
+   "puerto-rico": [
+    "6b54d81",
+    "5f5bbe7"
+   ],
+   "uruguay": [
+    "da162fb",
+    "7ec7fcd"
+   ],
+   "venezuela": [
+    "6b54d81",
+    "529b52b"
+   ]
+  },
+  "portada": {
+   "titulo": "424d61c",
+   "pestanas": "26f0c2f",
+   "seccion": "2428be6",
+   "dejar": "España",
+   "texto": "Casa contenedor España",
+   "enlace": "/espana/"
+  }
  }
 }

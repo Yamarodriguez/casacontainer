@@ -9,13 +9,15 @@ import medidas from '../../data/imagenes.json';
 import { htmlElementor, htmlTitular, enlaceInterno } from '../../lib/elementor';
 import { indiceDe, anclaDe } from '../../lib/indice';
 import { negritas } from '../../lib/negritas';
+import { esChica } from '../../lib/receta';
 
-interface Props { n: any; b?: any; prioridad?: boolean; pagina?: string }
-const { n, b, prioridad = false, pagina = '' } = Astro.props as Props;
+interface Props { n: any; b?: any; prioridad?: boolean; pagina?: string; tamanos?: string }
+const { n, b, prioridad = false, pagina = '', tamanos = '(max-width: 860px) 95vw, 620px' } = Astro.props as Props;
 // Tabla de contenidos del original (plugin Easy TOC): al final de su bloque de texto, y el ancla en cada titular
 const indice = n.wt === 'text-editor' ? indiceDe(pagina, n.id) : '';
 const ancla = n.wt === 'heading' && b ? anclaDe(pagina, b.text) : '';
-const clase = `elementor-element elementor-element-${n.id} ${n.cls}`;
+const chica = n.wt === 'image' && b && esChica(b.src) ? ' d-chica' : '';
+const clase = `elementor-element elementor-element-${n.id} ${n.cls}${chica}`;
 const enlace = b?.href ? enlaceInterno(b.href) : '';
 // Tarjeta de la propia página (p. ej. «Egipcia» en Arquitectura egipcia): se marca como «estás aquí»
 const actual = enlace && enlace === Astro.url.pathname ? 'page' : undefined;
@@ -39,8 +41,8 @@ const fotosGaleria = (b?.images ?? []).filter((g: any) => (medidas as Record<str
     {indice && <Fragment set:html={indice} />}
     {n.wt === 'image' && b && (
       enlace
-        ? <a href={enlace} aria-current={actual}><Foto src={b.src} alt={b.alt} class={claseFoto(b)} sizes="(max-width: 1024px) 100vw, 1024px" prioridad={prioridad} /></a>
-        : <Foto src={b.src} alt={b.alt} class={claseFoto(b)} sizes="(max-width: 1024px) 100vw, 1024px" prioridad={prioridad} />
+        ? <a href={enlace} aria-current={actual}><Foto src={b.src} alt={b.alt} class={claseFoto(b)} sizes={tamanos} prioridad={prioridad} /></a>
+        : <Foto src={b.src} alt={b.alt} class={claseFoto(b)} sizes={tamanos} prioridad={prioridad} />
     )}
     {n.wt === 'button' && b && (
       <div class="elementor-button-wrapper">
@@ -70,7 +72,7 @@ const fotosGaleria = (b?.images ?? []).filter((g: any) => (medidas as Record<str
     {n.wt === 'tabs' && b && (
       <div class="elementor-tabs">
         {/* Pestañas como en Elementor (títulos arriba en ordenador; en el móvil, cada título encima de su
-            contenido). /original/web.js las hace funcionar; sin JavaScript se ve la primera. */}
+            contenido). En la portada solo queda la de España (paises_final). */}
         <div class="elementor-tabs-wrapper" role="tablist">
           {b.items.map((it: any, i: number) => (
             <div id={`elementor-tab-title-${idTab(i)}`} class={`elementor-tab-title elementor-tab-desktop-title${i === 0 ? ' elementor-active' : ''}`} aria-selected={i === 0 ? 'true' : 'false'} data-tab={i + 1} role="tab" tabindex={i === 0 ? 0 : -1} aria-controls={`elementor-tab-content-${idTab(i)}`}>{it.title}</div>
