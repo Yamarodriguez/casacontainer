@@ -206,7 +206,7 @@
   }
  },
  "restos_quitados": {
-  "descripcion": "Aprobado por el usuario el 15-12-2026 («Sí, corrígelos»): se quita la nota de borrador «( FOTO, ENLACE,..)» que sigue a «The Simon’s Town High School Hostel.» en 201 páginas. Solo ese texto exacto; la frase no cambia. Lo aplica scripts/textos-aprobados.mjs y los comparadores lo aplican también al original.",
-  "textos": ["( FOTO, ENLACE,..)"]
+  "descripcion": "Aprobado por el usuario el 15-12-2026 («Sí, corrígelos»): se quita la nota de borrador «( FOTO, ENLACE,..)» que sigue a «The Simon’s Town High School Hostel.» en 201 páginas. Y, aprobado aparte el 15-12-2026 («Sí, quítalo»), el «(ENLACE)» suelto de /camping-containers/. Solo esos textos exactos; las frases no cambian. Lo aplica scripts/textos-aprobados.mjs y los comparadores lo aplican también al original.",
+  "textos": ["( FOTO, ENLACE,..)", "(ENLACE)"]
  }
 }
