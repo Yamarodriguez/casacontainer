@@ -199,9 +199,14 @@
   }
  },
  "encabezados_limpios": {
-  "descripcion": "Aprobado por el usuario el 09-12-2026 (eligió «Erratas en encabezados»): la errata «contendores» corregida a «contenedores» en los encabezados (H1, H2, H3) y en la tabla de contenidos que los repite. El texto de los párrafos no cambia, ni las anclas (#...) de la tabla de contenidos. Lo aplica scripts/textos-aprobados.mjs y los comparadores lo aplican también al original.",
+  "descripcion": "Aprobado por el usuario el 09-12-2026 (eligió «Erratas en encabezados»): la errata «contendores» corregida a «contenedores» en los encabezados (H1, H2, H3) y en la tabla de contenidos que los repite. El texto de los párrafos no cambia, ni las anclas (#...) de la tabla de contenidos. Lo aplica scripts/textos-aprobados.mjs y los comparadores lo aplican también al original. Ampliado el 15-12-2026 («Sí, corrígelos»): también el singular, «contendor» -> «contenedor», en los 6 encabezados que quedaban (/20-pies/, /40-pies/ y /container-bar/).",
   "cambios": {
-   "contendores": "contenedores"
+   "contendores": "contenedores",
+   "contendor": "contenedor"
   }
+ },
+ "restos_quitados": {
+  "descripcion": "Aprobado por el usuario el 15-12-2026 («Sí, corrígelos»): se quita la nota de borrador «( FOTO, ENLACE,..)» que sigue a «The Simon’s Town High School Hostel.» en 201 páginas. Solo ese texto exacto; la frase no cambia. Lo aplica scripts/textos-aprobados.mjs y los comparadores lo aplican también al original.",
+  "textos": ["( FOTO, ENLACE,..)"]
  }
 }

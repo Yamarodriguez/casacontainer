@@ -83,7 +83,7 @@ Esfuerzo: S = menos de 2 h · M = medio día a 2 días · L = más de 2 días. S
 - Esfuerzo: S.
 - Aceptación: 0 descripciones con ✅ o «contendores»; el resto del texto igual.
 - Estado (subido a GitHub el 09-12, main, 5c72000): hecho (cambios-aprobados.json → descripciones_limpias). El título de /sanitarios/ («contendores») se corrigió aparte el 09-12, con tu «Sí, corrígelos» (cambios-aprobados.json → titulos_limpios; subido el 09-12, main, 37c23b5).
-- Además (09-12, en local sin subir; elegido por ti: «Erratas en encabezados»): «contendores» → «contenedores» en 29 encabezados de 17 páginas y en su tabla de contenidos (cambios-aprobados.json → encabezados_limpios). El texto de los párrafos sigue con la errata (unas 430 veces): no entraba en lo elegido.
+- Además (subido a GitHub el 10-12, main, cb45a4b; Netlify aún no lo ha publicado; elegido por ti: «Erratas en encabezados»): «contendores» → «contenedores» en 29 encabezados de 17 páginas y en su tabla de contenidos (cambios-aprobados.json → encabezados_limpios). El texto de los párrafos sigue con la errata (unas 430 veces): no entraba en lo elegido.
 
 ### T-9: Bajar 16 meses de Search Console
 - Por qué: decide T-5, T-14 y si hay temporada.
