@@ -6,7 +6,7 @@ Estado: **sin empezar.** Ni el dominio, ni los DNS, ni el interruptor de Google 
 | Qué | Resultado |
 |---|---|
 | Netlify | **Vuelve a publicar** (15-12, con afd6eab; salió también el cambio del 10-12). No se sabe por qué se saltó aquella publicación: si se repite, mirarlo en *Deploys* |
-| Formularios en Netlify | **Parecen sin activar**: el HTML publicado conserva `data-netlify="true"`, que Netlify quita al detectarlos |
+| Formularios en Netlify | **Activados** (15-12, tras publicar a5cd725): Netlify ya quita `data-netlify` del HTML publicado, señal de que los detecta. Sin comprobar: el aviso por correo y un envío real |
 | Google | La web de prueba lleva `noindex`, como debe ser |
 | Redirecciones | /elda/, /siero/, /san-bartolome-de-tirajana/, /por-dentro/, /girona/ y /orense/ dan 301 a su sitio |
 | Direcciones que conoce Google | Las 520 filas de Search Console del 15-12 (190 páginas distintas): 517 abren directas, 3 llegan por su 301 y ninguna falla, probadas en netlify.app. De los 329 enlaces a apartados (#), solo falta uno, sin clics: /container/#Tipo_de_contenedor |
@@ -15,7 +15,7 @@ Estado: **sin empezar.** Ni el dominio, ni los DNS, ni el interruptor de Google 
 No se ha podido ver el panel de Netlify: el navegador de Claude lo tiene bloqueado.
 
 ## Antes de lanzar (bloquea)
-1. Netlify: activar los formularios, volver a publicar y poner el aviso a casacontainer@casacontainer.info.
+1. Netlify: formularios ya activados (15-12); falta confirmar el aviso a casacontainer@casacontainer.info.
 2. Un envío real de cada formulario que llegue al correo, con permiso del usuario.
 3. Captura de la zona DNS completa de OVH, para compararla con `origen/dns-antes.json`.
 4. Mensaje de privacidad de AdSense para Europa: activo o no.
