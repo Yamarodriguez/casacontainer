@@ -122,6 +122,19 @@ if (fs.existsSync('src/data/nuevas')) for (const f of fs.readdirSync('src/data/n
   if ((d.titulo_seo || '').length > 60) fallos.push(`${f}: título de ${d.titulo_seo.length} letras (máximo 60)`);
   if ((d.descripcion || '').length > 160) fallos.push(`${f}: descripción de ${d.descripcion.length} letras (máximo 160)`);
 }
+// Páginas nuevas de lugares (src/data/lugares): mismos límites, y ningún título, descripción o párrafo propio repetido
+const vistos = new Map();
+if (fs.existsSync('src/data/lugares')) for (const f of fs.readdirSync('src/data/lugares')) for (const l of JSON.parse(fs.readFileSync(path.join('src/data/lugares', f), 'utf8'))) {
+  const ruta = path.join('src/content/nuevas', `${l.slug}.json`);
+  if (!fs.existsSync(ruta)) { fallos.push(`${l.slug}: falta generar la página (npm run lugares-nuevos)`); continue; }
+  const d = JSON.parse(fs.readFileSync(ruta, 'utf8'));
+  if (d.titulo_seo.length > 60) fallos.push(`${l.slug}: título de ${d.titulo_seo.length} letras (máximo 60)`);
+  if (d.meta_description.length > 155) fallos.push(`${l.slug}: descripción de ${d.meta_description.length} letras (máximo 155)`);
+  for (const t of [d.titulo_seo, ...Object.entries(l).filter(([k, v]) => typeof v === 'string' && v.length > 60 && k !== 'origen').map(([, v]) => v), ...l.faq.map((x) => x[1])]) {
+    if (vistos.has(t)) fallos.push(`${l.slug}: texto repetido de ${vistos.get(t)}: ${t.slice(0, 60)}`);
+    vistos.set(t, l.slug);
+  }
+}
 fs.mkdirSync('informes', { recursive: true });
 fs.writeFileSync('informes/validador.json', JSON.stringify({ paginas: ficheros.length, fallos, avisos }, null, 1));
 console.log(`Validador: ${ficheros.length} páginas, ${fallos.length} fallos, ${avisos.length} avisos`);

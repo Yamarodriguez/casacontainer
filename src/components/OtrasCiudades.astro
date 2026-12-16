@@ -25,7 +25,7 @@ if (cfg.activo && ciudades.length > 1) {
   const vecinas = [...ciudades.slice(i + 1), ...ciudades.slice(0, i)].filter((s) => !fijas.includes(s));
   elegidas = [...fijas, ...vecinas].slice(0, cfg.por_pagina);
 }
-const nombre = (s: string) => nombreCorto(S[s]?.titulo || s);
+const nombre = (s: string) => nombreCorto(S[s]?.titulo || (paginas as any[]).find((p) => p.slug === s)?.title || s);
 const nombreDelPais = pais ? nombrePais[pais] : "";
 ---
 {elegidas.length > 0 && (

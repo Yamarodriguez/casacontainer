@@ -2,10 +2,12 @@
 // anclas y anidado (src/data/indices.json, sacado de la web viva). Plegada al entrar, como en WordPress:
 // <details> funciona sin JavaScript.
 import indices from '../data/indices.json';
+// Las de las páginas nuevas de lugares las genera scripts/lugares-nuevos.mjs.
+import nuevos from '../data/indices-nuevos.json';
 import cambios from '../data/cambios-aprobados.json';
 
 type Item = { id: string; texto: string; nivel: number };
-const originales = indices as unknown as Record<string, { widget: string; titulo: string; items: Item[] }>;
+const originales = { ...indices, ...nuevos } as unknown as Record<string, { widget: string; titulo: string; items: Item[] }>;
 // Sin los apartados de otros países que ya no están (cambios-aprobados.json → paises_final); en la
 // portada, ese apartado pasa a ser el de España y conserva su ancla.
 const finales = (cambios as any).paises_final;

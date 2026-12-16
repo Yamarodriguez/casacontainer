@@ -26,7 +26,8 @@ const decode = (s = '') => s
   .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
 const meta = (h, re) => decode((h.match(re) || [])[1] || '');
 
-const paginas = fs.readdirSync('src/content/pages').map((f) => JSON.parse(fs.readFileSync(path.join('src/content/pages', f), 'utf8')));
+// Las de WordPress y las nuevas (src/content/nuevas)
+const paginas = ['src/content/pages', 'src/content/nuevas'].filter((c) => fs.existsSync(c)).flatMap((c) => fs.readdirSync(c).map((f) => JSON.parse(fs.readFileSync(path.join(c, f), 'utf8'))));
 const redirigidas = new Set(Object.keys(cambios.redirecciones?.cambios ?? {}));
 const sinIndexar = new Set(cambios.paginas_sin_indexar?.paginas ?? []);
 const noindexOriginal = (slug) => /noindex/.test(seo[slug]?.robots || '');
@@ -56,7 +57,7 @@ for (const p of paginas) {
   fichas.push(f);
   if (!f.titulo) fallos.push(`${ruta}: sin título`);
   if (!f.descripcion) {
-    if (!seo[p.slug]?.descripcion) delOriginal.push(`${ruta}: sin descripción (tampoco la tiene la web de ahora)`);
+    if (!seo[p.slug]?.descripcion && !p.nueva) delOriginal.push(`${ruta}: sin descripción (tampoco la tiene la web de ahora)`);
     else fallos.push(`${ruta}: sin descripción`);
   }
   if (f.canonica !== p.url) fallos.push(`${ruta}: canónica «${f.canonica}» (debe ser ${p.url})`);

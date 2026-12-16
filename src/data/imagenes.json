@@ -4969,5 +4969,157 @@
    800,
    1536
   ]
+ },
+ "/img/2026/12/Casas-contenedores-Castilla-y-Leon.jpg": {
+  "w": 1000,
+  "h": 667,
+  "ws": [
+   400,
+   800,
+   1000
+  ]
+ },
+ "/img/2026/12/Casas-contenedores-Chiclana-de-la-Frontera.jpg": {
+  "w": 691,
+  "h": 810,
+  "ws": [
+   400,
+   691
+  ]
+ },
+ "/img/2026/12/Casas-contenedores-Crevillente.jpg": {
+  "w": 1000,
+  "h": 750,
+  "ws": [
+   400,
+   800,
+   1000
+  ]
+ },
+ "/img/2026/12/Casas-contenedores-Formentera.jpg": {
+  "w": 1229,
+  "h": 1080,
+  "ws": [
+   400,
+   800,
+   1229
+  ]
+ },
+ "/img/2026/12/Casas-contenedores-Fuerteventura.jpg": {
+  "w": 1080,
+  "h": 810,
+  "ws": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/img/2026/12/Casas-contenedores-Gran-Canaria.jpg": {
+  "w": 1600,
+  "h": 900,
+  "ws": [
+   400,
+   800,
+   1600
+  ]
+ },
+ "/img/2026/12/Casas-contenedores-Guimar.jpg": {
+  "w": 1229,
+  "h": 1080,
+  "ws": [
+   400,
+   800,
+   1229
+  ]
+ },
+ "/img/2026/12/Casas-contenedores-Javea.jpg": {
+  "w": 1600,
+  "h": 900,
+  "ws": [
+   400,
+   800,
+   1600
+  ]
+ },
+ "/img/2026/12/Casas-contenedores-La-Palma.jpg": {
+  "w": 1280,
+  "h": 720,
+  "ws": [
+   400,
+   800,
+   1280
+  ]
+ },
+ "/img/2026/12/Casas-contenedores-Lanzarote.jpg": {
+  "w": 1108,
+  "h": 1154,
+  "ws": [
+   400,
+   800,
+   1108
+  ]
+ },
+ "/img/2026/12/Casas-contenedores-Mar-Menor.jpg": {
+  "w": 1600,
+  "h": 900,
+  "ws": [
+   400,
+   800,
+   1600
+  ]
+ },
+ "/img/2026/12/Casas-contenedores-Menorca.jpg": {
+  "w": 1600,
+  "h": 1066,
+  "ws": [
+   400,
+   800,
+   1600
+  ]
+ },
+ "/img/2026/12/Casas-contenedores-Paterna.jpg": {
+  "w": 1600,
+  "h": 900,
+  "ws": [
+   400,
+   800,
+   1600
+  ]
+ },
+ "/img/2026/12/Casas-contenedores-San-Sebastian.jpg": {
+  "w": 1024,
+  "h": 768,
+  "ws": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/img/2026/12/Casas-contenedores-Santiago-de-Compostela.jpg": {
+  "w": 1350,
+  "h": 900,
+  "ws": [
+   400,
+   800,
+   1350
+  ]
+ },
+ "/img/2026/12/Casas-contenedores-Talavera-de-la-Reina.jpg": {
+  "w": 1500,
+  "h": 1000,
+  "ws": [
+   400,
+   800,
+   1500
+  ]
+ },
+ "/img/2026/12/Casas-contenedores-Torrijos.jpg": {
+  "w": 1060,
+  "h": 596,
+  "ws": [
+   400,
+   800,
+   1060
+  ]
  }
 }

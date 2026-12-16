@@ -18,7 +18,7 @@ export const GET: APIRoute = () => {
   const paginas = todas.filter((p: any) => !p.legal);
   const linea = (p: any) => {
     const h1 = p.blocks.find((b: any) => b.type === 'heading' && b.tag === 'h1')?.text || p.title;
-    const d = S[p.slug]?.descripcion;
+    const d = S[p.slug]?.descripcion || (p.nueva ? p.meta_description : undefined);
     return `- [${h1.replace(/\s+/g, ' ').trim()}](${p.url})${d ? `: ${d}` : ''}`;
   };
   const inicio = paginas.find((p: any) => p.slug === 'index');

@@ -27,7 +27,7 @@
   }
  },
  "menu_anadidos": {
-  "descripcion": "Aprobado por el usuario el 02-12-2026 («Sí, añádelas»): 25 ciudades de España a las que no enlazaba ninguna página ni menú en la web viva se añaden al final del desplegable «Provincias» del menú de España, con su título de WordPress. Ningún texto cambia. Lo aplica src/components/Header.astro.",
+  "descripcion": "Aprobado por el usuario el 02-12-2026 («Sí, añádelas»): 25 ciudades de España a las que no enlazaba ninguna página ni menú en la web viva se añaden al final del desplegable «Provincias» del menú de España, con su título de WordPress. Ningún texto cambia. Lo aplica src/components/Header.astro. El 16-12-2026 se suman al final las 17 páginas nuevas (lugares_nuevos).",
   "menu": "espana",
   "desplegable": "Provincias",
   "paginas": [
@@ -55,7 +55,24 @@
    "torrelavega",
    "tres-cantos",
    "utrera",
-   "villareal"
+   "villareal",
+   "lanzarote",
+   "fuerteventura",
+   "gran-canaria",
+   "la-palma",
+   "guimar",
+   "javea",
+   "crevillente",
+   "paterna",
+   "mar-menor",
+   "menorca",
+   "formentera",
+   "talavera-de-la-reina",
+   "torrijos",
+   "castilla-y-leon",
+   "chiclana-de-la-frontera",
+   "san-sebastian",
+   "santiago-de-compostela"
   ]
  },
  "correo_spf": {
@@ -294,5 +311,27 @@
    "texto": "Casa contenedor España",
    "enlace": "/espana/"
   }
+ },
+ "lugares_nuevos": {
+  "descripcion": "Pedido por el usuario el 16-12-2026 («analiza Valencia o Madrid y haz la misma estructura, el nombre de la imagen, los H1 y H2, y haz mejoras para todas las que faltan y 10 más»): 17 páginas nuevas de lugares de España con el molde de /madrid/ (mismos H1 y H2 y mismo orden; foto Casas-contenedores-<Lugar>.jpg). Mejoras: textos propios de cada lugar con fuentes oficiales, erratas del molde corregidas, sin los anuncios vacíos de empresas, preguntas propias y apartado de fuentes. Van al final de «Provincias» (menu_anadidos). Textos en src/data/lugares/; las genera scripts/lugares-nuevos.mjs. La publicación espera el sí del usuario.",
+  "paginas": [
+   "lanzarote",
+   "fuerteventura",
+   "gran-canaria",
+   "la-palma",
+   "guimar",
+   "javea",
+   "crevillente",
+   "paterna",
+   "mar-menor",
+   "menorca",
+   "formentera",
+   "talavera-de-la-reina",
+   "torrijos",
+   "castilla-y-leon",
+   "chiclana-de-la-frontera",
+   "san-sebastian",
+   "santiago-de-compostela"
+  ]
  }
 }
