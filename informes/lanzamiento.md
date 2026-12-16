@@ -1,12 +1,34 @@
 # Fase 7 — Lanzamiento (preparación, 15-12-2026)
 
-Estado: **sin empezar.** Ni el dominio, ni los DNS, ni el interruptor de Google se han tocado.
+## 16-12-2026: el dominio ya está en Netlify
+Los servidores DNS del dominio pasaron de OVH a Netlify el 15-12 a las 15:07 UTC (registro del dominio). Visto el 16-12:
+
+| Qué | Estado |
+|---|---|
+| Web y HTTPS | casacontainer.info abre la web nueva; http y www redirigen bien |
+| Correo | **Sin registros MX ni TXT en Netlify**: los mensajes al dominio dejan de llegar según caduca la memoria de cada servidor |
+| Google | **La web real lleva noindex** y el robots.txt no anuncia el mapa. Interruptor encendido en local, todo a 0, sin publicar |
+
+Registros que hay que crear en Netlify (Domains → casacontainer.info → DNS records). Nombre: `@` o vacío.
+
+| Tipo | Valor | Prioridad |
+|---|---|---|
+| MX | mx1.mail.ovh.net | 1 |
+| MX | mx2.mail.ovh.net | 5 |
+| MX | mx3.mail.ovh.net | 100 |
+| TXT | v=spf1 include:mx.ovh.com ~all | |
+| TXT | google-site-verification=AxqG-1mgKkoNBi8xNIMxe10Lhq9VT0hlKjDwthZaGZw | |
+| TXT | openai-domain-verification=dv-NDCwTTj3agP0YIYIsUgcgQKn | |
+
+Los servidores de OVH siguen respondiendo con la zona antigua: de ahí salen estos valores. No aparecen subdominios de correo, DKIM ni DMARC entre los nombres habituales.
+
+Lo que sigue es la preparación del 15-12, anterior al cambio.
 
 ## Comprobado hoy
 | Qué | Resultado |
 |---|---|
 | Netlify | **Vuelve a publicar** (15-12, con afd6eab; salió también el cambio del 10-12). No se sabe por qué se saltó aquella publicación: si se repite, mirarlo en *Deploys* |
-| Formularios en Netlify | **Activados** (15-12, tras publicar a5cd725): Netlify ya quita `data-netlify` del HTML publicado, señal de que los detecta. El 16-12 (12:38 UTC), un envío de prueba de cada formulario, con permiso del usuario: los dos aceptados (200; un formulario inventado da 404). Sin confirmar: que el aviso llegue al correo |
+| Formularios en Netlify | **Activados** (15-12, tras publicar a5cd725): Netlify ya quita `data-netlify` del HTML publicado, señal de que los detecta. El 16-12 (12:38 UTC), un envío de prueba de cada formulario, con permiso del usuario: los dos aceptados (200; un formulario inventado da 404). El usuario confirma que llegaron los dos avisos |
 | Google | La web de prueba lleva `noindex`, como debe ser |
 | Redirecciones | /elda/, /siero/, /san-bartolome-de-tirajana/, /por-dentro/, /girona/ y /orense/ dan 301 a su sitio |
 | Direcciones que conoce Google | Las 520 filas de Search Console del 15-12 (190 páginas distintas): 517 abren directas, 3 llegan por su 301 y ninguna falla, probadas en netlify.app. De los 329 enlaces a apartados (#), solo falta uno, sin clics: /container/#Tipo_de_contenedor |

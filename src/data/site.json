@@ -33,8 +33,8 @@
   },
   "_pendiente": "Confirmar si está activo el mensaje de privacidad de Google para Europa"
  },
- "indexar": false,
- "_indexar": "Apagado hasta la Fase 7: se enciende antes de tocar el dominio.",
+ "indexar": true,
+ "_indexar": "Encendido el 16-12-2026: el dominio ya apuntaba a Netlify desde el 15-12 (15:07 UTC).",
  "bing": "",
  "_bing": "No hay verificación de Bing en la web vieja.",
  "_correo": "Es el correo que la web vieja enseña en la barra superior de todas las páginas (y al que avisan los formularios).",
