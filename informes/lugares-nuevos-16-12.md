@@ -1,6 +1,6 @@
 # 17 páginas nuevas de lugares de España (16-12-2026)
 
-Estado: **en local, sin commit y sin publicar**. Pedidas por el usuario el 16-12-2026 («misma estructura, nombre de la imagen, H1 y H2, y mejoras para todas las que faltan y 10 más»).
+Estado: **publicado** el 16-12-2026 (main, 6002962; «Sí, publica todo»). Comprobadas en casacontainer.info las 223 páginas del mapa: abren, sin noindex, con un H1. Pedidas por el usuario el 16-12-2026 («misma estructura, nombre de la imagen, H1 y H2, y mejoras para todas las que faltan y 10 más»).
 
 ## Cuáles
 - **Las 7 que faltaban**: Gran Canaria, Lanzarote, Fuerteventura, La Palma, Jávea, Talavera de la Reina, Castilla y León.

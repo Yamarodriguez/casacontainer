@@ -313,7 +313,7 @@
   }
  },
  "lugares_nuevos": {
-  "descripcion": "Pedido por el usuario el 16-12-2026 («analiza Valencia o Madrid y haz la misma estructura, el nombre de la imagen, los H1 y H2, y haz mejoras para todas las que faltan y 10 más»): 17 páginas nuevas de lugares de España con el molde de /madrid/ (mismos H1 y H2 y mismo orden; foto Casas-contenedores-<Lugar>.jpg). Mejoras: textos propios de cada lugar con fuentes oficiales, erratas del molde corregidas, sin los anuncios vacíos de empresas, preguntas propias y apartado de fuentes. Van al final de «Provincias» (menu_anadidos). Textos en src/data/lugares/; las genera scripts/lugares-nuevos.mjs. La publicación espera el sí del usuario.",
+  "descripcion": "Pedido por el usuario el 16-12-2026 («analiza Valencia o Madrid y haz la misma estructura, el nombre de la imagen, los H1 y H2, y haz mejoras para todas las que faltan y 10 más»): 17 páginas nuevas de lugares de España con el molde de /madrid/ (mismos H1 y H2 y mismo orden; foto Casas-contenedores-<Lugar>.jpg). Mejoras: textos propios de cada lugar con fuentes oficiales, erratas del molde corregidas, sin los anuncios vacíos de empresas, preguntas propias y apartado de fuentes. Van al final de «Provincias» (menu_anadidos). Textos en src/data/lugares/; las genera scripts/lugares-nuevos.mjs. Publicación aprobada el 16-12-2026 («Sí, publica todo»).",
   "paginas": [
    "lanzarote",
    "fuerteventura",
