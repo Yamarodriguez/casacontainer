@@ -92,7 +92,9 @@ for (const p of Object.values(viva)) {
   const fi = enOrden(imagenesDe(original), imagenesDe(nuevoHtml)); if (fi) dif.push(`${p.url}: falta imagen ${fi}`);
   const quitados = quitadosDe(p.url);
   // Enlaces del menú que en WordPress iban a «#» y ahora llevan a su página (aprobado 20-11-2026, SIN_DESTINO)
-  const aprobado = (e) => { const [u, t] = e.split(' | '); return u === '#' && SIN_DESTINO[t] ? `${SIN_DESTINO[t]} | ${t}` : e; };
+  // y, en los países con página propia de precios y permisos (temas_pais), el enlace del menú va a la suya
+  const temas = cambiosMenu.temas_pais?.menus?.[paginasJson[p.url]?.menu] ?? {};
+  const aprobado = (e) => { const [u, t] = e.split(' | '); if (temas[u]) return `${temas[u]} | ${t}`; return u === '#' && SIN_DESTINO[t] ? `${SIN_DESTINO[t]} | ${t}` : e; };
   const fm = enOrden(menuDe(original).map(aprobado).filter((e) => !quitados.has(e.split(' | ')[0].replace(/^\/|\/$/g, '')) && !unidasDelMenu.has(e)), menuDe(nuevoHtml)); if (fm) dif.push(`${p.url}: menú distinto: falta «${fm}»`);
   // El nombre de ciudad corregido (nombres_corregidos, 08-12) también va en la búsqueda del mapa
   const ma = mapasDe(original).map(corregirNombres), mb = mapasDe(nuevoHtml);

@@ -1,0 +1,171 @@
+{
+ "precios-argentina": {
+  "widget": "e15c807",
+  "titulo": "Tabla de Contenidos",
+  "items": [
+   {
+    "id": "Precio_de_una_casa_container_por_metros",
+    "texto": "Precio de una casa container por metros",
+    "nivel": 2
+   },
+   {
+    "id": "Precio_del_contenedor_vacio",
+    "texto": "Precio del contenedor vacío",
+    "nivel": 2
+   },
+   {
+    "id": "Que_no_suele_incluir_el_precio",
+    "texto": "Qué no suele incluir el precio",
+    "nivel": 2
+   },
+   {
+    "id": "Sale_mas_barata_que_una_casa_tradicional",
+    "texto": "¿Sale más barata que una casa tradicional?",
+    "nivel": 2
+   },
+   {
+    "id": "Como_pedir_presupuesto_sin_sorpresas",
+    "texto": "Cómo pedir presupuesto sin sorpresas",
+    "nivel": 2
+   },
+   {
+    "id": "Pide_presupuesto_para_tu_casa_container",
+    "texto": "Pide presupuesto para tu casa container",
+    "nivel": 2
+   },
+   {
+    "id": "Fuentes_consultadas",
+    "texto": "Fuentes consultadas",
+    "nivel": 2
+   }
+  ]
+ },
+ "permisos-argentina": {
+  "widget": "e15c807",
+  "titulo": "Tabla de Contenidos",
+  "items": [
+   {
+    "id": "Es_legal_vivir_en_un_container_en_Argentina",
+    "texto": "¿Es legal vivir en un container en Argentina?",
+    "nivel": 2
+   },
+   {
+    "id": "Que_piden_en_cada_municipio",
+    "texto": "Qué piden en cada municipio",
+    "nivel": 2
+   },
+   {
+    "id": "Mar_del_Plata_la_norma_mas_reciente",
+    "texto": "Mar del Plata: la norma más reciente",
+    "nivel": 2
+   },
+   {
+    "id": "Bariloche_medidas_y_documentos",
+    "texto": "Bariloche: medidas y documentos",
+    "nivel": 2
+   },
+   {
+    "id": "Cordoba_capital_el_tramite_de_cualquier_casa",
+    "texto": "Córdoba capital: el trámite de cualquier casa",
+    "nivel": 2
+   },
+   {
+    "id": "Pasos_para_pedir_el_permiso",
+    "texto": "Pasos para pedir el permiso",
+    "nivel": 2
+   },
+   {
+    "id": "Planos_e_ideas_para_llevar_al_municipio",
+    "texto": "Planos e ideas para llevar al municipio",
+    "nivel": 2
+   },
+   {
+    "id": "Fuentes_consultadas",
+    "texto": "Fuentes consultadas",
+    "nivel": 2
+   }
+  ]
+ },
+ "precios-mexico": {
+  "widget": "e15c807",
+  "titulo": "Tabla de Contenidos",
+  "items": [
+   {
+    "id": "Precio_de_una_casa_contenedor_por_metros",
+    "texto": "Precio de una casa contenedor por metros",
+    "nivel": 2
+   },
+   {
+    "id": "Precio_del_contenedor_vacio",
+    "texto": "Precio del contenedor vacío",
+    "nivel": 2
+   },
+   {
+    "id": "Que_no_suele_incluir_el_precio",
+    "texto": "Qué no suele incluir el precio",
+    "nivel": 2
+   },
+   {
+    "id": "Sale_mas_barata_que_una_casa_tradicional",
+    "texto": "¿Sale más barata que una casa tradicional?",
+    "nivel": 2
+   },
+   {
+    "id": "Como_pedir_cotizacion_sin_sorpresas",
+    "texto": "Cómo pedir cotización sin sorpresas",
+    "nivel": 2
+   },
+   {
+    "id": "Pide_cotizacion_para_tu_casa_contenedor",
+    "texto": "Pide cotización para tu casa contenedor",
+    "nivel": 2
+   },
+   {
+    "id": "Fuentes_consultadas",
+    "texto": "Fuentes consultadas",
+    "nivel": 2
+   }
+  ]
+ },
+ "permisos-mexico": {
+  "widget": "e15c807",
+  "titulo": "Tabla de Contenidos",
+  "items": [
+   {
+    "id": "Quien_da_el_permiso",
+    "texto": "¿Quién da el permiso?",
+    "nivel": 2
+   },
+   {
+    "id": "Medidas_minimas_lo_que_mas_problemas_da",
+    "texto": "Medidas mínimas: lo que más problemas da",
+    "nivel": 2
+   },
+   {
+    "id": "Ciudad_de_Mexico_manifestacion_de_construccion",
+    "texto": "Ciudad de México: manifestación de construcción",
+    "nivel": 2
+   },
+   {
+    "id": "Chihuahua_licencia_de_construccion",
+    "texto": "Chihuahua: licencia de construcción",
+    "nivel": 2
+   },
+   {
+    "id": "Pasos_para_pedir_el_permiso",
+    "texto": "Pasos para pedir el permiso",
+    "nivel": 2
+   },
+   {
+    "id": "Planos_e_ideas_para_llevar_al_municipio",
+    "texto": "Planos e ideas para llevar al municipio",
+    "nivel": 2
+   },
+   {
+    "id": "Fuentes_consultadas",
+    "texto": "Fuentes consultadas",
+    "nivel": 2
+   }
+  ]
+ }
+}

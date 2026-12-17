@@ -1,0 +1,83 @@
+// Textos de las páginas de precios y permisos de Argentina (17-12-2026). Cada cifra lleva su fuente:
+// f('clave', 'texto') la enlaza y la suma a «Fuentes consultadas». Los precios, en su moneda y sin convertir.
+export const fuentes = {
+  lanacion: { url: 'https://www.lanacion.com.ar/propiedades/construccion-y-diseno/vivir-en-un-contenedor-pros-contras-y-el-precio-final-de-la-llave-en-mano-en-marzo-2026-nid26032026/', texto: 'La Nación: precios de casas en contenedor (marzo de 2026)' },
+  cafe: { url: 'https://cafeprensa.com.ar/index.php/2026/02/03/podes-tener-una-casa-contenedor-desde-us13-000/', texto: 'Cafe Prensa: precios de Bamboo Containers e Importainer (febrero de 2026)' },
+  byb: { url: 'https://bybcontainer.com.ar/blog/cuanto-cuesta-un-contenedor-maritimo/', texto: 'ByB Container: rangos en dólares del contenedor vacío (2026)' },
+  mega: { url: 'https://megacontainers.com.ar/contenedores/container-precio-2025-guia-completa-argentina/', texto: 'Mega Containers: tabla de precios en pesos (2026)' },
+  caper: { url: 'https://www.colegioarquitectos.org.ar/informe-m2-octubre-2026/', texto: 'Colegio de Arquitectos de Entre Ríos: informe del metro cuadrado (octubre de 2026)' },
+  mi8: { url: 'https://mi8.com.ar/construcciones-con-contenedores-que-sugerencias-hizo-el-ejecutivo-al-proyecto-para-regularlas/', texto: 'Mi8: informe técnico del municipio de General Pueyrredon (marzo de 2026)' },
+  capital: { url: 'https://www.lacapitalmdp.com/contenedores-para-viviendas-a-pesar-de-los-planteos-promulgaron-la-ordenanza-regulatoria/', texto: 'La Capital: promulgación de la ordenanza de Mar del Plata (octubre de 2026)' },
+  qued: { url: 'https://quedigital.com.ar/politica/montenegro-promulgo-el-uso-de-contenedores-para-vivienda/', texto: 'Qué Digital: qué queda por reglamentar en Mar del Plata (octubre de 2026)' },
+  bariloche: { url: 'https://www.bariloche.gov.ar/archivos_boletin/file/bo475/O-24-3479.pdf', texto: 'Municipalidad de Bariloche: Ordenanza 3479-CM-24 (PDF)' },
+  cordoba: { url: 'https://documentos.cordoba.gob.ar/MUNCBA/AreasGob/Desurb/CodigodeEdificacion.pdf', texto: 'Municipalidad de Córdoba: Código de Edificación (PDF)' },
+  ccc: { url: 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/235000-239999/235975/norma.htm', texto: 'Código Civil y Comercial de la Nación, artículo 226 (Infoleg)' },
+  cat: { url: 'https://www.boletinoficial.gob.ar/detalleAviso/primera/177553/20180115', texto: 'Boletín Oficial: Resolución 3-E/2018, sobre el Certificado de Aptitud Técnica' },
+};
+
+export const paginas = ({ f, tabla, lista, pasos }) => [{
+  slug: 'precios-argentina', menu: 'argentina', sustituye: '/precios/',
+  h1: 'Cuánto cuesta una casa container en Argentina',
+  titulo_seo: 'Precio de una casa container en Argentina (2026)',
+  descripcion: 'Precios de casas container en Argentina en 2026, en dólares y pesos, con fuente y fecha: contenedor vacío, casa por metros y gastos aparte.',
+  foto: { origen: '/img/2023/09/casas-con-contenedores.png', archivo: 'Precio-casa-container-Argentina', alt: 'Casa container pequeña con ventanal en el campo (diseño de ejemplo)' },
+  intro: 'En 2026, una casa container de 30 m² se anuncia en Argentina por entre 25.000 y 30.000 dólares, y una de 60 m², por unos 44.500. El contenedor vacío es la parte pequeña: usado, desde 1.250 dólares. Terreno, flete, grúa y cimientos suelen ir aparte.',
+  vistazo: 'Los precios, de un vistazo',
+  datos: [['15 m²', 'de US$ 10.500 a 18.369'], ['30 m²', 'de US$ 25.000 a 30.000'], ['60 m²', 'unos US$ 44.463'], ['90 m²', 'unos US$ 65.381'], ['Contenedor usado de 20 pies', 'desde US$ 1.250'], ['Consultado', '17 de diciembre de 2026']],
+  apartados: [
+    ['Precio de una casa container por metros', `<p>Son precios publicados por la prensa y por las empresas. No son ofertas nuestras, y cada empresa incluye cosas distintas.</p>${tabla(['Tamaño', 'Precio publicado', 'Quién lo da'], [
+      ['15 m²', 'desde US$ 13.000', f('cafe', 'Bamboo Containers, febrero de 2026')],
+      ['15 m²', 'desde US$ 18.369', f('lanacion', 'Dice Containers, marzo de 2026')],
+      ['30 m², 2 ambientes', 'US$ 26.740', f('lanacion', 'Dice Containers, marzo de 2026')],
+      ['30 m², terminado', 'unos US$ 30.000', f('cafe', 'Bamboo Containers, febrero de 2026')],
+      ['60 m², 4 ambientes y 1 baño', 'US$ 44.463', f('lanacion', 'Dice Containers, marzo de 2026')],
+      ['90 m², 5 ambientes y 2 baños', 'US$ 65.381', f('lanacion', 'Dice Containers, marzo de 2026')],
+      ['Por m², llave en mano', 'de US$ 800 a 850', f('cafe', 'Importainer, febrero de 2026')],
+    ])}<p>Cuanto más grande es la casa, más barato sale el metro. Con los precios de Dice Containers, el de 15 m² sale a unos 1.225 dólares por metro; el de 30, a unos 891; el de 60, a unos 741, y el de 90, a unos 726 (cálculo nuestro).</p><p>En Mercado Libre, en marzo de 2026, había avisos con baño y cocina desde US$ 10.500 (15 m²) hasta US$ 25.000 (30 m²), y en pesos, desde $14.500.000 (13 m²) hasta $35.000.000 (30 m²), según ${f('lanacion', 'La Nación')}.</p>`],
+    ['Precio del contenedor vacío', `<p>Si piensas comprar el contenedor y hacer la obra por tu cuenta, estos son los rangos de 2026:</p>${tabla(['Contenedor', 'En dólares', 'En pesos'], [
+      ['20 pies usado', 'de US$ 1.250 a 2.500', 'de $2.800.000 a 3.500.000'],
+      ['20 pies nuevo', 'de US$ 2.500 a 3.500', 'de $3.800.000 a 4.500.000'],
+      ['40 pies usado', 'de US$ 2.000 a 3.250', 'sin dato'],
+      ['40 pies High Cube usado', 'de US$ 1.750 a 3.000', 'de $3.800.000 a 4.800.000'],
+      ['40 pies nuevo', 'de US$ 3.700 a 5.125', 'sin dato'],
+    ])}<p>Los dólares son los rangos de ${f('byb', 'ByB Container')} y los pesos, los de ${f('mega', 'Mega Containers')}. Son dos empresas distintas: no es el mismo precio pasado de una moneda a otra.</p><p>Para vivir conviene el High Cube: tiene unos 30 cm más de alto, que se agradecen al poner el aislamiento y el cielorraso.</p>`],
+    ['Qué no suele incluir el precio', `<p>Pide por escrito si estas partidas están dentro o fuera:</p>${lista(['<strong>Flete:</strong> tiene un mínimo de salida y sube con los kilómetros.', '<strong>Descarga:</strong> hidrogrúa o camión con cama basculante.', '<strong>Cimientos:</strong> platea o pilotes, según el suelo.', '<strong>Conexiones:</strong> agua, luz, gas y cloacas hasta la casa.', '<strong>Planos, firma profesional y tasas municipales.</strong>', '<strong>IVA y terreno.</strong>'])}<p>Cortar aberturas, aislar e instalar la electricidad también cuenta: un contenedor modificado y equipado puede costar tres o cuatro veces lo que vale vacío, según ${f('byb', 'ByB Container')}.</p>`],
+    ['¿Sale más barata que una casa tradicional?', `<p>Muchas veces sí, pero depende de qué incluya cada presupuesto. Dos referencias para comparar:</p>${lista([`<strong>Casa modular:</strong> de 700 a 1.100 dólares por m². Una de 60 m² cuesta unos 15.000 dólares más que su equivalente en contenedor, según un constructor consultado por ${f('lanacion', 'La Nación')} (marzo de 2026).`, `<strong>Casa tradicional en Entre Ríos:</strong> $2.067.058,99 por m² en octubre de 2026, según el ${f('caper', 'Colegio de Arquitectos de Entre Ríos')}. Es el precio final estimado; el costo de la construcción es de $1.366.650,57 por m².`])}<p>Para comparar pesos con dólares, usa el cambio del día en que te den el presupuesto.</p>`],
+    ['Cómo pedir presupuesto sin sorpresas', `${pasos(['Pregunta primero en tu municipio si se permite en tu lote y con qué medidas. Lo explicamos en <a href="/permisos-argentina/">permisos para casas container en Argentina</a>.', 'Pide al menos tres presupuestos con la misma medida y las mismas terminaciones.', 'Exige el contenedor y la obra por separado, con el flete hasta tu localidad.', 'Pide que ponga la moneda, si lleva IVA y hasta qué día vale el precio.', 'Comprueba que el camión puede entrar: ancho, cables y firmeza del suelo.'])}<p>Mira también las ideas para <a href="/cordoba-argentina/">Córdoba</a>, <a href="/tucuman/">Tucumán</a>, <a href="/buenos-aires/">Buenos Aires</a> y <a href="/mendoza/">Mendoza</a>, o compara con los <a href="/precios/">precios en España</a>.</p>`],
+  ],
+  cierre: ['Pide presupuesto para tu casa container', 'Cuéntanos los metros, la provincia y si ya tienes lote en la página de <a href="/presupuesto-casa-contenedor/">presupuesto</a>. También puedes descargar gratis el catálogo, con diseños y planos para coger ideas.'],
+  faq: [
+    ['¿Cuánto cuesta una casa container de 30 m² en Argentina?', 'Entre 25.000 y 30.000 dólares, según los precios publicados en febrero y marzo de 2026. El terreno, el flete y los cimientos suelen ir aparte.'],
+    ['¿Cuánto cuesta un container usado de 20 pies?', 'De 1.250 a 2.500 dólares en 2026, según ByB Container. Es el contenedor vacío, en el depósito del vendedor y sin flete ni descarga.'],
+    ['¿Cuánto cuesta una casa container de 60 m²?', 'Dice Containers la anunciaba en marzo de 2026 por 44.463 dólares, con cuatro ambientes y un baño.'],
+    ['¿Los precios son en dólares o en pesos?', 'Hay de los dos. El contenedor es importado y suele cotizarse en dólares, así que el precio en pesos cambia con el dólar. Pide siempre un presupuesto con fecha de vencimiento.'],
+  ],
+}, {
+  slug: 'permisos-argentina', menu: 'argentina', sustituye: '/permisos/',
+  h1: 'Permisos para casas container en Argentina',
+  titulo_seo: 'Permisos para una casa container en Argentina (2026)',
+  descripcion: 'Qué permiso necesita una casa container en Argentina: quién decide, qué piden Mar del Plata, Bariloche y Córdoba, y qué preguntar en tu municipio.',
+  foto: { origen: '/img/2023/09/casa-contenedor-arbol.jpg', archivo: 'Permisos-casa-container-Argentina', alt: 'Casa con contenedores elevada entre árboles (diseño de ejemplo)' },
+  intro: 'Para vivir en una casa container en Argentina necesitas permiso de obra, y lo da tu municipio. No hay una regla única para todo el país: Mar del Plata y Bariloche ya tienen normas propias para contenedores; en otros lugares se aplica el código de edificación de siempre.',
+  vistazo: 'Los permisos, de un vistazo',
+  datos: [['Quién decide', 'tu municipio'], ['Ley nacional para contenedores', 'no consta ninguna'], ['Quién firma', 'un profesional habilitado'], ['Con norma propia', 'Mar del Plata y Bariloche, entre otros'], ['Lo primero', 'preguntar por tu lote'], ['Consultado', '17 de diciembre de 2026']],
+  apartados: [
+    ['¿Es legal vivir en un container en Argentina?', `<p>Sí, si tu municipio lo admite y la obra tiene permiso. Un informe técnico del municipio de General Pueyrredon dice que no conoce ninguna ley nacional o provincial que autorice o prohíba los contenedores como vivienda, y que todo depende de las ordenanzas municipales (${f('mi8', 'Mi8, marzo de 2026')}).</p><p>Que se pueda mover no lo libra del permiso. El ${f('ccc', 'artículo 226 del Código Civil y Comercial')} considera inmueble lo que queda fijado al suelo de forma perdurable, y una casa anclada y conectada a los servicios encaja ahí.</p>`],
+    ['Qué piden en cada municipio', `<p>Estas son las normas que hemos podido leer o contrastar:</p>${tabla(['Municipio', '¿Norma para contenedores?', 'Lo más importante'], [
+      ['Mar del Plata', `Sí, desde 2026 (${f('capital', 'La Capital')})`, 'Permiso específico, anclaje al suelo y memoria firmada por un profesional. Admite el ancho del contenedor.'],
+      ['Bariloche', `Sí, ${f('bariloche', 'Ordenanza 3479-CM-24')}`, 'Licencia para construir, un local de 10 m² y 2,20 m de lado como mínimo, y 2,25 m de alto.'],
+      ['Córdoba capital', `No la menciona su ${f('cordoba', 'Código de Edificación')}`, 'Permiso de Edificación, como cualquier casa nueva.'],
+    ])}<p>La ordenanza de Bariloche cita otras anteriores: Tanti (Córdoba), Saavedra-Pigüé y San Martín de los Andes. Si tu lote está allí, pide el texto en el municipio.</p>`],
+    ['Mar del Plata: la norma más reciente', `<p>La ordenanza se aprobó en agosto de 2026 y se promulgó en octubre. Según ${f('capital', 'La Capital')}, pide:</p>${lista(['Permiso específico de la Secretaría de Obras y Planeamiento Urbano.', 'Cumplir el Reglamento General de Construcciones y el Código de Ordenamiento Territorial, que dice qué se puede construir en cada zona.', 'Una memoria técnica firmada por un profesional, con sus planos.'])}<p>La excepción son los anchos mínimos, porque un contenedor mide unos 2,35 m por dentro. En octubre faltaba la reglamentación, que fijará el plazo para regularizar los que ya están puestos (${f('qued', 'Qué Digital')}). Pregunta cómo está antes de comprar.</p>`],
+    ['Bariloche: medidas y documentos', `<p>La ${f('bariloche', 'Ordenanza 3479-CM-24')} es muy concreta:</p>${lista(['Anclado a una platea, pilotes u otro sistema que cumpla las normas antisísmicas. No se admite apoyarlo sobre madera.', 'Por fuera, protegido del óxido. Por dentro, aislamiento térmico y acústico, con muros de 15 cm como mínimo.', 'Autorización para mover tierra.', 'En los planos, la procedencia del contenedor, con las letras y números de la puerta, y su documento de desinfección.', 'Como obrador, 12 meses como mucho y sin renovación.'])}`],
+    ['Córdoba capital: el trámite de cualquier casa', `<p>El ${f('cordoba', 'Código de Edificación')} pide Permiso de Edificación para construir un edificio nuevo. Lo solicitan el propietario y el profesional en la Dirección de Obras Privadas y Uso del Suelo. El plano lleva las plantas, los techos, dos cortes, las fachadas y las planillas de aberturas y superficies.</p><p>Como el código no habla de contenedores, pregunta antes de comprar cómo aplican las medidas mínimas de cada ambiente.</p>`],
+    ['Pasos para pedir el permiso', `${pasos(['Lleva a Obras Privadas la dirección o la nomenclatura catastral del lote y pregunta qué se puede construir.', 'Pregunta si hay ordenanza de contenedores y qué ancho y alto mínimos exigen.', 'Si es un barrio cerrado, lee el reglamento: puede prohibirlo aunque el municipio lo permita.', 'Contrata a un arquitecto, ingeniero o técnico habilitado para los planos y la firma.', 'Presenta el expediente, paga las tasas y espera el permiso antes de llevar el contenedor.', 'Al terminar, pide el final de obra.'])}<p>El Certificado de Aptitud Técnica (CAT) se pide para entrar en los planes de vivienda del Estado Nacional con sistemas no tradicionales, según el ${f('cat', 'Boletín Oficial')}. Esa resolución no lo exige para una casa privada.</p><p>¿Ya sabes que se puede? Mira <a href="/precios-argentina/">cuánto cuesta una casa container en Argentina</a> y las ideas para <a href="/mar-del-plata/">Mar del Plata</a>, <a href="/cordoba-argentina/">Córdoba</a> y <a href="/tucuman/">Tucumán</a>.</p><p>Esta información es orientativa: quien decide sobre tu lote es el municipio.</p>`],
+  ],
+  cierre: ['Planos e ideas para llevar al municipio', 'Descarga gratis el catálogo, con diseños y planos de ejemplo para explicar lo que quieres hacer. Si ya tienes lote, pide <a href="/presupuesto-casa-contenedor/">presupuesto</a>.'],
+  faq: [
+    ['¿Hace falta permiso para una casa container en Argentina?', 'Sí. Es una vivienda y necesita el permiso de obra de tu municipio, igual que una casa de ladrillo.'],
+    ['¿Puedo poner un container en mi terreno sin permiso?', 'Pregunta antes en el municipio, aunque sea provisional. En Bariloche, por ejemplo, un contenedor como depósito de obra también se solicita y puede estar 12 meses como máximo.'],
+    ['¿Qué ancho mínimo tiene que tener un container para vivir?', 'Depende del municipio. Un contenedor mide unos 2,35 m de ancho por dentro, antes de aislarlo. Bariloche admite locales de 2,20 m de lado y Mar del Plata exceptúa el ancho mínimo.'],
+    ['¿Quién tiene que firmar los planos?', 'Un profesional habilitado. En Mar del Plata, además, la memoria técnica tiene que ir firmada por un profesional responsable.'],
+  ],
+}];

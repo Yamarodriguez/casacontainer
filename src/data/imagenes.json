@@ -5121,5 +5121,41 @@
    800,
    1060
   ]
+ },
+ "/img/2026/12/Permisos-casa-container-Argentina.jpg": {
+  "w": 1280,
+  "h": 720,
+  "ws": [
+   400,
+   800,
+   1280
+  ]
+ },
+ "/img/2026/12/Permisos-casa-contenedor-Mexico.jpg": {
+  "w": 1500,
+  "h": 1000,
+  "ws": [
+   400,
+   800,
+   1500
+  ]
+ },
+ "/img/2026/12/Precio-casa-container-Argentina.jpg": {
+  "w": 1600,
+  "h": 900,
+  "ws": [
+   400,
+   800,
+   1600
+  ]
+ },
+ "/img/2026/12/Precio-casa-contenedor-Mexico.jpg": {
+  "w": 1600,
+  "h": 900,
+  "ws": [
+   400,
+   800,
+   1600
+  ]
  }
 }

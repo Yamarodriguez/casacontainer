@@ -7,7 +7,7 @@ Los servidores DNS del dominio pasaron de OVH a Netlify el 15-12 a las 15:07 UTC
 |---|---|
 | Web y HTTPS | casacontainer.info abre la web nueva; http y www redirigen bien |
 | Correo | **Sin registros MX ni TXT en Netlify**: los mensajes al dominio dejan de llegar según caduca la memoria de cada servidor |
-| Google | **La web real lleva noindex** y el robots.txt no anuncia el mapa. Interruptor encendido en local, todo a 0, sin publicar |
+| Google | **La web real lleva noindex** y el robots.txt no anuncia el mapa. **Resuelto el 16-12** (main, 4c03807): 206 páginas comprobadas en el dominio, sin noindex, y el robots.txt ya anuncia el mapa |
 
 Registros que hay que crear en Netlify (Domains → casacontainer.info → DNS records). Nombre: `@` o vacío.
 

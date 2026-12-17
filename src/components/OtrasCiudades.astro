@@ -15,8 +15,10 @@ const cfg = (cambios as any).otras_ciudades ?? { activo: false };
 const pais = paisDe(menu);
 const S = seo as Record<string, { titulo?: string; robots?: string }>;
 const indexable = (s: string) => !/noindex/.test(S[s]?.robots || '') && !sinIndexar.has(s);
-const ciudades: string[] = pais && slug !== pais
-  ? (paginas as any[]).filter((p) => paisDe(p.menu) === pais && p.slug !== pais && indexable(p.slug)).map((p) => p.slug).sort((a, b) => a.localeCompare(b, 'es'))
+// Las páginas de precios y permisos de un país no son ciudades: ni salen en la lista ni la llevan
+const temas = new Set((paginas as any[]).filter((p) => p.tema).map((p) => p.slug));
+const ciudades: string[] = pais && slug !== pais && !temas.has(slug)
+  ? (paginas as any[]).filter((p) => paisDe(p.menu) === pais && p.slug !== pais && !temas.has(p.slug) && indexable(p.slug)).map((p) => p.slug).sort((a, b) => a.localeCompare(b, 'es'))
   : [];
 let elegidas: string[] = [];
 if (cfg.activo && ciudades.length > 1) {

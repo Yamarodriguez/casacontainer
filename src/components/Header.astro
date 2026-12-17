@@ -32,6 +32,9 @@ if (anadidos && anadidos.menu === nombreMenu) {
     }
   }
 }
+// «Precios» y «Permisos» del menú de un país llevan a la página de ese país (cambios-aprobados.json → temas_pais)
+const temas: Record<string, string> = (cambios as any).temas_pais?.menus?.[nombreMenu] ?? {};
+for (const i of items) if (temas[i.url]) i.url = temas[i.url];
 const hijos = (i: any) => (i.children?.length ?? 0) > 0;
 // La entrada «Presupuesto» va como botón. Los paneles largos (Provincias, Paises) usan más columnas.
 const claseLi = (i: any) => [hijos(i) ? 'con-panel' : '', i.url === ruta ? 'actual' : '', i.url === '/presupuesto-casa-contenedor/' ? 'destacado' : ''].filter(Boolean).join(' ') || undefined;
